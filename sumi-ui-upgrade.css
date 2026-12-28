@@ -1,0 +1,138 @@
+/* SUMI UI upgrade 28/12/2026 — presentation layer only.
+   Brand palette preserved: charcoal #0d0b09, cream #f2e9d8,
+   muted gold #c8a15a / #e3c98f, ember #e2703a / #f0a35e.
+   No prices, menu content, forms, IDs, or JavaScript hooks are changed. */
+:root{
+  --bg:#0d0b09;--bg2:#121009;--panel:#171310;
+  --ink:#f2e9d8;--muted:#b8aa90;--faint:#8a7c64;
+  --gold:#c8a15a;--gold-soft:#e3c98f;
+  --ember:#e2703a;--ember-soft:#f0a35e;
+  --line:rgba(242,233,216,.15);
+  --shadow:0 34px 90px rgba(0,0,0,.52);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{text-rendering:optimizeLegibility}
+:focus-visible{outline:2px solid var(--ember-soft)!important;outline-offset:3px}
+::selection{background:rgba(226,112,58,.5);color:#fff7ea}
+
+/* Header / navigation */
+header{box-shadow:0 18px 50px rgba(0,0,0,.28)}
+nav a{position:relative;padding-block:8px}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:linear-gradient(90deg,var(--ember),var(--gold-soft));transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+.btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:10px;will-change:transform}
+.btn:active{transform:translateY(1px) scale(.99)}
+
+/* Hero: depth without changing copy or imagery */
+.hero:has(.hero-bg){min-height:min(100svh,980px)}
+.hero-bg{transform:scale(1.035);animation:sumiHeroDrift 18s var(--ease) infinite alternate}
+@keyframes sumiHeroDrift{to{transform:scale(1.09) translateY(-1.2%)}}
+.hero:has(.hero-bg)::before{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:1;background:linear-gradient(180deg,transparent,rgba(13,11,9,.92));pointer-events:none}
+.hero .tagline{text-wrap:balance;text-shadow:0 8px 34px rgba(0,0,0,.72)}
+.hero .intro{text-wrap:pretty}
+.hero-meta{padding:14px 18px;border-block:1px solid rgba(227,201,143,.24);background:rgba(13,11,9,.34);backdrop-filter:blur(8px)}
+
+/* Section rhythm and editorial hierarchy */
+section{position:relative}
+.sec-head h2,h1,h2{text-wrap:balance}
+.lead,.principle p,.course p,.sig p,.member-card p{text-wrap:pretty}
+.principle{transition:background .4s var(--ease),padding-inline .4s var(--ease)}
+.principle:hover{background:linear-gradient(90deg,rgba(200,161,90,.055),transparent 72%);padding-inline:18px}
+.stat b{color:var(--gold-soft)}
+.duo figure,.gallery figure{box-shadow:var(--shadow)}
+.duo img,.gallery img{transition:transform .9s var(--ease),filter .9s var(--ease)}
+.duo figure:hover img{transform:scale(1.025);filter:saturate(1)}
+
+/* Portal, signature dishes, combos */
+.portal-card,.sig,.member-card,.book-form,.card,.panel{border-radius:2px}
+.portal-card:focus-visible,.sig:focus-within{border-color:rgba(240,163,94,.78)!important}
+.sig{overflow:hidden;transition:transform .5s var(--ease),border-color .5s var(--ease)}
+.sig:hover{transform:translateY(-5px);border-color:rgba(227,201,143,.48)}
+.sig .body{background:linear-gradient(180deg,rgba(255,240,214,.025),transparent)}
+.sig .price,.course .price,.item .pr{font-variant-numeric:tabular-nums}
+.course{position:relative;padding-inline:22px;transition:background .4s var(--ease),border-color .4s var(--ease)}
+.course::before{content:"";position:absolute;left:0;top:28px;bottom:28px;width:2px;background:linear-gradient(180deg,var(--ember),var(--gold));opacity:0;transform:scaleY(.55);transition:.4s var(--ease)}
+.course:hover{background:linear-gradient(90deg,rgba(226,112,58,.07),rgba(200,161,90,.025) 55%,transparent)}
+.course:hover::before{opacity:1;transform:scaleY(1)}
+.course .price{padding:10px 0 10px 22px;border-left:1px solid rgba(227,201,143,.22)}
+
+/* Menu: scanability on phones, clear prices, no content changes */
+.menu-group{padding:30px;border:1px solid rgba(242,233,216,.09);background:linear-gradient(160deg,rgba(255,240,214,.028),transparent 58%)}
+.item{min-height:58px;border-radius:2px;transition:background .3s var(--ease),padding-inline .3s var(--ease)}
+.item:hover{background:rgba(200,161,90,.055);padding-inline:12px}
+.item .nm{line-height:1.45}
+.item .pr{font-size:18px}
+.menu-note{box-shadow:inset 0 0 0 1px rgba(226,112,58,.08)}
+
+/* Sauce / member / voucher presentation */
+.sauce-card{transition:background .4s var(--ease)}
+.sauce-card:hover{background:linear-gradient(180deg,rgba(226,112,58,.065),transparent)}
+.member-card{overflow:hidden;position:relative}
+.member-card::after{content:"炭";position:absolute;right:22px;top:14px;font-family:Georgia,serif;font-size:54px;color:rgba(227,201,143,.09);pointer-events:none}
+.member-card li{display:flex;justify-content:space-between;gap:18px}
+.loyalty-result .bal{text-shadow:0 0 28px rgba(226,112,58,.24)}
+.loyalty-result li button{min-height:42px;border-radius:2px}
+.loyalty-result li button:hover{background:var(--gold);color:#171310}
+
+/* Booking and all form controls: larger touch targets, clearer state */
+.book-form{background:linear-gradient(165deg,rgba(29,21,14,.94),rgba(18,15,12,.94));box-shadow:var(--shadow)}
+.field label{color:var(--gold-soft)}
+.field input,.field select,.field textarea,.loyalty-box input{min-height:54px;border-radius:2px;transition:border-color .3s,box-shadow .3s,background .3s}
+.field input:hover,.field select:hover,.field textarea:hover,.loyalty-box input:hover{border-color:rgba(227,201,143,.42)}
+.people-row button{min-height:50px;border-radius:2px}
+.people-row button:hover{border-color:var(--gold-soft);color:var(--ink)}
+.step{position:relative}
+.step::before{content:"";position:absolute;top:-1px;left:0;width:44px;height:2px;background:linear-gradient(90deg,var(--ember),var(--gold))}
+
+/* Footer */
+footer{background:linear-gradient(180deg,transparent,rgba(200,161,90,.045))}
+.foot{gap:28px 56px}
+.foot a{text-underline-offset:4px}
+.foot a:hover{color:var(--gold-soft)}
+.float-book{min-height:54px;box-shadow:0 22px 55px rgba(0,0,0,.5),0 0 24px rgba(226,112,58,.16)}
+
+/* Mobile first refinements */
+@media(max-width:900px){
+  html{scroll-padding-top:82px}
+  .menu-grid{gap:34px}
+  .course{padding-inline:16px}
+}
+@media(max-width:760px){
+  body{line-height:1.68}
+  .wrap{width:min(100% - 32px,1120px)}
+  .nav{padding-block:11px}
+  .brand .mark{width:40px;height:40px}
+  .btn.small{min-height:46px;padding-inline:18px}
+  .hero:has(.hero-bg){min-height:100svh;padding:118px 0 92px}
+  .hero h1{letter-spacing:.22em;text-indent:.22em}
+  .hero .sub{letter-spacing:.42em;text-indent:.42em}
+  .actions{width:100%}
+  .actions .btn{flex:1 1 100%}
+  .hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;letter-spacing:.16em}
+  .hero-meta i{display:none}
+  .portal-grid{gap:14px}
+  .portal-card{min-height:176px}
+  .menu-group{padding:22px 18px}
+  .item{gap:10px;padding-block:14px}
+  .item .dots{min-width:18px}
+  .course .price{border-left:0;padding-left:0}
+  .book-form{padding:30px 20px}
+  .form-grid{gap:16px}
+  .people-row button{flex-basis:52px}
+  .float-book{bottom:max(14px,env(safe-area-inset-bottom));left:14px;right:14px}
+  body:has(.float-book) footer{padding-bottom:112px}
+  .foot{flex-direction:column}
+}
+@media(max-width:420px){
+  .brand .name{font-size:15px;letter-spacing:.26em}
+  .brand .name small{letter-spacing:.3em}
+  .hero .kanji{font-size:104px}
+  .hero .tagline{font-size:23px}
+  .item .nm{font-size:15px}
+  .item .pr{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-bg{animation:none;transform:none}
+  *,*::before,*::after{scroll-behavior:auto!important}
+}
