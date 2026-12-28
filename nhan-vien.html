@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>SUMI — Web nhân viên (bản thử)</title>
+<style>
+:root{--bg:#0d0b09;--card:#1a1510;--card2:#221a12;--line:#3a2d1d;--gold:#c8a15a;--cream:#f2e9d8;--muted:#b8a888;--green:#7fc97f;--red:#e08a7a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:92px}
+header{position:sticky;top:0;z-index:20;background:rgba(13,11,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 18px 10px}
+.brand{display:flex;align-items:center;gap:12px;max-width:860px;margin:auto}
+.logo{width:44px;height:44px;border:1px solid var(--gold);border-radius:10px;display:grid;place-items:center;color:var(--gold);font-size:24px;background:#14100c}
+.brand h1{font-size:18px;margin:0;letter-spacing:.14em}.brand small{color:var(--muted);letter-spacing:.08em}
+.demo{margin-left:auto;background:#3a2a12;color:var(--gold);border:1px solid var(--gold);padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+main{max-width:860px;margin:auto;padding:18px 16px 8px}
+.hero{background:linear-gradient(150deg,#241a10,#14100c 65%);border:1px solid var(--line);border-radius:20px;padding:22px}
+.hero h2{margin:0 0 6px;font-size:26px;font-weight:650}.hero p{color:var(--muted);line-height:1.6;margin:0}
+.who{display:flex;gap:12px;align-items:center;margin-top:16px}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--gold);color:#171106;display:grid;place-items:center;font-weight:800;font-size:19px}
+.who b{font-size:17px}.who span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--gold)}.stat span{font-size:12px;color:var(--muted)}
+section.panel{display:none;animation:fade .25s ease}section.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h3.sec{font-size:20px;margin:22px 0 4px}h3.sec i{color:var(--gold);font-style:normal}
+.sub{color:var(--muted);line-height:1.6;margin:0 0 14px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.muted{color:var(--muted);font-size:13px;line-height:1.55}
+.tag{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.gold{color:var(--gold);border-color:var(--gold)}.tag.green{color:var(--green);border-color:var(--green)}.tag.red{color:var(--red);border-color:var(--red)}
+.shift{display:flex;gap:12px;align-items:center}
+.day{width:52px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 0;flex:none}
+.day b{display:block;font-size:18px;color:var(--gold)}.day span{font-size:11px;color:var(--muted)}
+button,.btn{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--gold);background:transparent;color:var(--gold);padding:11px 16px;font-weight:700;text-decoration:none;display:inline-block}
+button.fill,.btn.fill{background:var(--gold);color:#171106}
+button:active{transform:scale(.98)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--card2);color:var(--muted);padding:9px 13px;border-radius:999px;font-size:13px;font-weight:600}
+.chip.on{border-color:var(--gold);color:#171106;background:var(--gold)}
+label{font-size:13px;color:var(--muted);display:block;margin:12px 0 6px}
+input,select,textarea{width:100%;background:#100c08;color:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
+textarea{min-height:76px;resize:vertical}
+.qrbox{text-align:center;padding:22px 16px}
+.qr{width:176px;height:176px;margin:6px auto 14px;background:#f2e9d8;border-radius:16px;display:grid;place-items:center;color:#171106;font-weight:800}
+.qr svg{width:148px;height:148px}
+.clock{font-size:34px;font-weight:750;color:var(--gold);letter-spacing:.04em}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-size:12px;font-weight:600}td:last-child,th:last-child{text-align:right}
+tr.total td{border-bottom:0;font-weight:800;color:var(--gold);font-size:16px}
+.search{margin:6px 0 4px}
+.dish{cursor:pointer}.dish .detail{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.dish.open .detail{display:block}
+.dish ul{margin:8px 0;padding-left:18px;color:var(--muted);line-height:1.7;font-size:14px}
+.price{color:var(--gold);font-weight:750;white-space:nowrap}
+.note{display:flex;gap:12px}.dot{width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none;margin-top:6px}
+.note.read{opacity:.5}.note.read .dot{background:var(--muted)}
+.star-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.star-row:last-child{border-bottom:0}.stars{color:var(--gold);letter-spacing:.15em;white-space:nowrap}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:13px 0}details p,details li{color:var(--muted);line-height:1.7;font-size:14px}
+details ul{padding-left:18px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(16,12,8,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav.tabs button{border:0;background:none;color:var(--muted);font-size:11px;font-weight:650;padding:6px 8px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs button .ic{font-size:19px;line-height:1}
+nav.tabs button.on{color:var(--gold)}
+#toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,16px);background:var(--gold);color:#171106;font-weight:750;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:92vw;text-align:center;font-size:14px}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+footer{max-width:860px;margin:auto;padding:20px 16px 6px;color:var(--muted);font-size:13px;line-height:1.65}
+@media(min-width:700px){.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid2 .card{margin:0}}
+</style>
+</head>
+<body>
+<header><div class="brand">
+  <div class="logo">炭</div>
+  <div><h1>SUMI</h1><small>WEB NHÂN VIÊN</small></div>
+  <span class="demo">BẢN THỬ · dữ liệu mẫu</span>
+</div></header>
+
+<main>
+  <div class="hero">
+    <h2>Chào Minh Anh, ca hôm nay 17:00–22:00</h2>
+    <p>Đây là bản thử để xem trước. Tên, ca, lương và thông báo ở đây đều là dữ liệu mẫu, chưa nối dữ liệu thật của quán.</p>
+    <div class="who"><div class="avatar">MA</div>
+      <div><b>Minh Anh</b><span>Phục vụ ★★ · 21.000đ/giờ · mã NV-03 (mẫu)</span></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>5 ca</b><span>tuần này</span></div>
+    <div class="stat"><b>86,5 giờ</b><span>tháng này</span></div>
+    <div class="stat"><b>1.816.500đ</b><span>lương tạm tính</span></div>
+  </div>
+
+  <!-- CA LÀM -->
+  <section class="panel on" id="tab-ca">
+    <h3 class="sec"><i>01</i> Ca tuần này</h3>
+    <p class="sub">Ca của bạn trong tuần. Đổi ca hoặc xin nghỉ thì gửi yêu cầu, chủ quán duyệt mới tính.</p>
+    <div id="shifts"></div>
+
+    <h3 class="sec"><i>02</i> Đăng ký ca rảnh</h3>
+    <p class="sub">Bấm chọn buổi bạn rảnh tuần sau, rồi gửi. Chủ quán xếp ca dựa trên đăng ký này.</p>
+    <div class="card">
+      <div class="chips" id="avail"></div>
+      <button class="fill" onclick="sendAvail()">Gửi đăng ký ca rảnh</button>
+    </div>
+
+    <h3 class="sec"><i>03</i> Xin nghỉ / đổi ca</h3>
+    <div class="card">
+      <label>Ngày muốn nghỉ hoặc đổi</label>
+      <input type="date" id="leaveDate">
+      <label>Lý do</label>
+      <textarea id="leaveReason" placeholder="Ví dụ: em có lịch thi, xin đổi ca thứ Bảy sang Chủ nhật"></textarea>
+      <p></p><button class="fill" onclick="sendLeave()">Gửi yêu cầu</button>
+      <p class="muted" id="leaveList"></p>
+    </div>
+  </section>
+
+  <!-- CHẤM CÔNG -->
+  <section class="panel" id="tab-chamcong">
+    <h3 class="sec"><i>01</i> Chấm công</h3>
+    <p class="sub">Ở quán, quét mã QR chấm công của bạn bằng máy quầy, hoặc bấm nút dưới khi bản thật nối exe. Bản thử bấm là chạy đồng hồ mẫu.</p>
+    <div class="card qrbox">
+      <div class="qr" aria-label="Mã QR mẫu">
+        <svg viewBox="0 0 100 100" fill="#171106"><rect x="4" y="4" width="26" height="26"/><rect x="10" y="10" width="14" height="14" fill="#f2e9d8"/><rect x="14" y="14" width="6" height="6"/><rect x="70" y="4" width="26" height="26"/><rect x="76" y="10" width="14" height="14" fill="#f2e9d8"/><rect x="80" y="14" width="6" height="6"/><rect x="4" y="70" width="26" height="26"/><rect x="10" y="76" width="14" height="14" fill="#f2e9d8"/><rect x="14" y="80" width="6" height="6"/><rect x="40" y="6" width="8" height="8"/><rect x="54" y="14" width="8" height="8"/><rect x="40" y="26" width="8" height="8"/><rect x="6" y="40" width="8" height="8"/><rect x="22" y="48" width="8" height="8"/><rect x="40" y="40" width="20" height="20"/><rect x="68" y="40" width="8" height="8"/><rect x="84" y="48" width="8" height="8"/><rect x="40" y="68" width="8" height="8"/><rect x="56" y="76" width="8" height="8"/><rect x="72" y="68" width="8" height="8"/><rect x="84" y="84" width="10" height="10"/><rect x="64" y="88" width="8" height="8"/></svg>
+      </div>
+      <div class="muted">Thẻ QR của Minh Anh · NV-03 (mẫu)</div>
+      <p class="clock" id="clock">00:00:00</p>
+      <p class="muted" id="clockState">Chưa vào ca</p>
+      <button class="fill" id="clockBtn" onclick="toggleClock()">Vào ca</button>
+    </div>
+
+    <h3 class="sec"><i>02</i> Giờ công tháng này</h3>
+    <div class="card"><table>
+      <tr><th>Tuần</th><th>Số ca</th><th>Giờ công</th></tr>
+      <tr><td>Tuần 1</td><td>5</td><td>23,0 giờ</td></tr>
+      <tr><td>Tuần 2</td><td>5</td><td>22,5 giờ</td></tr>
+      <tr><td>Tuần 3</td><td>4</td><td>19,0 giờ</td></tr>
+      <tr><td>Tuần 4 (đang chạy)</td><td>5</td><td>22,0 giờ</td></tr>
+      <tr class="total"><td>Tổng</td><td>19 ca</td><td>86,5 giờ</td></tr>
+    </table>
+    <p class="muted">Lương tính theo từng phút chấm công thật, không làm tròn block. Nghỉ giữa ca 15:00–17:00 không tính lương.</p></div>
+  </section>
+
+  <!-- LƯƠNG -->
+  <section class="panel" id="tab-luong">
+    <h3 class="sec"><i>01</i> Lương tạm tính tháng này</h3>
+    <p class="sub">Số mẫu để xem cách tính. Bản thật lấy giờ chấm công từ exe ở quán.</p>
+    <div class="card"><table>
+      <tr><th>Khoản</th><th>Cách tính</th><th>Thành tiền</th></tr>
+      <tr><td>Giờ thường</td><td>80,5 giờ × 21.000đ</td><td>1.690.500đ</td></tr>
+      <tr><td>Giờ đêm sau 22:00</td><td>6,0 giờ × 26.250đ</td><td>157.500đ</td></tr>
+      <tr><td>Thưởng chuyên cần</td><td>Đi đủ ca đã xếp</td><td>100.000đ</td></tr>
+      <tr><td>Tạm ứng</td><td>Đã ứng ngày 15</td><td>−131.500đ</td></tr>
+      <tr class="total"><td>Nhận cuối tháng</td><td></td><td>1.816.500đ</td></tr>
+    </table></div>
+
+    <h3 class="sec"><i>02</i> Bảng lương các tháng</h3>
+    <div class="card"><table>
+      <tr><th>Tháng</th><th>Giờ công</th><th>Lương nhận</th></tr>
+      <tr><td>Tháng trước</td><td>92,0 giờ</td><td>1.965.000đ</td></tr>
+      <tr><td>Tháng trước nữa</td><td>78,5 giờ</td><td>1.648.500đ</td></tr>
+      <tr><td>Tháng này</td><td>86,5 giờ</td><td>Đang tính</td></tr>
+    </table>
+    <p class="muted">Bấm vào tháng ở bản thật để xem phiếu lương chi tiết và in ra.</p></div>
+  </section>
+
+  <!-- THỰC ĐƠN -->
+  <section class="panel" id="tab-menu">
+    <h3 class="sec"><i>01</i> Thực đơn &amp; cách làm</h3>
+    <p class="sub">Học món ở đây: gram, sốt, thời gian nướng, cách bày. Bấm vào món để mở cách làm.</p>
+    <input class="search" id="dishSearch" placeholder="Tìm món… ví dụ: lưỡi bò" oninput="filterDishes()">
+    <div class="chips" id="dishCats"></div>
+    <div id="dishes"></div>
+  </section>
+
+  <!-- THÔNG BÁO -->
+  <section class="panel" id="tab-thongbao">
+    <h3 class="sec"><i>01</i> Thông báo</h3>
+    <p class="sub">Đổi ca, hết món, việc cần làm trong ca. Bấm để đánh dấu đã đọc.</p>
+    <div id="notes"></div>
+
+    <h3 class="sec"><i>02</i> Báo hết nguyên liệu / nhập đồ</h3>
+    <p class="sub">Thấy sắp hết thì báo ở đây. Bản thật gửi thẳng cho chủ quán, sau này nối nhắn Facebook/Zalo cho nhà cung cấp.</p>
+    <div class="card">
+      <label>Nguyên liệu</label>
+      <select id="ingName">
+        <option>Ba chỉ bò</option><option>Lưỡi bò</option><option>Nội tạng bò</option>
+        <option>Ba chỉ heo</option><option>Gà</option><option>Kim chi</option>
+        <option>Rau cuốn</option><option>Than hoa</option><option>Khác</option>
+      </select>
+      <label>Còn khoảng bao nhiêu</label>
+      <input id="ingQty" placeholder="Ví dụ: còn 2 khay, đủ tối nay">
+      <label>Ghi chú</label>
+      <textarea id="ingNote" placeholder="Ví dụ: cần nhập trước thứ Bảy"></textarea>
+      <p></p><button class="fill" onclick="sendIng()">Báo chủ quán</button>
+      <div id="ingList"></div>
+    </div>
+  </section>
+
+  <!-- SAO & SỔ TAY -->
+  <section class="panel" id="tab-sao">
+    <h3 class="sec"><i>01</i> Thang sao của bạn</h3>
+    <p class="sub">Bạn đang Phục vụ ★★. Lên sao khi làm chắc việc của mức hiện tại và được chủ quán duyệt.</p>
+    <div class="card">
+      <div class="star-row"><span><span class="stars">★</span> Mới vào, học việc</span><b>20.000đ/giờ</b></div>
+      <div class="star-row"><span><span class="stars">★★</span> Đứng bàn độc lập <span class="tag gold">bạn đang ở đây</span></span><b>21.000đ/giờ</b></div>
+      <div class="star-row"><span><span class="stars">★★★</span> Thu ngân, xử lý khách khó</span><b>23.000đ/giờ</b></div>
+      <div class="star-row"><span><span class="stars">★★★★</span> Dẫn ca, đào tạo người mới</span><b>26.000đ/giờ</b></div>
+      <div class="star-row"><span><span class="stars">★★★★★</span> Trụ cột của quán</span><b>30.000đ/giờ</b></div>
+    </div>
+    <div class="card">
+      <b>Để lên ★★★ bạn cần</b>
+      <ul class="muted" style="padding-left:18px;line-height:1.8">
+        <li>Thu ngân đúng, không lệch tiền 10 ca liên tục</li>
+        <li>Thuộc thực đơn và cách tư vấn set cho khách</li>
+        <li>Đi đủ ca, đúng giờ trong tháng</li>
+      </ul>
+    </div>
+
+    <h3 class="sec"><i>02</i> Sổ tay quán</h3>
+    <details open><summary>Phục vụ tại bàn</summary>
+      <ul><li>Chào khách, đưa thực đơn, hỏi khách ăn lần đầu hay đã quen quán.</li>
+      <li>Khách lần đầu: gợi ý set SUMI trước, rồi mới gọi lẻ.</li>
+      <li>Than yếu hoặc lưới cháy đen: thay lưới, thêm than, đừng để khách chờ.</li>
+      <li>Khách gọi thêm bằng QR: kiểm tra hàng chờ, duyệt mới xuống bếp.</li></ul>
+    </details>
+    <details><summary>Bếp &amp; an toàn thực phẩm</summary>
+      <ul><li>Thịt sống và đồ chín dùng kẹp riêng.</li>
+      <li>Đĩa thịt ra bàn ghi rõ vị: muối, sốt nướng, miso.</li>
+      <li>Hết món: báo ngay để tắt món trên hệ thống, đừng nhận rồi mới báo khách.</li></ul>
+    </details>
+    <details><summary>Vệ sinh cuối ca</summary>
+      <ul><li>Lưới nướng ngâm nước tẩy dầu mỡ 10–15 phút, chà hai mặt, rửa sạch, hong khô.</li>
+      <li>Lau bàn, ghế, bếp than; đổ tro đúng thùng kim loại.</li>
+      <li>Kiểm tra tủ lạnh, ghi món sắp hết vào mục Báo hết nguyên liệu.</li></ul>
+    </details>
+    <details><summary>Khách khó / sự cố</summary>
+      <ul><li>Nghe hết ý khách, xin lỗi ngắn gọn, gọi chủ quán nếu khách vẫn nóng.</li>
+      <li>Đồ ăn có vấn đề: đổi đĩa mới trước, ghi lại để bếp kiểm tra.</li>
+      <li>Không tự giảm giá hay tặng món khi chưa được duyệt.</li></ul>
+    </details>
+  </section>
+</main>
+
+<footer>
+  SUMI YAKINIKU Sơn La · Web nhân viên bản thử, dữ liệu mẫu.<br>
+  Bản thật: nhân viên đăng nhập tài khoản riêng, ca và lương đồng bộ từ exe ở quán. Nhân viên không xem doanh thu, giá vốn hay lương người khác.
+</footer>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="ca" class="on"><span class="ic">▦</span>Ca làm</button>
+  <button data-tab="chamcong"><span class="ic">◷</span>Chấm công</button>
+  <button data-tab="luong"><span class="ic">₫</span>Lương</button>
+  <button data-tab="menu"><span class="ic">☰</span>Thực đơn</button>
+  <button data-tab="thongbao"><span class="ic">♪</span>Thông báo</button>
+  <button data-tab="sao"><span class="ic">★</span>Sao &amp; sổ tay</button>
+</nav>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+
+/* Tabs */
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+b.dataset.tab));
+  const panel=document.getElementById('tab-'+b.dataset.tab);
+  window.scrollTo({top:Math.max(0,panel.offsetTop-84),behavior:'smooth'});
+});
+
+/* Ca mẫu */
+const shifts=[
+ ['T2','29','17:00–22:00','Phục vụ','Đã xếp','gold'],
+ ['T3','30','Nghỉ','—','Nghỉ',''],
+ ['T4','31','10:00–14:00 · 17:00–22:00','Phục vụ','Đã xếp','gold'],
+ ['T5','01','17:00–22:00','Phục vụ','Đã xếp','gold'],
+ ['T6','02','17:00–23:00','Phục vụ + thu ngân','Đổi ca','red'],
+ ['T7','03','10:00–14:00 · 17:00–23:00','Phục vụ','Đã xếp','gold'],
+ ['CN','04','Nghỉ','—','Nghỉ',''],
+];
+$('#shifts').innerHTML=shifts.map(s=>`<div class="card shift">
+  <div class="day"><span>${s[0]}</span><b>${s[1]}</b></div>
+  <div style="flex:1"><b>${s[2]}</b><div class="muted">${s[3]}</div></div>
+  <span class="tag ${s[5]}">${s[4]}</span></div>`).join('');
+
+/* Đăng ký ca rảnh */
+const slots=['T2 sáng','T2 tối','T3 sáng','T3 tối','T4 sáng','T4 tối','T5 sáng','T5 tối','T6 sáng','T6 tối','T7 sáng','T7 tối','CN sáng','CN tối'];
+$('#avail').innerHTML=slots.map(s=>`<button class="chip" onclick="this.classList.toggle('on')">${s}</button>`).join('');
+function sendAvail(){
+  const n=document.querySelectorAll('#avail .chip.on').length;
+  toast(n?`Đã gửi đăng ký ${n} buổi rảnh (bản thử)`:'Chọn ít nhất một buổi rảnh đã');
+}
+function sendLeave(){
+  const d=$('#leaveDate').value,r=$('#leaveReason').value.trim();
+  if(!d||!r){toast('Điền ngày và lý do đã');return}
+  $('#leaveList').innerHTML=`Yêu cầu đã gửi (bản thử): nghỉ/đổi ngày ${d.split('-').reverse().join('/')} — ${r}. Chờ chủ quán duyệt.`;
+  toast('Đã gửi yêu cầu, chờ chủ quán duyệt');
+}
+
+/* Chấm công mẫu */
+let clockStart=null,clockTimer=null;
+function fmt(s){return [s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':')}
+function toggleClock(){
+  const btn=$('#clockBtn');
+  if(!clockStart){
+    clockStart=Date.now();
+    clockTimer=setInterval(()=>{$('#clock').textContent=fmt((Date.now()-clockStart)/1000)},500);
+    btn.textContent='Ra ca';$('#clockState').textContent='Đang trong ca (bản thử)';
+    toast('Đã vào ca (bản thử)');
+  }else{
+    clearInterval(clockTimer);
+    const mins=Math.max(1,Math.round((Date.now()-clockStart)/60000));
+    clockStart=null;btn.textContent='Vào ca';
+    $('#clockState').textContent=`Đã ra ca · ca này ${mins} phút (bản thử)`;
+    toast('Đã ra ca, giờ công đã ghi (bản thử)');
+  }
+}
+
+/* Thực đơn mẫu */
+const dishes=[
+ {n:'Nội tạng SUMI',c:'Món tủ',p:'99.000đ',d:['Ba loại nội tạng, mỗi loại khoảng 40g','Ướp sốt nướng tự pha hoặc miso, khách chọn vị','Nướng lửa vừa, trở đều tay, chín kỹ mới ăn','Bày đĩa đen, kèm chanh và muối mè']},
+ {n:'Lưỡi bò cắt dày',c:'Món tủ',p:'139.000đ',d:['Lưỡi bò cắt dày, khứa nhẹ mặt trên','Vị muối mè là ngon nhất, thêm hành baro thái nhỏ','Nướng mỗi mặt khoảng 1 phút, trong còn hồng nhẹ','Cắt miếng vừa ăn, chấm muối mè']},
+ {n:'Sườn bò rút xương sốt nướng',c:'Bò',p:'119.000đ',d:['Sườn rút xương thái lát vừa','Ướp sốt nướng tự pha của quán','Nướng nhanh lửa lớn, gần chín quét thêm lớp sốt','Ăn kèm kim chi và rau cuốn']},
+ {n:'Ba chỉ heo kiểu Hàn',c:'Heo & gà',p:'89.000đ',d:['Ba chỉ thái dày, nướng xém hai mặt','Cắt miếng nhỏ bằng kéo tại bàn','Cuốn rau, tỏi, ớt xanh và sốt tương Hàn','Khách thích cay thì gợi ý vị yangnyeom']},
+ {n:'Gà sốt cay Hàn',c:'Heo & gà',p:'79.000đ',d:['Đùi gà bỏ xương, ướp sốt cay ngọt','Nướng lửa vừa cho chín sâu, da xém nhẹ','Rắc mè rang trước khi bê ra']},
+ {n:'Kim chi nhà làm',c:'Ăn kèm',p:'35.000đ',d:['Kim chi cải thảo quán tự muối','Chua cay vừa, ăn kèm thịt mỡ rất hợp','Bày chén nhỏ, thêm hành lá thái khúc']},
+ {n:'Cơm trộn thố đá',c:'Kết bữa',p:'69.000đ',d:['Cơm thố đá nóng, rau trộn, trứng lòng đào','Trộn đều tại bàn cho khách xem','Đáy thố cháy giòn là ngon nhất']},
+ {n:'Mì lạnh Hàn Quốc',c:'Kết bữa',p:'69.000đ',d:['Mì lạnh nước dùng thanh, thêm dưa leo và trứng','Ăn cuối bữa cho nhẹ bụng','Hỏi khách có ăn cay không trước khi cho sốt']},
+];
+const cats=['Tất cả',...new Set(dishes.map(d=>d.c))];
+let curCat='Tất cả';
+$('#dishCats').innerHTML=cats.map(c=>`<button class="chip${c===curCat?' on':''}" onclick="setCat('${c}',this)">${c}</button>`).join('');
+function setCat(c,el){curCat=c;document.querySelectorAll('#dishCats .chip').forEach(x=>x.classList.toggle('on',x===el));filterDishes()}
+function filterDishes(){
+  const q=($('#dishSearch').value||'').toLowerCase();
+  const list=dishes.filter(d=>(curCat==='Tất cả'||d.c===curCat)&&d.n.toLowerCase().includes(q));
+  $('#dishes').innerHTML=list.length?list.map(d=>`<div class="card dish" onclick="this.classList.toggle('open')">
+    <div class="row"><div><b>${d.n}</b><div class="muted">${d.c} · bấm để xem cách làm</div></div><span class="price">${d.p}</span></div>
+    <div class="detail"><b>Cách làm</b><ul>${d.d.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('')
+    :'<div class="card muted">Không tìm thấy món này.</div>';
+}
+filterDishes();
+
+/* Thông báo mẫu */
+const notes=[
+ ['Đổi ca thứ Sáu','Ca thứ Sáu của bạn đổi thành 17:00–23:00, có thu ngân.','gold'],
+ ['Hết lưỡi bò tối nay','Lưỡi bò đã hết, khách hỏi thì gợi ý sườn bò rút xương.','red'],
+ ['Việc trong ca','Trước 21:00 kiểm tra than và lưới dự phòng cho cuối tuần.',''],
+ ['Lịch tuần sau','Đăng ký ca rảnh trước tối Chủ nhật nhé.',''],
+];
+$('#notes').innerHTML=notes.map(n=>`<div class="card note" onclick="this.classList.add('read');toast('Đã đánh dấu đã đọc')">
+  <span class="dot"></span><div style="flex:1"><b>${n[0]}</b><div class="muted">${n[1]}</div></div>
+  <span class="tag ${n[2]}">Mới</span></div>`).join('');
+
+/* Mở đúng tab khi có #ten-tab trên địa chỉ */
+const startTab=location.hash.replace('#','');
+if(startTab)document.querySelector(`#tabs button[data-tab="${startTab}"]`)?.click();
+
+function sendIng(){
+  const name=$('#ingName').value,qty=$('#ingQty').value.trim(),note=$('#ingNote').value.trim();
+  if(!qty){toast('Ghi còn khoảng bao nhiêu đã');return}
+  const div=document.createElement('div');
+  div.className='card';div.style.marginTop='12px';
+  div.innerHTML=`<b>Đã báo: ${name}</b><div class="muted">Còn: ${qty}${note?' · '+note:''} · chờ chủ quán xử lý (bản thử)</div>`;
+  $('#ingList').prepend(div);
+  $('#ingQty').value='';$('#ingNote').value='';
+  toast('Đã báo chủ quán (bản thử)');
+}
+</script>
+</body>
+</html>
