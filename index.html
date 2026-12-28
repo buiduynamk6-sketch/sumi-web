@@ -327,7 +327,7 @@ button.btn{background:transparent;cursor:pointer;font-family:inherit}
 <div class="no">03 — Thực đơn</div>
 <h2>Thực đơn không dài.<br><em>Món nào cũng có lý do.</em></h2>
 <p class="lead">Quán nhỏ nên không ôm đồm. Mỗi món bạn chọn vị muối, sốt ngọt hoặc cay Hàn, tùy khẩu vị cả bàn. Ba chén sốt chấm — muối hành, sốt ngọt, muối chanh — quán mời, không tính tiền.</p>
-<span class="menu-note">Giá dự kiến trước khai trương</span>
+<span class="menu-note" id="menuSyncNote">Giá dự kiến trước khai trương</span>
 </div>
 
 <div class="courses">
@@ -348,7 +348,7 @@ button.btn{background:transparent;cursor:pointer;font-family:inherit}
 </article>
 </div>
 
-<div class="menu-grid">
+<div class="menu-grid" id="liveMenuGrid">
 <div class="menu-group reveal"><h3>Lưỡi bò · Bò mát</h3><div class="jp">牛タン</div>
 <div class="item"><span class="nm">Lưỡi bò cắt dày<small>Gốc lưỡi mềm nhất, cắt 8–10mm</small></span><span class="dots"></span><span class="pr">139.000đ</span></div>
 <div class="item"><span class="nm">Lưỡi bò hành muối</span><span class="dots"></span><span class="pr">109.000đ</span></div>
@@ -433,14 +433,14 @@ button.btn{background:transparent;cursor:pointer;font-family:inherit}
 </div>
 <div class="member-grid">
 <article class="member-card reveal"><div class="tag">Dự kiến</div><h3>Ưu đãi khai trương</h3><p>Mấy ngày đầu mở cửa, bàn đặt trước qua Messenger sẽ có ưu đãi riêng. Học sinh, sinh viên ăn trưa cũng có suất riêng.</p><ul><li>Bàn đặt trước qua Messenger có ưu đãi riêng</li><li>Tuần khai trương, gọi set có quà kèm</li><li>Suất trưa riêng cho học sinh, sinh viên</li></ul><span class="soon">Sắp công bố</span></article>
-<article class="member-card reveal d1"><div class="tag">Dự kiến</div><h3>Tích điểm thành viên</h3><p>Ăn xong để lại số điện thoại là tích điểm. Lần sau quay lại, đổi điểm lấy món ăn kèm, nước uống hoặc tráng miệng. Sinh nhật thì quán mời một phần riêng.</p><ul><li>Ăn lần nào tích điểm lần đó, không cần thẻ giấy</li><li>Đổi điểm lấy món ăn kèm, nước uống, tráng miệng</li><li>Sinh nhật có phần quà riêng của quán</li></ul><div class="loyalty-box">
+<article class="member-card reveal d1"><div class="tag">Đã chốt</div><h3>Tích điểm thành viên</h3><p>Ăn xong để lại số điện thoại là tích điểm. Lần sau quay lại, đổi điểm lấy món ăn kèm, nước uống hoặc tráng miệng. Sinh nhật thì quán mời một phần riêng.</p><ul><li>Ăn lần nào tích điểm lần đó, không cần thẻ giấy</li><li>Đổi điểm lấy món ăn kèm, nước uống, tráng miệng</li><li>Sinh nhật có phần quà riêng của quán</li></ul><div class="loyalty-box">
 <p><b>Tra điểm của bạn</b> — nhập số điện thoại và mã PIN bạn đặt tại quán. Chưa có PIN thì lần tới ăn, bạn bảo nhân viên đặt giúp nhé.</p>
 <label for="lyPhone">Số điện thoại</label><input id="lyPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Số di động của bạn">
 <label for="lyPin">Mã PIN</label><input id="lyPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="4–6 số">
 <div class="actions" style="margin-top:18px"><button class="btn solid" type="button" id="lyLookup">Xem điểm</button></div>
 <div class="loyalty-msg" id="lyMsg" role="status"></div>
 <div class="loyalty-result" id="lyResult"></div>
-<p class="loyalty-msg">Tỷ lệ tích và đổi điểm đang là dự kiến trước khai trương, quán sẽ chốt và thông báo rõ ràng trước khi áp dụng.</p>
+<p class="loyalty-msg">Tỷ lệ đã chốt: ăn 10.000đ được 1 điểm, 1 điểm đổi được 500đ. 50 điểm đổi một ly nước, 100 điểm đổi món ăn kèm, tráng miệng hoặc giảm 50.000đ. Hạng Than, Than Hồng từ 500 điểm tích lũy, Than Vàng từ 1.500 điểm.</p>
 </div></article>
 </div>
 </div></section>
@@ -599,6 +599,35 @@ addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   });
 })();
 
+
+
+/* thực đơn đồng bộ từ POS tại quán qua cầu nối: có bản đồng bộ thì hiện
+   món/giá/hết món mới nhất, chưa có thì giữ thực đơn tĩnh trên trang */
+(function(){
+  var grid=document.getElementById('liveMenuGrid');if(!grid)return;
+  var note=document.getElementById('menuSyncNote');
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function fmt(n){return Number(n||0).toLocaleString('vi-VN')+'đ'}
+  fetch('https://sumi-messenger-bridge.onrender.com/menu')
+  .then(function(r){if(!r.ok)throw new Error('no');return r.json()})
+  .then(function(m){
+    if(!m.items||!m.items.length)return;
+    var html='';
+    (m.categories||[]).forEach(function(cat){
+      var items=m.items.filter(function(i){return i.categoryId===cat.id});
+      if(!items.length)return;
+      html+='<div class="menu-group reveal in"><h3>'+esc(cat.name)+'</h3>'+items.map(function(i){
+        return '<div class="item"'+(i.soldOut?' style="opacity:.45"':'')+'><span class="nm">'+esc(i.name)
+          +(i.description?'<small>'+esc(i.description)+'</small>':'')
+          +(i.soldOut?'<small>Hết hôm nay</small>':'')
+          +'</span><span class="dots"></span><span class="pr">'+fmt(i.price)+'</span></div>';
+      }).join('')+'</div>';
+    });
+    if(html){grid.innerHTML=html;
+      if(note&&m.syncedAt)note.textContent='Thực đơn đồng bộ từ quán · cập nhật '+new Date(m.syncedAt).toLocaleString('vi-VN');
+    }
+  }).catch(function(){/* chưa đồng bộ: giữ thực đơn tĩnh dự phòng */});
+})();
 
 /* tra điểm thành viên qua cầu nối SUMI */
 (function(){
