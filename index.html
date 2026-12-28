@@ -320,7 +320,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <header><div class="wrap nav">
 <a class="brand" href="#top"><span class="mark">炭</span><span class="name">SUMI<small>Yakiniku · Sơn La</small></span></a>
 <nav><a href="#gioi-thieu">Giới thiệu</a><a href="#signature">Món tủ</a><a href="#thuc-don">Thực đơn</a><a href="#sot-nha-lam">Sốt nhà làm</a><a href="#thanh-vien">Thành viên</a><a href="#dat-ban">Đặt bàn</a><a href="#cong-sumi">Dành cho bạn</a></nav>
-<a class="btn small" href="https://m.me/1485452681324442" target="_blank" rel="noopener">Giữ bàn</a>
+<a class="btn small" href="dat-ban.html">Giữ bàn tối</a>
 </div></header>
 
 <main id="top">
@@ -530,34 +530,22 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <div class="sec-head reveal">
 <div class="no">07 — Đặt bàn</div>
 <h2>Dự định ghé SUMI?<br><em>Đặt bàn trước để quán chuẩn bị nhé.</em></h2>
-<p class="lead">SUMI hiện đang trong giai đoạn chuẩn bị khai trương tại Chiềng Sinh, Sơn La. Khi muốn đến ăn, bạn có thể gửi trước ngày giờ, số lượng khách và thông tin liên hệ. Quán sẽ kiểm tra tình trạng bàn rồi phản hồi xác nhận qua Messenger.</p>
+<p class="lead">SUMI hiện đang trong giai đoạn chuẩn bị khai trương tại Chiềng Sinh, Sơn La. Đặt bàn trên web chỉ áp dụng cho buổi tối (giờ nhận khách dự kiến 17:00–21:00): chọn ngày trên lịch, khung giờ còn bàn, số người và set. Buổi trưa quán chỉ nhận đặt bàn qua điện thoại — số điện thoại sẽ được công bố khi khai trương. Quán kiểm tra bàn rồi phản hồi xác nhận lại với bạn.</p>
 </div>
 <div class="steps">
-<div class="step reveal"><div class="n">i.</div><h3>Bước 1 – Điền thông tin</h3><p>Chọn ngày, giờ dự kiến đến, số lượng người và để lại tên cùng số điện thoại.</p></div>
-<div class="step reveal d1"><div class="n">ii.</div><h3>Bước 2 – Gửi yêu cầu</h3><p>Bấm gửi qua Messenger. Nội dung đặt bàn sẽ được chuẩn bị sẵn để bạn kiểm tra và gửi cho quán.</p></div>
+<div class="step reveal"><div class="n">i.</div><h3>Bước 1 – Chọn ngày &amp; giờ tối</h3><p>Xem lịch, chọn khung giờ buổi tối còn bàn (○), giờ hết bàn (×) bị khóa. Buổi trưa quán chỉ nhận đặt qua điện thoại.</p></div>
+<div class="step reveal d1"><div class="n">ii.</div><h3>Bước 2 – Số người, set &amp; xác nhận</h3><p>Chọn số người, set dự kiến, để lại tên và số điện thoại, kiểm tra lại toàn bộ rồi mới gửi cho quán.</p></div>
 <div class="step reveal d2"><div class="n">iii.</div><h3>Bước 3 – Chờ quán xác nhận</h3><p>Nhân viên sẽ kiểm tra bàn trống và phản hồi lại bạn. Lưu ý: yêu cầu chỉ được tính là đặt bàn thành công sau khi nhận được xác nhận từ SUMI.</p></div>
 </div>
 
-<form class="book-form reveal" id="bookForm" novalidate>
-<h3>Giữ bàn tại SUMI</h3>
-<p class="note">Bạn vui lòng điền ngày muốn đến, giờ muốn đến, số lượng khách, tên người đặt bàn, số điện thoại liên hệ, set dự kiến và ghi chú nếu có.</p>
-<div class="form-grid">
-<div class="field"><label for="bfDate">Ngày</label><input id="bfDate" name="date" type="date" required></div>
-<div class="field"><label for="bfTime">Giờ</label><input id="bfTime" name="time" type="time" required></div>
-<div class="field"><label for="bfPeople">Số người</label><select id="bfPeople" name="people" required><option value="">Chọn số người</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option value="10+">Hơn 10 người</option></select></div>
-<div class="field"><label for="bfName">Tên của bạn</label><input id="bfName" name="name" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A" required></div>
-<div class="field"><label for="bfPhone">Số điện thoại</label><input id="bfPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Số di động của bạn" required></div>
-<div class="field"><label for="bfCourse">Set dự kiến</label><select id="bfCourse" name="course"><option value="">Chưa chọn</option><option>SET SUMI — 199.000đ/người</option><option>SET SUMI CAO CẤP — 249.000đ/người</option><option>SET PHẦN HIẾM — 349.000đ/người</option><option>Gọi món lẻ</option></select></div>
-<div class="field full"><label for="bfTablePref">Khu vực / bàn mong muốn</label><select id="bfTablePref" name="tablePreference"><option value="">Không chọn — quán xếp bàn giúp mình</option><option>Gần bếp than</option><option>Trong nhà yên tĩnh</option><option>Gần cửa sổ</option><option>Bàn 1</option><option>Bàn 2</option><option>Bàn 3</option><option>Bàn 4</option><option>Bàn 5</option><option>Bàn 6</option><option>Bàn 7</option><option>Bàn 8</option><option>Bàn 9</option><option>Bàn 10</option></select><span class="hint">Chỉ là mong muốn thôi nhé — quán xác nhận lại mới giữ được khu vực/bàn này.</span></div>
-<div class="field full"><label for="bfNote">Ghi chú</label><textarea id="bfNote" name="note" placeholder="Sinh nhật, ghế trẻ em, ít cay, bàn yên tĩnh…"></textarea></div>
+<div class="book-form reveal" style="text-align:center">
+<h3>Đặt bàn buổi tối — chọn giờ còn bàn</h3>
+<p class="note">Lịch chọn ngày, khung giờ tối còn bàn (○) / hết bàn (× khóa), số người, set dự kiến và màn xác nhận rõ ràng trước khi gửi. Giữ bàn không cần trả trước.<br><b style="color:var(--ink)">Buổi trưa quán chỉ nhận đặt qua điện thoại</b> — giờ trưa bị khóa trên web, số điện thoại sẽ công bố khi khai trương.</p>
+<div class="actions" style="justify-content:center">
+<a class="btn solid" href="dat-ban.html">Chọn ngày giờ đặt bàn tối</a>
+<a class="btn" href="https://m.me/1485452681324442" target="_blank" rel="noopener">Nhắn Messenger cho quán</a>
 </div>
-<div class="form-error" id="bfError" role="alert"></div>
-<div class="form-ok" id="bfOk" role="status"></div>
-<div class="actions">
-<button class="btn solid" type="submit">Gửi yêu cầu đặt bàn qua Messenger</button>
-<button class="btn" type="button" id="bfCopy">Sao chép nội dung</button>
 </div>
-</form>
 <div class="actions reveal" style="margin-top:36px">
 <a class="btn solid" href="https://m.me/1485452681324442" target="_blank" rel="noopener">Nhắn quán qua Messenger</a>
 <a class="btn" href="https://www.facebook.com/profile.php?id=61598011952265" target="_blank" rel="noopener">Trang Facebook của quán</a>
@@ -571,7 +559,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <div>Chiềng Sinh – Sơn La<br><a href="#thuc-don">Xem thực đơn</a> · <a href="dat-ban.html">Đặt bàn</a> · <a href="https://www.facebook.com/profile.php?id=61598011952265" target="_blank" rel="noopener">Facebook</a><br>SUMI đang trong giai đoạn chuẩn bị khai trương. Giá bán, hình ảnh và các chương trình ưu đãi sẽ được cập nhật theo thông tin chính thức trước ngày mở cửa.</div>
 </div></footer>
 
-<a class="float-book" href="https://m.me/1485452681324442" target="_blank" rel="noopener">Giữ bàn</a>
+<a class="float-book" href="dat-ban.html">Giữ bàn tối</a>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Xem ảnh lớn">
 <button id="lbClose" aria-label="Đóng">×</button>
@@ -629,59 +617,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   })();
 })();
 
-/* biểu mẫu đặt bàn -> Messenger soạn sẵn */
-(function(){
-  var form=document.getElementById('bookForm');if(!form)return;
-  var err=document.getElementById('bfError'),ok=document.getElementById('bfOk');
-  var dateEl=document.getElementById('bfDate');
-  var today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
-  dateEl.min=today.toISOString().slice(0,10);
-  function val(id){return document.getElementById(id).value.trim()}
-  function build(){
-    var date=val('bfDate'),time=val('bfTime'),people=val('bfPeople'),
-        name=val('bfName'),phone=val('bfPhone'),course=val('bfCourse'),note=val('bfNote'),tablePreference=val('bfTablePref');
-    var problems=[];
-    if(!date)problems.push('chọn ngày');
-    else if(date<dateEl.min)problems.push('ngày không được ở quá khứ');
-    if(!time)problems.push('chọn giờ');
-    if(!people)problems.push('chọn số người');
-    if(name.length<2)problems.push('điền tên');
-    if(!/^[+0-9][0-9 .()-]{7,}$/.test(phone))problems.push('điền số điện thoại đúng');
-    if(problems.length)return{problems:problems};
-    var d=date.split('-'),dateVi=d[2]+'/'+d[1]+'/'+d[0];
-    var lines=['Chào SUMI, mình muốn giữ bàn.','Ngày: '+dateVi,'Giờ: '+time,'Số người: '+people,'Tên: '+name,'Số điện thoại: '+phone];
-    if(course)lines.push('Set dự kiến: '+course);
-    if(tablePreference)lines.push('Khu vực/bàn mong muốn: '+tablePreference+' (quán xác nhận giúp mình nhé)');
-    if(note)lines.push('Ghi chú: '+note);
-    lines.push('Quán nhắn lại giúp mình nhé. Cảm ơn SUMI!');
-    return{text:lines.join('\n')};
-  }
-  function showError(problems){
-    ok.classList.remove('show');
-    err.textContent='Còn thiếu hoặc chưa đúng: '+problems.join(', ')+'.';
-    err.classList.add('show');
-  }
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var r=build();
-    if(r.problems){showError(r.problems);return}
-    err.classList.remove('show');
-    ok.textContent='Xong rồi, Messenger sắp mở. Bạn bấm gửi, quán sẽ xác nhận lại:\n'+r.text;
-    ok.classList.add('show');
-    window.open('https://m.me/1485452681324442?text='+encodeURIComponent(r.text),'_blank','noopener');
-  });
-  document.getElementById('bfCopy').addEventListener('click',function(){
-    var r=build();
-    if(r.problems){showError(r.problems);return}
-    err.classList.remove('show');
-    function done(){ok.textContent='Đã sao chép. Bạn dán vào Messenger của SUMI rồi gửi nhé:\n'+r.text;ok.classList.add('show')}
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(r.text).then(done,function(){ok.textContent=r.text;ok.classList.add('show')});
-    }else{ok.textContent=r.text;ok.classList.add('show')}
-  });
-})();
-
-
+/* đặt bàn buổi tối nằm ở dat-ban.html (lịch + giờ còn/hết bàn + xác nhận) */
 
 /* thực đơn đồng bộ từ POS tại quán qua cầu nối: có bản đồng bộ thì hiện
    món/giá/hết món mới nhất, chưa có thì giữ thực đơn tĩnh trên trang */
