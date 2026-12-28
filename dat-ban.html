@@ -250,7 +250,7 @@ footer .mark{font-family:var(--serif);font-size:26px;color:var(--gold-soft)}
 <span class="st on" data-step="1"><span class="dot">1</span>Ngày &amp; giờ</span><span class="sep"></span>
 <span class="st" data-step="2"><span class="dot">2</span>Số người &amp; set</span><span class="sep"></span>
 <span class="st" data-step="3"><span class="dot">3</span>Thông tin</span><span class="sep"></span>
-<span class="st" data-step="4"><span class="dot">4</span>Xác nhận</span>
+<span class="st" data-step="4"><span class="dot">4</span>Gửi xong</span>
 </div>
 </div>
 
@@ -320,7 +320,7 @@ footer .mark{font-family:var(--serif);font-size:26px;color:var(--gold-soft)}
 <div class="sum-rows" id="sumRows"></div>
 <div class="sum-total" id="sumTotal" hidden><span>Tạm tính theo set dự kiến</span><b id="sumTotalValue"></b></div>
 <p class="fine" id="sumFine">Giữ bàn không cần trả trước. Tạm tính chỉ theo giá set dự kiến, chưa gồm đồ uống và món gọi thêm; quán xác nhận lại trước khi bạn tới.</p>
-<button class="btn ember" type="button" id="btnToConfirm">Kiểm tra &amp; xác nhận</button>
+<button class="btn ember" type="button" id="btnToConfirm">Gửi đặt bàn buổi tối</button>
 <span class="messenger">Muốn nhắn trực tiếp? <a href="https://m.me/1485452681324442" target="_blank" rel="noopener" id="messengerLink">Messenger của quán</a></span>
 </aside>
 </div>
@@ -363,7 +363,7 @@ footer .mark{font-family:var(--serif);font-size:26px;color:var(--gold-soft)}
 
 <div class="mobile-bar" id="mobileBar">
 <div class="info"><b id="mobileBarTitle">Chưa chọn ngày giờ</b><span id="mobileBarSub">Buổi tối đặt trên web · trưa chỉ điện thoại</span></div>
-<button class="btn ember" type="button" id="mobileBarBtn">Xác nhận</button>
+<button class="btn ember" type="button" id="mobileBarBtn">Gửi đặt bàn</button>
 </div>
 
 <footer><div class="wrap">
@@ -769,7 +769,7 @@ function confirmRows(r){
     return '<tr><th>'+esc(row[0])+'</th><td>'+esc(row[1])+(row[2]?'<small>'+esc(row[2])+'</small>':'')+'</td></tr>';
   }).join('');
 }
-function goConfirm(){
+function validate(){
   var r=collect();
   ['fName','fPhone','fEmail','fPeopleExact'].forEach(function(id){$(id).classList.remove('invalid')});
   if(r.problems.length){
@@ -779,9 +779,14 @@ function goConfirm(){
     err.classList.add('show');
     var target=$(r.problems[0].target);
     if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
-    return;
+    return null;
   }
   $('formError').classList.remove('show');
+  return r;
+}
+function goConfirm(){
+  var r=validate();
+  if(!r)return;
   $('confirmError').classList.remove('show');
   $('confirmTable').innerHTML=confirmRows(r);
   var notes=[
@@ -801,8 +806,8 @@ function goConfirm(){
   fetch(BRIDGE+'/health',{mode:'no-cors'}).catch(function(){});
   showView('viewConfirm');
 }
-$('btnToConfirm').addEventListener('click',goConfirm);
-$('mobileBarBtn').addEventListener('click',goConfirm);
+$('btnToConfirm').addEventListener('click',function(){submitBooking($('btnToConfirm'))});
+$('mobileBarBtn').addEventListener('click',function(){submitBooking($('mobileBarBtn'))});
 $('btnBackEdit').addEventListener('click',function(){showView('viewInput');renderSummary()});
 $('bfName').addEventListener('input',updateMessengerLink);
 $('bfPhone').addEventListener('input',updateMessengerLink);
@@ -810,16 +815,31 @@ $('bfEmail').addEventListener('input',updateMessengerLink);
 $('bfPeopleExact').addEventListener('input',function(){renderSummary()});
 $('bfNote').addEventListener('input',function(){renderNoteChips();updateMessengerLink()});
 
-/* ---------- gửi thật vào cầu nối /booking ---------- */
-$('btnSubmit').addEventListener('click',function(){
+/* ---------- gửi thật vào cầu nối /booking: ấn 1 lần là gửi ---------- */
+function submitBooking(btn){
   if(state.submitting)return;
-  var r=collect();
-  if(r.problems.length){showView('viewInput');goConfirm();return}
+  var r=validate();
+  if(!r)return;
   if(!state.sentKey)state.sentKey='web-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
   r.payload.idempotencyKey=state.sentKey;
-  var btn=$('btnSubmit'),err=$('confirmError');
-  state.submitting=true;btn.disabled=true;btn.textContent='Đang gửi tới quán…';
+  var inConfirm=$('viewConfirm').classList.contains('show');
+  var err=inConfirm?$('confirmError'):$('formError');
+  var btnLabel=btn.textContent;
+  state.submitting=true;
+  [$('btnToConfirm'),$('mobileBarBtn'),$('btnSubmit')].forEach(function(b){b.disabled=true});
+  btn.textContent='Đang gửi tới quán…';
   err.classList.remove('show');
+  function unlock(){
+    state.submitting=false;
+    [$('btnToConfirm'),$('mobileBarBtn'),$('btnSubmit')].forEach(function(b){b.disabled=false});
+    btn.textContent=btnLabel;
+  }
+  function fail(msg){
+    unlock();
+    err.textContent=msg;
+    err.classList.add('show');
+    err.scrollIntoView({behavior:'smooth',block:'center'});
+  }
   var attempt=0;
   function sendOnce(){
     attempt++;
@@ -832,13 +852,13 @@ $('btnSubmit').addEventListener('click',function(){
     .then(function(x){
       if(timer)clearTimeout(timer);
       var retryable=(x.res.status>=502&&x.res.status<=504)||(x.res.status===503&&x.data.error!=='queue_full');
-      if(retryable&&attempt<3){
+      if(retryable&&attempt<4){
         btn.textContent='Đang gửi tới quán…';
         setTimeout(sendOnce,1200*attempt);
         return;
       }
-      state.submitting=false;btn.disabled=false;btn.textContent='Gửi đặt bàn buổi tối';
       if(x.res.ok&&x.data.ok){
+        unlock();
         $('doneTable').innerHTML=confirmRows(r);
         if(x.data.id){
           $('doneCode').hidden=false;
@@ -848,39 +868,32 @@ $('btnSubmit').addEventListener('click',function(){
         showView('viewDone');
         loadAvailability();
       }else if(x.res.status===429){
-        err.textContent='Bạn gửi hơi nhiều lần rồi. Chờ vài phút rồi thử lại, hoặc nhắn quán qua Messenger nhé.';
-        err.classList.add('show');
+        fail('Bạn gửi hơi nhiều lần rồi. Chờ vài phút rồi thử lại, hoặc nhắn quán qua Messenger nhé.');
       }else if(x.res.status===422&&x.data.fields&&x.data.fields.indexOf('time_evening_only')>=0){
-        err.textContent='Web chỉ nhận đặt bàn buổi tối ('+state.avail.evening.start+'–'+state.avail.evening.end+'). Buổi trưa quán chỉ nhận đặt qua điện thoại. Bạn quay lại chọn khung giờ buổi tối nhé.';
-        err.classList.add('show');
+        fail('Web chỉ nhận đặt bàn buổi tối ('+state.avail.evening.start+'–'+state.avail.evening.end+'). Buổi trưa quán chỉ nhận đặt qua điện thoại. Bạn chọn khung giờ buổi tối nhé.');
       }else if(x.res.status===422&&x.data.fields&&x.data.fields.indexOf('email')>=0){
-        err.textContent='Gmail chưa đúng định dạng. Bạn quay lại sửa Gmail hoặc để trống nhé.';
-        err.classList.add('show');
+        fail('Gmail chưa đúng định dạng. Bạn quay lại sửa Gmail hoặc để trống nhé.');
       }else if(x.res.status===422){
-        err.textContent='Có thông tin chưa đúng, bạn quay lại kiểm tra ngày, giờ, số người, tên, số điện thoại và Gmail nhé.';
-        err.classList.add('show');
+        fail('Có thông tin chưa đúng, bạn quay lại kiểm tra ngày, giờ, số người, tên, số điện thoại và Gmail nhé.');
       }else if(x.res.status===503){
-        err.textContent='Hàng đợi đặt bàn của quán đang đầy. Bạn nhắn qua Messenger giúp quán nhé.';
-        err.classList.add('show');
+        fail('Hàng đợi đặt bàn của quán đang đầy. Bạn nhắn qua Messenger giúp quán nhé.');
       }else{
-        err.textContent='Chưa gửi được tới quán. Bạn thử lại, hoặc nhắn qua Messenger — nội dung đã soạn sẵn ở nút Messenger trong phần tóm tắt.';
-        err.classList.add('show');
+        fail('Chưa gửi được tới quán. Bạn thử lại, hoặc nhắn qua Messenger — nội dung đã soạn sẵn ở nút Messenger trong phần tóm tắt.');
       }
     })
     .catch(function(){
       if(timer)clearTimeout(timer);
-      if(attempt<3){
+      if(attempt<4){
         btn.textContent='Đang gửi tới quán…';
         setTimeout(sendOnce,1200*attempt);
         return;
       }
-      state.submitting=false;btn.disabled=false;btn.textContent='Gửi đặt bàn buổi tối';
-      err.textContent='Mạng đang chập chờn, chưa gửi được. Bạn thử lại, hoặc nhắn quán qua Messenger nhé.';
-      err.classList.add('show');
+      fail('Mạng đang chập chờn, chưa gửi được. Bạn thử lại, hoặc nhắn quán qua Messenger nhé.');
     });
   }
   sendOnce();
-});
+}
+$('btnSubmit').addEventListener('click',function(){submitBooking($('btnSubmit'))});
 
 function renderAll(){
   renderSyncBanner();renderCalendar();renderSlots();
@@ -908,6 +921,7 @@ function renderAll(){
 })();
 renderAll();
 loadAvailability();
+fetch(BRIDGE+'/health',{mode:'no-cors'}).catch(function(){});
 })();
 </script>
 </body>
