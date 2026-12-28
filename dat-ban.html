@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Đặt bàn — 炭 SUMI YAKINIKU Sơn La</title>
-<meta name="description" content="Giữ bàn trước ở SUMI Yakiniku, Chiềng Sinh, Sơn La. Điền ngày, giờ, số người, quán xác nhận lại mới tính là giữ bàn xong.">
+<meta name="description" content="Giữ bàn trước ở SUMI Yakiniku, Chiềng Sinh, Sơn La. Điền ngày, giờ, số người, quán sẽ xác nhận lại với bạn.">
 <meta property="og:title" content="Đặt bàn — 炭 SUMI YAKINIKU · Sơn La">
 <meta property="og:description" content="Trời lạnh, than hồng, thịt xèo trên lưới. Giữ bàn trước nhé.">
 <meta property="og:image" content="assets/mat-tien.jpg">
@@ -94,6 +94,26 @@ main::before{content:"";position:absolute;inset:0 0 auto;height:560px;background
 .field input:focus,.field select:focus,.field textarea:focus{box-shadow:0 0 0 3px rgba(200,161,90,.16)}
 .people-row button{transition:all .3s}
 .step{border-top-color:rgba(200,161,90,.35)}
+
+/* SUMI signature — vòng 炭, vệt than hồng, kẻ vàng */
+:root{--ember:#e2703a;--ember-soft:#f0a35e}
+::selection{background:rgba(226,112,58,.45);color:#fff7ea}
+body{background-color:#0d0b09;background-image:radial-gradient(720px 340px at 50% -60px,rgba(226,112,58,.13),transparent 65%)}
+.mark,.brand .mark{border-radius:50%!important;border-color:rgba(227,201,143,.85)!important;box-shadow:0 0 0 4px rgba(200,161,90,.08),0 0 22px rgba(226,112,58,.28),inset 0 0 14px rgba(226,112,58,.18)!important;color:#f3ddae!important;position:relative}
+.mark::after,.brand .mark::after{content:"";position:absolute;right:-3px;bottom:2px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd9a0,var(--ember) 65%,#8a3410);box-shadow:0 0 10px rgba(240,163,94,.95)}
+.eyebrow,.sec-head .no,.step .n,.card .n{letter-spacing:.34em}
+.eyebrow::before{content:"";display:inline-block;width:34px;height:1px;margin-right:12px;vertical-align:middle;background:linear-gradient(90deg,transparent,var(--ember-soft),var(--gold))}
+h1 em,h2 em{color:var(--gold-soft,#e3c98f)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--ember),var(--gold-soft,#e3c98f));transition:transform .45s ease}
+.btn:hover::after,.btn:active::after{transform:scaleX(1)}
+.card,.panel,.portal-card,.member-card,.book-form{border-top:1px solid rgba(227,201,143,.4)!important;box-shadow:0 34px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,214,.05)}
+.portal-card:hover,.card:hover{border-color:rgba(227,201,143,.55)!important}
+footer{position:relative}
+footer::before{content:"炭";position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:30px;height:30px;border:1px solid rgba(227,201,143,.7);border-radius:50%;display:grid;place-items:center;background:#0d0b09;color:#f3ddae;font-family:Georgia,serif;font-size:15px;box-shadow:0 0 16px rgba(226,112,58,.35)}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16)!important}
+@media(max-width:640px){body{font-size:16px}.btn{min-height:50px}.card,.panel{padding-left:22px;padding-right:22px}}
+@media(prefers-reduced-motion:reduce){.btn::after{transition:none}}
 </style>
 </head>
 <body>
@@ -107,17 +127,17 @@ main::before{content:"";position:absolute;inset:0 0 auto;height:560px;background
 <div class="wrap">
 <div class="eyebrow">Đặt bàn · Chiềng Sinh, Sơn La</div>
 <h1>Giữ bàn trước nhé,<br><em>than hồng chờ bạn.</em></h1>
-<p class="lead">Quán sắp khai trương, giờ mở cửa sẽ thông báo khi chốt ngày mở. Bạn cứ điền ngày giờ muốn tới, quán nhận được sẽ xác nhận lại. Chưa có xác nhận của quán thì bàn chưa được giữ, bạn thông cảm chờ quán nhắn lại nhé.</p>
+<p class="lead">Quán sắp khai trương, ngày giờ mở cửa sẽ được thông báo khi chốt xong. Bạn cứ chọn ngày giờ muốn tới rồi gửi, quán sẽ nhắn lại xác nhận. Khi quán chưa xác nhận, bàn vẫn chưa được giữ — bạn chờ quán một chút nhé.</p>
 
 <div class="steps">
-<div class="step"><div class="n">i.</div><h3>Điền mấy ô dưới</h3><p>Ngày, giờ, mấy người, tên với số điện thoại.</p></div>
-<div class="step"><div class="n">ii.</div><h3>Bấm gửi đặt bàn</h3><p>Yêu cầu gửi thẳng vào hệ thống của quán, chờ quán kiểm tra bàn trống.</p></div>
-<div class="step"><div class="n">iii.</div><h3>Quán xác nhận lại</h3><p>Có xác nhận mới tính là giữ bàn xong. Tới nơi, than đã hồng.</p></div>
+<div class="step"><div class="n">i.</div><h3>Điền thông tin</h3><p>Ngày giờ muốn tới, số người, tên và số điện thoại của bạn.</p></div>
+<div class="step"><div class="n">ii.</div><h3>Gửi cho quán</h3><p>Thông tin của bạn tới thẳng quán, quán kiểm tra bàn trống giúp bạn.</p></div>
+<div class="step"><div class="n">iii.</div><h3>Quán nhắn lại</h3><p>Quán xác nhận xong là bàn của bạn. Tới nơi, than đã hồng sẵn.</p></div>
 </div>
 
 <form class="book-form" id="bookForm" novalidate>
 <h2>Giữ bàn ở SUMI</h2>
-<p class="note">Giá set là giá dự kiến trước khai trương. Đặt bàn chưa cần trả trước.</p>
+<p class="note">Giá set là giá dự kiến trước khai trương. Giữ bàn không cần trả trước.</p>
 <div class="form-grid">
 <div class="field"><label for="bfDate">Ngày</label><input id="bfDate" name="date" type="date" required></div>
 <div class="field"><label for="bfTime">Giờ muốn tới</label><input id="bfTime" name="time" type="time" required></div>
@@ -141,7 +161,7 @@ main::before{content:"";position:absolute;inset:0 0 auto;height:560px;background
 <button class="btn solid" type="submit" id="bfSubmit">Gửi đặt bàn</button>
 <a class="btn" id="bfMessenger" href="https://m.me/1485452681324442" target="_blank" rel="noopener">Nhắn Messenger</a>
 </div>
-<p class="fallback">Gửi trên web không được thì nhắn quán qua <a href="https://m.me/1485452681324442" target="_blank" rel="noopener">Messenger</a>, quán xác nhận lại mới tính là giữ bàn xong.</p>
+<p class="fallback">Gửi chưa được thì nhắn quán qua <a href="https://m.me/1485452681324442" target="_blank" rel="noopener">Messenger</a>, quán sẽ xác nhận lại với bạn.</p>
 </form>
 </div>
 </main>
@@ -192,7 +212,7 @@ main::before{content:"";position:absolute;inset:0 0 auto;height:560px;background
       'Số người: '+(people==='10+'?'Hơn 10 người':people),'Tên: '+name,'Số điện thoại: '+phone];
     if(course)lines.push('Set dự kiến: '+course);
     if(note)lines.push('Ghi chú: '+note);
-    lines.push('Quán xác nhận lại giúp mình nhé. Cảm ơn SUMI!');
+    lines.push('Quán nhắn lại giúp mình nhé. Cảm ơn SUMI!');
     return{payload:{date:date,time:time,people:people,name:name,phone:phone,course:course,note:note},
            text:lines.join('\n'),dateVi:dateVi};
   }
@@ -220,14 +240,14 @@ main::before{content:"";position:absolute;inset:0 0 auto;height:560px;background
     if(!sentKey)sentKey='web-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
     r.payload.idempotencyKey=sentKey;
     submit.disabled=true;submit.textContent='Đang gửi…';
-    showStatus('Đang gửi','Đang gửi yêu cầu giữ bàn','Chờ một chút nhé, quán sắp nhận được yêu cầu của bạn.','');
+    showStatus('Đang gửi','Đang gửi tới quán','Chờ một chút nhé, quán sắp nhận được rồi.','');
     fetch(BRIDGE+'/booking',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(r.payload)})
     .then(function(res){return res.json().catch(function(){return{}}).then(function(data){return{res:res,data:data}})})
     .then(function(x){
       submit.disabled=false;submit.textContent='Gửi đặt bàn';
       if(x.res.ok&&x.data.ok){
-        showStatus('Đã gửi · Chờ quán xác nhận','Quán nhận được yêu cầu rồi',
-          'Bàn chưa được giữ ngay đâu nhé. Quán kiểm tra bàn trống rồi xác nhận lại với bạn qua số điện thoại hoặc Messenger. Chưa có xác nhận thì bàn chưa được giữ.',
+        showStatus('Đã gửi · Chờ quán nhắn lại','Quán nhận được rồi',
+          'Quán kiểm tra bàn trống rồi sẽ xác nhận lại qua số điện thoại hoặc Messenger. Chưa có xác nhận thì bàn chưa được giữ, bạn chờ quán nhé.',
           r.text);
         sentKey='';
       }else if(x.res.status===429){
@@ -235,7 +255,7 @@ main::before{content:"";position:absolute;inset:0 0 auto;height:560px;background
       }else if(x.res.status===422){
         showError('Có ô chưa đúng, bạn kiểm tra lại ngày, giờ, số người, tên với số điện thoại nhé.');
       }else{
-        showError('Chưa gửi được vào hệ thống của quán. Bạn nhắn qua Messenger giúp quán nhé, nội dung đã soạn sẵn ở nút Nhắn Messenger.');
+        showError('Chưa gửi được tới quán. Bạn nhắn qua Messenger giúp quán nhé, nội dung đã soạn sẵn rồi.');
       }
     })
     .catch(function(){

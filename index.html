@@ -283,12 +283,32 @@ section{padding:110px 0}
 .btn{transition:background .35s,color .35s,transform .35s}
 .btn:hover{transform:translateY(-1px)}
 @media(max-width:760px){section{padding:78px 0}.portal{padding:72px 0 64px}.portal-card{min-height:168px;padding:30px 24px 26px}}
+
+/* SUMI signature — vòng 炭, vệt than hồng, kẻ vàng */
+:root{--ember:#e2703a;--ember-soft:#f0a35e}
+::selection{background:rgba(226,112,58,.45);color:#fff7ea}
+body{background-color:#0d0b09;background-image:radial-gradient(720px 340px at 50% -60px,rgba(226,112,58,.13),transparent 65%)}
+.mark,.brand .mark{border-radius:50%!important;border-color:rgba(227,201,143,.85)!important;box-shadow:0 0 0 4px rgba(200,161,90,.08),0 0 22px rgba(226,112,58,.28),inset 0 0 14px rgba(226,112,58,.18)!important;color:#f3ddae!important;position:relative}
+.mark::after,.brand .mark::after{content:"";position:absolute;right:-3px;bottom:2px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd9a0,var(--ember) 65%,#8a3410);box-shadow:0 0 10px rgba(240,163,94,.95)}
+.eyebrow,.sec-head .no,.step .n,.card .n{letter-spacing:.34em}
+.eyebrow::before{content:"";display:inline-block;width:34px;height:1px;margin-right:12px;vertical-align:middle;background:linear-gradient(90deg,transparent,var(--ember-soft),var(--gold))}
+h1 em,h2 em{color:var(--gold-soft,#e3c98f)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--ember),var(--gold-soft,#e3c98f));transition:transform .45s ease}
+.btn:hover::after,.btn:active::after{transform:scaleX(1)}
+.card,.panel,.portal-card,.member-card,.book-form{border-top:1px solid rgba(227,201,143,.4)!important;box-shadow:0 34px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,214,.05)}
+.portal-card:hover,.card:hover{border-color:rgba(227,201,143,.55)!important}
+footer{position:relative}
+footer::before{content:"炭";position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:30px;height:30px;border:1px solid rgba(227,201,143,.7);border-radius:50%;display:grid;place-items:center;background:#0d0b09;color:#f3ddae;font-family:Georgia,serif;font-size:15px;box-shadow:0 0 16px rgba(226,112,58,.35)}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16)!important}
+@media(max-width:640px){body{font-size:16px}.btn{min-height:50px}.card,.panel{padding-left:22px;padding-right:22px}}
+@media(prefers-reduced-motion:reduce){.btn::after{transition:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#top"><span class="mark">炭</span><span class="name">SUMI<small>Yakiniku · Sơn La</small></span></a>
-<nav><a href="#gioi-thieu">Giới thiệu</a><a href="#signature">Món tủ</a><a href="#thuc-don">Thực đơn</a><a href="#sot-nha-lam">Sốt nhà làm</a><a href="#thanh-vien">Thành viên</a><a href="#dat-ban">Đặt bàn</a><a href="#cong-sumi">Cổng SUMI</a></nav>
+<nav><a href="#gioi-thieu">Giới thiệu</a><a href="#signature">Món tủ</a><a href="#thuc-don">Thực đơn</a><a href="#sot-nha-lam">Sốt nhà làm</a><a href="#thanh-vien">Thành viên</a><a href="#dat-ban">Đặt bàn</a><a href="#cong-sumi">Dành cho bạn</a></nav>
 <a class="btn small" href="https://m.me/1485452681324442" target="_blank" rel="noopener">Giữ bàn</a>
 </div></header>
 
@@ -303,19 +323,19 @@ section{padding:110px 0}
 <div class="sub">Yakiniku</div>
 <div class="rule"></div>
 <p class="tagline">Trời lạnh, than hồng,<br>thịt xèo trên lưới.</p>
-<p class="intro">SUMI là quán nướng than nhỏ ở Chiềng Sinh. Thịt cắt dày kiểu Nhật, sốt pha tại quán, kim chi tự muối. Không cầu kỳ đâu — chỉ mong bạn ngồi xuống, gắp miếng thịt còn nóng hổi, chấm sốt, ăn với cơm trắng là thấy đáng công đi.</p>
-<div class="actions"><a class="btn solid" href="#thuc-don">Xem thực đơn</a><a class="btn" href="https://m.me/1485452681324442" target="_blank" rel="noopener">Nhắn quán giữ bàn</a></div>
+<p class="intro">Một quán nướng than nhỏ ở Chiềng Sinh: mười bàn, thịt cắt dày, sốt pha tại quán, kim chi muối tại chỗ. Ngồi xuống bên bếp than hồng, gắp miếng thịt vừa chín tới, chấm sốt, ăn cùng cơm nóng — đơn giản vậy thôi mà nhớ mãi.</p>
+<div class="actions"><a class="btn solid" href="#thuc-don">Xem thực đơn</a><a class="btn" href="https://m.me/1485452681324442" target="_blank" rel="noopener">Giữ bàn trước</a></div>
 <div class="hero-meta"><b>10 bàn</b><i>·</i><b>40 chỗ</b><i>·</i><b>150.000–200.000đ</b> / người</div>
 </div></div>
 
 <!-- CỔNG SUMI DUY NHẤT -->
 <section class="portal" id="cong-sumi"><div class="wrap">
-<div class="sec-head reveal"><div class="no">Cổng SUMI</div><h2>Một link, <em>tất cả SUMI.</em></h2><p class="lead">Khách, nhân viên và chủ quán vào đúng chỗ từ đây. Mọi phần dùng chung dữ liệu đồng bộ từ POS tại quán.</p></div>
+<div class="sec-head reveal"><div class="no">Dành cho bạn</div><h2>Mọi thứ bạn cần, <em>ở ngay đây.</em></h2><p class="lead">Giữ bàn, xem điểm, gọi món tại bàn — chọn đúng việc bạn cần, còn lại để quán lo.</p></div>
 <div class="portal-grid">
-<a class="portal-card reveal" href="dat-ban.html"><b>Đặt bàn</b><span>Giữ bàn trước, quán xác nhận rồi mới tính là đã giữ.</span></a>
-<a class="portal-card reveal" href="#thanh-vien"><b>Tích điểm</b><span>Tra điểm, hạng thành viên và đổi ưu đãi bằng số điện thoại với mã PIN.</span></a>
-<a class="portal-card reveal" href="qr-goi-mon.html"><b>QR gọi món</b><span>Chỉ dùng khi nối WiFi quán và quét QR riêng của bàn.</span></a>
-</div><p class="portal-note">Link chính duy nhất: sumi-yakiniku-son-la.onrender.com</p>
+<a class="portal-card reveal" href="dat-ban.html"><b>Đặt bàn</b><span>Chọn ngày giờ bạn muốn tới, quán xác nhận lại là bàn của bạn.</span></a>
+<a class="portal-card reveal" href="#thanh-vien"><b>Tích điểm</b><span>Xem điểm, hạng thành viên và quà bạn đổi được, chỉ bằng số điện thoại.</span></a>
+<a class="portal-card reveal" href="qr-goi-mon.html"><b>QR gọi món</b><span>Ngồi vào bàn, nối WiFi quán, quét mã riêng là gọi được món.</span></a>
+</div><p class="portal-note">SUMI Yakiniku · Chiềng Sinh, Sơn La</p>
 </div></section>
 
 <!-- GIỚI THIỆU -->
@@ -492,14 +512,14 @@ section{padding:110px 0}
 <p class="lead">Giờ mở cửa quán sẽ thông báo khi chốt ngày khai trương. Muốn giữ bàn, bạn điền mấy ô dưới đây rồi gửi qua Messenger — quán đọc được sẽ trả lời xác nhận. Chưa có tin xác nhận thì bàn chưa được giữ, bạn thông cảm chờ quán nhắn lại nhé.</p>
 </div>
 <div class="steps">
-<div class="step reveal"><div class="n">i.</div><h3>Điền mấy ô dưới</h3><p>Ngày, giờ, mấy người, tên với số điện thoại.</p></div>
+<div class="step reveal"><div class="n">i.</div><h3>Điền thông tin</h3><p>Ngày giờ muốn tới, số người, tên và số điện thoại của bạn.</p></div>
 <div class="step reveal d1"><div class="n">ii.</div><h3>Bấm gửi qua Messenger</h3><p>Nội dung soạn sẵn rồi, bạn chỉ cần bấm gửi. Quán kiểm tra bàn trống rồi xác nhận lại.</p></div>
 <div class="step reveal d2"><div class="n">iii.</div><h3>Tới nơi, than đã hồng</h3><p>Ngồi xuống là nướng được luôn, kim chi với sốt đã để sẵn trên bàn.</p></div>
 </div>
 
 <form class="book-form reveal" id="bookForm" novalidate>
 <h3>Giữ bàn ở SUMI</h3>
-<p class="note">Điền xong bấm nút gửi, Messenger sẽ mở với nội dung viết sẵn. Quán xác nhận lại mới tính là giữ bàn xong.</p>
+<p class="note">Điền xong bấm nút gửi, Messenger sẽ mở với nội dung viết sẵn. Quán nhắn lại mới tính là giữ bàn xong.</p>
 <div class="form-grid">
 <div class="field"><label for="bfDate">Ngày</label><input id="bfDate" name="date" type="date" required></div>
 <div class="field"><label for="bfTime">Giờ</label><input id="bfTime" name="time" type="time" required></div>
@@ -610,7 +630,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape')close()});
     var lines=['Chào SUMI, mình muốn giữ bàn.','Ngày: '+dateVi,'Giờ: '+time,'Số người: '+people,'Tên: '+name,'Số điện thoại: '+phone];
     if(course)lines.push('Set dự kiến: '+course);
     if(note)lines.push('Ghi chú: '+note);
-    lines.push('Quán xác nhận lại giúp mình nhé. Cảm ơn SUMI!');
+    lines.push('Quán nhắn lại giúp mình nhé. Cảm ơn SUMI!');
     return{text:lines.join('\n')};
   }
   function showError(problems){

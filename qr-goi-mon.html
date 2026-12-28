@@ -31,20 +31,40 @@ h1 em{font-style:italic;color:var(--gold-soft)}
 footer{border-top:1px solid var(--line);padding:44px 0 54px;color:var(--muted);font-size:14px;text-align:center}
 footer .mark2{font-family:var(--serif);font-size:26px;color:var(--gold-soft)}
 @media(max-width:760px){main{padding-top:126px}.card{padding:28px 24px}.steps{grid-template-columns:1fr}.btn{display:block;text-align:center}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style></head>
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* SUMI signature — vòng 炭, vệt than hồng, kẻ vàng */
+:root{--ember:#e2703a;--ember-soft:#f0a35e}
+::selection{background:rgba(226,112,58,.45);color:#fff7ea}
+body{background-color:#0d0b09;background-image:radial-gradient(720px 340px at 50% -60px,rgba(226,112,58,.13),transparent 65%)}
+.mark,.brand .mark{border-radius:50%!important;border-color:rgba(227,201,143,.85)!important;box-shadow:0 0 0 4px rgba(200,161,90,.08),0 0 22px rgba(226,112,58,.28),inset 0 0 14px rgba(226,112,58,.18)!important;color:#f3ddae!important;position:relative}
+.mark::after,.brand .mark::after{content:"";position:absolute;right:-3px;bottom:2px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd9a0,var(--ember) 65%,#8a3410);box-shadow:0 0 10px rgba(240,163,94,.95)}
+.eyebrow,.sec-head .no,.step .n,.card .n{letter-spacing:.34em}
+.eyebrow::before{content:"";display:inline-block;width:34px;height:1px;margin-right:12px;vertical-align:middle;background:linear-gradient(90deg,transparent,var(--ember-soft),var(--gold))}
+h1 em,h2 em{color:var(--gold-soft,#e3c98f)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--ember),var(--gold-soft,#e3c98f));transition:transform .45s ease}
+.btn:hover::after,.btn:active::after{transform:scaleX(1)}
+.card,.panel,.portal-card,.member-card,.book-form{border-top:1px solid rgba(227,201,143,.4)!important;box-shadow:0 34px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,214,.05)}
+.portal-card:hover,.card:hover{border-color:rgba(227,201,143,.55)!important}
+footer{position:relative}
+footer::before{content:"炭";position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:30px;height:30px;border:1px solid rgba(227,201,143,.7);border-radius:50%;display:grid;place-items:center;background:#0d0b09;color:#f3ddae;font-family:Georgia,serif;font-size:15px;box-shadow:0 0 16px rgba(226,112,58,.35)}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16)!important}
+@media(max-width:640px){body{font-size:16px}.btn{min-height:50px}.card,.panel{padding-left:22px;padding-right:22px}}
+@media(prefers-reduced-motion:reduce){.btn::after{transition:none}}
+</style></head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">炭</span><span class="name">SUMI<small>YAKINIKU · SƠN LA</small></span></a><a class="back" href="index.html#cong-sumi">Cổng SUMI</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">炭</span><span class="name">SUMI<small>YAKINIKU · SƠN LA</small></span></a><a class="back" href="index.html#cong-sumi">Dành cho bạn</a></div></header>
 <main><div class="ghost" aria-hidden="true">炭</div><div class="wrap">
-<div class="eyebrow">Gọi món tại bàn</div><h1>Ngồi yên, <em>quét mã là gọi được.</em></h1><p class="lead">Không cần vẫy tay gọi nhân viên. Quét mã riêng của bàn, chọn món, gửi đi — nhân viên duyệt xong món xuống bếp.</p>
+<div class="eyebrow">Gọi món tại bàn</div><h1>Ngồi yên, <em>quét mã là gọi được.</em></h1><p class="lead">Không cần vẫy tay gọi nhân viên nữa. Quét mã riêng của bàn, chọn món, gửi đi — nhân viên duyệt xong là bếp làm ngay.</p>
 
 <div class="cards"><div class="card"><div class="n">Cách dùng</div><h2>Chỉ dùng trong quán</h2>
 <div class="steps">
-<div class="step"><div class="n">01</div><h3>Nối WiFi quán</h3><p>Điện thoại phải đang ở mạng WiFi của quán mới mở được trang gọi món.</p></div>
-<div class="step"><div class="n">02</div><h3>Quét mã của bàn</h3><p>Mỗi bàn một mã riêng, nhân viên cấp khi bạn ngồi vào. Mã bàn khác không dùng được.</p></div>
-<div class="step"><div class="n">03</div><h3>Chọn món, gửi đi</h3><p>Chọn món, vị sốt, ghi chú nếu cần. Gửi xong cứ ngồi chờ, bếp nhận ngay khi nhân viên duyệt.</p></div>
+<div class="step"><div class="n">01</div><h3>Nối WiFi quán</h3><p>Điện thoại nối WiFi của quán mới mở được trang gọi món.</p></div>
+<div class="step"><div class="n">02</div><h3>Quét mã của bàn</h3><p>Mỗi bàn một mã riêng, nhân viên đưa khi bạn ngồi vào. Mã của bàn khác không dùng được.</p></div>
+<div class="step"><div class="n">03</div><h3>Chọn món, gửi đi</h3><p>Chọn món, chọn vị, ghi chú nếu cần. Gửi xong cứ thong thả ngồi chờ, bếp nhận ngay khi nhân viên duyệt.</p></div>
 <div class="step"><div class="n">04</div><h3>Thanh toán xong, mã hết hạn</h3><p>Lượt khách sau là mã mới. Ra khỏi quán, mã cũ không gọi thêm được nữa.</p></div>
 </div></div></div>
-<p class="note">Ngoài mạng quán không gọi món được — đó là cách quán tránh người lạ gọi linh tinh.</p>
+<p class="note">Ngoài WiFi quán thì không gọi món được — vậy mới tránh được người lạ gọi linh tinh vào bàn của bạn.</p>
 </div></main>
 <footer><div class="mark2">炭</div><p>Than hồng, thịt cắt dày, sốt tự pha — hẹn bạn ở quán.</p></footer>
 </body></html>

@@ -95,6 +95,26 @@ input:focus,select:focus,textarea:focus{outline:1px solid var(--gold);box-shadow
 .day{border-radius:3px}
 nav.tabs{background:rgba(13,11,9,.94);border-top:1px solid rgba(200,161,90,.3)}
 nav.tabs button.on{color:#e3c98f}
+
+/* SUMI signature — vòng 炭, vệt than hồng, kẻ vàng */
+:root{--ember:#e2703a;--ember-soft:#f0a35e}
+::selection{background:rgba(226,112,58,.45);color:#fff7ea}
+body{background-color:#0d0b09;background-image:radial-gradient(720px 340px at 50% -60px,rgba(226,112,58,.13),transparent 65%)}
+.mark,.brand .mark{border-radius:50%!important;border-color:rgba(227,201,143,.85)!important;box-shadow:0 0 0 4px rgba(200,161,90,.08),0 0 22px rgba(226,112,58,.28),inset 0 0 14px rgba(226,112,58,.18)!important;color:#f3ddae!important;position:relative}
+.mark::after,.brand .mark::after{content:"";position:absolute;right:-3px;bottom:2px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd9a0,var(--ember) 65%,#8a3410);box-shadow:0 0 10px rgba(240,163,94,.95)}
+.eyebrow,.sec-head .no,.step .n,.card .n{letter-spacing:.34em}
+.eyebrow::before{content:"";display:inline-block;width:34px;height:1px;margin-right:12px;vertical-align:middle;background:linear-gradient(90deg,transparent,var(--ember-soft),var(--gold))}
+h1 em,h2 em{color:var(--gold-soft,#e3c98f)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--ember),var(--gold-soft,#e3c98f));transition:transform .45s ease}
+.btn:hover::after,.btn:active::after{transform:scaleX(1)}
+.card,.panel,.portal-card,.member-card,.book-form{border-top:1px solid rgba(227,201,143,.4)!important;box-shadow:0 34px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,214,.05)}
+.portal-card:hover,.card:hover{border-color:rgba(227,201,143,.55)!important}
+footer{position:relative}
+footer::before{content:"炭";position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:30px;height:30px;border:1px solid rgba(227,201,143,.7);border-radius:50%;display:grid;place-items:center;background:#0d0b09;color:#f3ddae;font-family:Georgia,serif;font-size:15px;box-shadow:0 0 16px rgba(226,112,58,.35)}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16)!important}
+@media(max-width:640px){body{font-size:16px}.btn{min-height:50px}.card,.panel{padding-left:22px;padding-right:22px}}
+@media(prefers-reduced-motion:reduce){.btn::after{transition:none}}
 </style>
 </head>
 <body>
@@ -112,17 +132,17 @@ nav.tabs button.on{color:#e3c98f}
   <div id="loginView">
     <div class="hero">
       <h2>Đăng nhập nhân viên</h2>
-      <p>Dùng đúng tài khoản của bạn trong app SUMI MANAGEMENT ở quán. Đăng nhập xong bạn xem được ca làm, giờ chấm công, lương của chính mình và gửi yêu cầu cho chủ quán.</p>
+      <p>Đăng nhập bằng tài khoản của riêng bạn. Ca làm, giờ công, lương và yêu cầu của bạn đều ở đây.</p>
     </div>
     <div class="alert" id="loginError" role="alert"></div>
     <form class="card" id="loginForm" autocomplete="on">
       <label for="loginUser">Tên đăng nhập</label>
-      <input id="loginUser" name="username" autocomplete="username" required placeholder="Tên đăng nhập trong app SUMI">
+      <input id="loginUser" name="username" autocomplete="username" required placeholder="Tên đăng nhập của bạn">
       <label for="loginPass">Mật khẩu</label>
-      <input id="loginPass" name="password" type="password" autocomplete="current-password" required placeholder="Mật khẩu app SUMI của bạn">
+      <input id="loginPass" name="password" type="password" autocomplete="current-password" required placeholder="Mật khẩu của bạn">
       <p></p>
       <button class="fill" type="submit" id="loginBtn" style="width:100%">Đăng nhập</button>
-      <p class="muted">Chưa đăng nhập được? Có thể máy quán chưa đồng bộ tài khoản của bạn lên web. Báo chủ quán mở exe SUMI ở quán (máy có mạng) rồi thử lại sau ít phút. Máy chủ web miễn phí cũng có thể cần khoảng 1 phút để thức dậy ở lần mở đầu tiên.</p>
+      <p class="muted">Chưa vào được? Báo chủ quán kiểm tra tài khoản của bạn ở quán rồi thử lại sau ít phút. Lần mở đầu tiên trong ngày, trang có thể cần khoảng một phút để sẵn sàng.</p>
     </form>
   </div>
 
@@ -130,7 +150,7 @@ nav.tabs button.on{color:#e3c98f}
   <div id="appView" class="hidden">
     <div class="hero">
       <h2 id="greeting">Chào bạn</h2>
-      <p id="syncInfo">Đang tải dữ liệu từ máy quán…</p>
+      <p id="syncInfo">Đang tải ca làm của bạn…</p>
       <div class="who"><div class="avatar" id="avatar">NV</div>
         <div><b id="whoName"></b><span id="whoMeta"></span></div>
       </div>
@@ -146,7 +166,7 @@ nav.tabs button.on{color:#e3c98f}
     <!-- CA LÀM -->
     <section class="panel on" id="tab-ca">
       <h3 class="sec"><i>01</i> Ca sắp tới của bạn</h3>
-      <p class="sub">Ca do chủ quán xếp trên máy quán. Muốn nghỉ hoặc đổi ca thì gửi yêu cầu ở dưới, chủ quán duyệt mới tính.</p>
+      <p class="sub">Ca do chủ quán xếp cho bạn. Muốn nghỉ hay đổi ca, gửi yêu cầu ở dưới và chờ chủ quán duyệt nhé.</p>
       <div id="shifts"></div>
 
       <h3 class="sec"><i>02</i> Đăng ký ca rảnh</h3>
@@ -196,21 +216,21 @@ nav.tabs button.on{color:#e3c98f}
       </form>
 
       <h3 class="sec"><i>05</i> Yêu cầu của bạn</h3>
-      <p class="sub">Yêu cầu mới gửi hiện “Chờ duyệt”. Khi máy quán nhận được sẽ hiện “Đã tới máy quán”, chủ quán duyệt xong hiện kết quả ở đây.</p>
+      <p class="sub">Yêu cầu bạn gửi sẽ hiện ở đây. Chủ quán duyệt xong, kết quả cũng hiện ngay tại đây.</p>
       <div id="myRequests"></div>
     </section>
 
     <!-- CHẤM CÔNG -->
     <section class="panel" id="tab-chamcong">
       <h3 class="sec"><i>01</i> Giờ chấm công của bạn</h3>
-      <p class="sub">Chấm công vẫn làm tại quán bằng thẻ QR trên máy quầy. Trang này chỉ để xem lại giờ vào, giờ ra và giờ công của bạn.</p>
+      <p class="sub">Chấm công vẫn quét thẻ tại quán như thường. Trang này để bạn xem lại giờ vào, giờ ra và giờ công của mình.</p>
       <div class="card" id="attendanceBox"></div>
     </section>
 
     <!-- LƯƠNG -->
     <section class="panel" id="tab-luong">
       <h3 class="sec"><i>01</i> Lương của bạn</h3>
-      <p class="sub">Số liệu lấy từ máy quán sau mỗi lần đồng bộ. Thấy sai giờ công hay tiền lương thì báo chủ quán kiểm tra trên máy quán.</p>
+      <p class="sub">Giờ công và lương của bạn hiện ở đây. Thấy chỗ nào chưa đúng, báo chủ quán kiểm tra giúp bạn nhé.</p>
       <div id="payrollBox"></div>
       <h3 class="sec"><i>02</i> Tạm ứng</h3>
       <div id="advancesBox"></div>
@@ -219,7 +239,7 @@ nav.tabs button.on{color:#e3c98f}
     <!-- THỰC ĐƠN -->
     <section class="panel" id="tab-menu">
       <h3 class="sec"><i>01</i> Thực đơn của quán</h3>
-      <p class="sub">Thực đơn và món hết lấy từ máy quán. Món ghi “Hết món” thì đừng nhận order, gợi ý món khác cho khách.</p>
+      <p class="sub">Thực đơn mới nhất của quán ở đây. Món nào ghi “Hết món” thì đừng nhận gọi món đó, gợi ý món khác cho khách nhé.</p>
       <div id="soldOutBox"></div>
       <input class="search" id="dishSearch" placeholder="Tìm món… ví dụ: lưỡi bò">
       <div class="chips" id="dishCats"></div>
@@ -233,7 +253,7 @@ nav.tabs button.on{color:#e3c98f}
       <div id="notes"></div>
 
       <h3 class="sec"><i>02</i> Báo hết nguyên liệu</h3>
-      <p class="sub">Thấy nguyên liệu sắp hết thì báo ở đây để chủ quán nhập thêm. Báo sớm trước ca đông khách nhé.</p>
+      <p class="sub">Thấy nguyên liệu sắp hết, báo ngay ở đây để chủ quán nhập thêm. Báo sớm trước giờ đông khách là tốt nhất.</p>
       <form class="card" id="stockForm">
         <label>Nguyên liệu / món sắp hết</label>
         <input name="ingredient" required maxlength="120" placeholder="Ví dụ: ba chỉ bò, kim chi, than hoa">
@@ -282,8 +302,8 @@ nav.tabs button.on{color:#e3c98f}
 </main>
 
 <footer>
-  SUMI YAKINIKU Sơn La · Web nhân viên.<br>
-  Ca, chấm công và lương đồng bộ từ máy quán; số liệu mới nhất sau khi exe ở quán đồng bộ. Bạn chỉ xem được dữ liệu của chính mình.
+  SUMI YAKINIKU Sơn La · Dành cho nhân viên SUMI.<br>
+  Ca làm, giờ công và lương của bạn — chỉ mình bạn xem được.
 </footer>
 
 <nav class="tabs" id="tabs">
@@ -346,7 +366,7 @@ const SCOPE_LABEL = { full: "Cả ngày", lunch: "Ca trưa", evening: "Ca tối"
 function requestStatus(status) {
   return {
     pending: ["Chờ duyệt", "gold"],
-    imported: ["Đã tới máy quán · chờ duyệt", "gold"],
+    imported: ["Đã gửi · chờ duyệt", "gold"],
     approved: ["Đã duyệt", "green"],
     rejected: ["Không duyệt", "red"],
     cancelled: ["Đã hủy", "red"],
@@ -376,7 +396,7 @@ async function api(path, { method = "GET", body, auth = false } = {}) {
   try { json = await res.json(); } catch { /* máy chủ trả không phải JSON */ }
   return { status: res.status, json };
 }
-const NETWORK_MSG = "Không nối được máy chủ SUMI. Kiểm tra mạng rồi thử lại — máy chủ miễn phí có thể cần khoảng 1 phút để thức dậy ở lần mở đầu tiên.";
+const NETWORK_MSG = "Chưa nối được tới SUMI. Kiểm tra mạng rồi thử lại nhé — lần mở đầu tiên trong ngày có thể cần khoảng một phút.";
 
 function showLogin(message) {
   $("#loginView").classList.remove("hidden");
@@ -403,9 +423,9 @@ async function loadMe() {
   let r;
   try { r = await api("/employee/me", { auth: true }); }
   catch { $("#appAlert").textContent = NETWORK_MSG; $("#appAlert").classList.add("show"); return false; }
-  if (r.status === 401) { logout("Phiên đăng nhập đã hết hạn hoặc tài khoản không còn trên máy quán. Đăng nhập lại nhé."); return false; }
+  if (r.status === 401) { logout("Bạn đã đăng xuất hoặc phiên đã hết hạn. Đăng nhập lại nhé."); return false; }
   if (r.status !== 200 || !r.json?.employee) {
-    $("#appAlert").textContent = "Máy chủ trả lỗi khi tải dữ liệu của bạn. Thử bấm Tải lại sau ít phút.";
+    $("#appAlert").textContent = "Trang đang trục trặc một chút. Bấm Tải lại sau ít phút nhé.";
     $("#appAlert").classList.add("show"); return false;
   }
   $("#appAlert").classList.remove("show");
@@ -434,7 +454,7 @@ function renderAll() {
     ? `Chào ${e.displayName}, ca hôm nay ${todayShift.start}–${todayShift.end || "?"}`
     : `Chào ${e.displayName}`;
   $("#syncInfo").textContent =
-    `Dữ liệu đồng bộ từ máy quán lúc ${fmtDateTime(meData.syncedAt)}. Ca, giờ công và lương mới nhất hiện sau khi exe ở quán đồng bộ tiếp.`;
+    `Cập nhật lúc ${fmtDateTime(meData.syncedAt)}. Ca làm, giờ công và lương mới nhất sẽ hiện tại đây.`;
   $("#avatar").textContent = e.displayName.split(/\s+/).slice(-2).map((w) => w[0] || "").join("").toUpperCase() || "NV";
   $("#whoName").textContent = e.displayName;
   $("#whoMeta").textContent = [e.position, e.hourlyRate ? fmtMoney(e.hourlyRate) + "/giờ" : "", e.staffId]
@@ -478,7 +498,7 @@ function shiftCard(s) {
 function renderShifts(shifts) {
   $("#shifts").innerHTML = shifts.length
     ? shifts.slice(0, 21).map(shiftCard).join("")
-    : `<div class="card muted">Chưa có ca sắp tới nào được xếp cho bạn trên máy quán. Đăng ký ca rảnh ở dưới để chủ quán xếp ca nhé.</div>`;
+    : `<div class="card muted">Bạn chưa được xếp ca sắp tới. Đăng ký ngày rảnh ở dưới để chủ quán xếp ca cho bạn nhé.</div>`;
 }
 
 function requestCard(r) {
@@ -505,7 +525,7 @@ function renderRequests(requests) {
 function renderAttendance(attendance) {
   const list = [...attendance].sort((a, b) => String(b.checkInAt).localeCompare(String(a.checkInAt)));
   if (!list.length) {
-    $("#attendanceBox").innerHTML = `<span class="muted">Chưa có giờ chấm công nào đồng bộ từ máy quán. Chấm công tại quán bằng thẻ QR rồi chờ máy quán đồng bộ.</span>`;
+    $("#attendanceBox").innerHTML = `<span class="muted">Chưa có giờ chấm công nào. Quét thẻ tại quán xong, giờ công của bạn sẽ hiện ở đây.</span>`;
     return;
   }
   const total = list.reduce((s, a) => s + attendanceMinutes(a), 0);
@@ -539,7 +559,7 @@ function renderPayroll(e) {
       </table>
       ${p.paidAt ? `<p class="muted">Đã trả lúc ${esc(fmtDateTime(p.paidAt))}.</p>` : ""}
     </div>`;
-  }).join("") : `<div class="card muted">Chưa có bảng lương nào đồng bộ từ máy quán. Lương hiện ở đây sau khi chủ quán chốt lương trên máy quán và đồng bộ.</div>`;
+  }).join("") : `<div class="card muted">Chưa có bảng lương nào. Chủ quán chốt lương xong, bảng lương của bạn sẽ hiện ở đây.</div>`;
 
   const adv = [...e.advances].sort((a, b) => String(b.advanceDate).localeCompare(String(a.advanceDate)));
   $("#advancesBox").innerHTML = adv.length
@@ -597,7 +617,7 @@ async function loadMenu() {
   }
   if (r.status === 404) {
     menuState = "not_synced";
-    $("#dishes").innerHTML = `<div class="card muted">Thực đơn chưa được đồng bộ từ máy quán lên web. Báo chủ quán mở exe ở quán để đồng bộ, rồi bấm Tải lại.</div>`;
+    $("#dishes").innerHTML = `<div class="card muted">Thực đơn chưa hiện được. Báo chủ quán kiểm tra rồi bấm Tải lại nhé.</div>`;
     return;
   }
   if (r.status !== 200 || !Array.isArray(r.json?.items)) {
@@ -721,11 +741,11 @@ $("#loginForm").addEventListener("submit", async (ev) => {
       return;
     }
     showLogin(r.status === 401
-      ? "Sai tên đăng nhập hoặc mật khẩu. Nếu chắc chắn đúng, có thể máy quán chưa đồng bộ tài khoản của bạn lên web — báo chủ quán mở exe ở quán (máy có mạng) rồi thử lại sau ít phút."
+      ? "Tên đăng nhập hoặc mật khẩu chưa đúng. Nếu bạn chắc chắn mình nhập đúng, báo chủ quán kiểm tra tài khoản giúp bạn rồi thử lại sau ít phút."
       : r.status === 429
         ? "Bạn thử đăng nhập quá nhiều lần. Chờ khoảng 10 phút rồi thử lại nhé."
         : r.status === 503
-          ? "Máy chủ web chưa được cấu hình xong cho nhân viên đăng nhập. Báo chủ quán kiểm tra lại nhé."
+          ? "Phần đăng nhập nhân viên chưa sẵn sàng. Báo chủ quán kiểm tra giúp bạn nhé."
           : "Đăng nhập chưa được. Thử lại sau ít phút.");
   } catch {
     showLogin(NETWORK_MSG);
@@ -736,7 +756,7 @@ $("#loginForm").addEventListener("submit", async (ev) => {
 $("#logoutBtn").onclick = () => logout("");
 $("#refreshBtn").onclick = async () => {
   if (menuState !== "ok") menuState = "idle";
-  if (await loadMe()) { toast("Đã tải dữ liệu mới nhất từ máy chủ."); loadMenu(); }
+  if (await loadMe()) { toast("Đã cập nhật mới nhất."); loadMenu(); }
 };
 
 /* Tabs */
