@@ -25,3 +25,15 @@ Lưu ý gói miễn phí: web tĩnh Render không ngủ như web service động
 - Số điện thoại quán (web cố ý không ghi số chưa chốt).
 - Giá chính thức (web ghi rõ giá tham khảo).
 - Ảnh thật của quán thay ảnh phối cảnh.
+
+## Đặt bàn chọn bàn + thành viên (28/12/2026)
+- `dat-ban.html` và form đặt bàn trang chủ có ô chọn khu vực/bàn mong muốn
+  (Không chọn, Gần bếp than, Trong nhà yên tĩnh, Gần cửa sổ, Bàn 1–10);
+  ghi rõ chỉ là mong muốn, quán xác nhận mới giữ. `dat-ban.html` gửi kèm
+  `tablePreference` trong `POST /booking` tới cầu nối.
+- Mục Thành viên trang chủ: tự đăng ký bằng số điện thoại + PIN tự đặt
+  (quán chưa dùng mã xác minh qua tin nhắn, nhân viên xác nhận tại quầy
+  lần đầu), hiện QR thành viên vẽ bằng JS thuần trong trang (không thư
+  viện ngoài), mã giới thiệu bạn bè (cả hai +20 điểm khi quán xác nhận),
+  tra điểm, đổi điểm lấy voucher có mã, lịch sử điểm. Dữ liệu qua cầu nối
+  `https://sumi-messenger-bridge.onrender.com/loyalty/*`.

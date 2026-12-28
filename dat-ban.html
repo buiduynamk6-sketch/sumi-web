@@ -57,6 +57,7 @@ h1 em{font-style:italic;color:var(--gold-soft)}
 .field label{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
 .field input,.field select,.field textarea{background:#0d0b09;border:1px solid var(--line);color:var(--ink);padding:14px 16px;font:inherit;font-size:16px;border-radius:0;color-scheme:dark;width:100%}
 .field textarea{min-height:96px;resize:vertical}
+.field .hint{font-size:13px;color:var(--muted);letter-spacing:0;text-transform:none;line-height:1.6}
 .field input:focus,.field select:focus,.field textarea:focus{outline:1px solid var(--gold);border-color:var(--gold)}
 .people-row{display:flex;flex-wrap:wrap;gap:8px}
 .people-row button{flex:1 0 44px;padding:12px 0;background:#0d0b09;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:15px;cursor:pointer}
@@ -126,8 +127,8 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <div class="ghost" aria-hidden="true">炭</div>
 <div class="wrap">
 <div class="eyebrow">Đặt bàn · Chiềng Sinh, Sơn La</div>
-<h1>Giữ bàn trước nhé,<br><em>than hồng chờ bạn.</em></h1>
-<p class="lead">Quán sắp khai trương, ngày giờ mở cửa sẽ được thông báo khi chốt xong. Bạn cứ chọn ngày giờ muốn tới rồi gửi, quán sẽ nhắn lại xác nhận. Khi quán chưa xác nhận, bàn vẫn chưa được giữ — bạn chờ quán một chút nhé.</p>
+<h1>Dự định ghé SUMI?<br><em>Đặt bàn trước để quán chuẩn bị nhé.</em></h1>
+<p class="lead">SUMI hiện đang trong giai đoạn chuẩn bị khai trương tại Chiềng Sinh, Sơn La. Bạn gửi trước ngày giờ, số lượng khách và thông tin liên hệ; quán sẽ kiểm tra tình trạng bàn rồi phản hồi xác nhận qua Messenger. Yêu cầu chỉ được tính là đặt bàn thành công sau khi nhận được xác nhận từ SUMI.</p>
 
 <div class="steps">
 <div class="step"><div class="n">i.</div><h3>Điền thông tin</h3><p>Ngày giờ muốn tới, số người, tên và số điện thoại của bạn.</p></div>
@@ -136,7 +137,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 </div>
 
 <form class="book-form" id="bookForm" novalidate>
-<h2>Giữ bàn ở SUMI</h2>
+<h2>Giữ bàn tại SUMI</h2>
 <p class="note">Giá set là giá dự kiến trước khai trương. Giữ bàn không cần trả trước.</p>
 <div class="form-grid">
 <div class="field"><label for="bfDate">Ngày</label><input id="bfDate" name="date" type="date" required></div>
@@ -153,6 +154,22 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <option>SET PHẦN HIẾM — 349.000đ/người</option>
 <option>Gọi món lẻ</option>
 </select></div>
+<div class="field full"><label for="bfTablePref">Khu vực / bàn mong muốn</label><select id="bfTablePref" name="tablePreference">
+<option value="">Không chọn — quán xếp bàn giúp mình</option>
+<option>Gần bếp than</option>
+<option>Trong nhà yên tĩnh</option>
+<option>Gần cửa sổ</option>
+<option>Bàn 1</option>
+<option>Bàn 2</option>
+<option>Bàn 3</option>
+<option>Bàn 4</option>
+<option>Bàn 5</option>
+<option>Bàn 6</option>
+<option>Bàn 7</option>
+<option>Bàn 8</option>
+<option>Bàn 9</option>
+<option>Bàn 10</option>
+</select><span class="hint">Chỉ là mong muốn thôi nhé — quán kiểm tra rồi xác nhận lại mới giữ được khu vực/bàn này cho bạn.</span></div>
 <div class="field full"><label for="bfNote">Ghi chú</label><textarea id="bfNote" name="note" placeholder="Sinh nhật, ghế trẻ em, ít cay, bàn yên tĩnh…"></textarea></div>
 </div>
 <div class="form-error" id="bfError" role="alert"></div>
@@ -194,7 +211,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
   function val(id){return document.getElementById(id).value.trim()}
   function collect(){
     var date=val('bfDate'),time=val('bfTime'),name=val('bfName'),phone=val('bfPhone'),
-        course=val('bfCourse'),note=val('bfNote');
+        course=val('bfCourse'),note=val('bfNote'),tablePreference=val('bfTablePref');
     var problems=[];
     if(!date)problems.push('chọn ngày');
     else if(date<dateEl.min)problems.push('ngày không được ở quá khứ');
@@ -211,9 +228,10 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
     var lines=['Chào SUMI, mình muốn giữ bàn.','Ngày: '+dateVi,'Giờ: '+time,
       'Số người: '+(people==='10+'?'Hơn 10 người':people),'Tên: '+name,'Số điện thoại: '+phone];
     if(course)lines.push('Set dự kiến: '+course);
+    if(tablePreference)lines.push('Khu vực/bàn mong muốn: '+tablePreference+' (quán xác nhận giúp mình nhé)');
     if(note)lines.push('Ghi chú: '+note);
     lines.push('Quán nhắn lại giúp mình nhé. Cảm ơn SUMI!');
-    return{payload:{date:date,time:time,people:people,name:name,phone:phone,course:course,note:note},
+    return{payload:{date:date,time:time,people:people,name:name,phone:phone,course:course,tablePreference:tablePreference,note:note},
            text:lines.join('\n'),dateVi:dateVi};
   }
   function showError(msg){

@@ -255,6 +255,17 @@ button.btn{background:transparent;cursor:pointer;font-family:inherit}
 .loyalty-result .bal{font-family:var(--serif);font-size:40px;color:var(--gold-soft)}
 .loyalty-result li button{margin-left:12px;background:none;border:1px solid var(--gold);color:var(--gold-soft);padding:6px 14px;font:inherit;cursor:pointer}
 .loyalty-msg{margin-top:14px;color:var(--muted)}
+.field .hint{display:block;margin-top:8px;font-size:13px;color:var(--muted);line-height:1.6}
+.member-qr{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:18px;border:1px solid var(--line);padding:18px;background:rgba(226,112,58,.05)}
+.member-qr canvas{width:148px;height:148px;background:#fff;padding:6px;box-sizing:border-box}
+.member-qr .code{font-family:var(--serif);font-size:26px;letter-spacing:.08em;color:var(--gold-soft);word-break:break-all}
+.member-qr .ref{margin-top:10px;color:var(--muted)}
+.member-qr .ref b{color:var(--ink);letter-spacing:.06em}
+.copy-btn{margin-left:10px;background:none;border:1px solid var(--gold);color:var(--gold-soft);padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+.copy-btn:hover{background:var(--gold);color:#171310}
+.pending-note{margin-top:16px;border:1px solid rgba(226,112,58,.55);padding:14px 16px;color:#f0c4ae;font-size:14px}
+.voucher-code{font-family:var(--serif);letter-spacing:.08em;color:var(--gold-soft)}
+.loyalty-sep{border:0;border-top:1px solid var(--line);margin:28px 0 4px}
 
 /* ===== premium layer 28/12 ===== */
 body{background:radial-gradient(1200px 600px at 50% -10%,#1d150c 0,#0d0b09 55%)}
@@ -322,10 +333,10 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <h1>SUMI</h1>
 <div class="sub">Yakiniku</div>
 <div class="rule"></div>
-<p class="tagline">Trời lạnh, than hồng,<br>thịt xèo trên lưới.</p>
-<p class="intro">Một quán nướng than nhỏ ở Chiềng Sinh: mười bàn, thịt cắt dày, sốt pha tại quán, kim chi muối tại chỗ. Ngồi xuống bên bếp than hồng, gắp miếng thịt vừa chín tới, chấm sốt, ăn cùng cơm nóng — đơn giản vậy thôi mà nhớ mãi.</p>
-<div class="actions"><a class="btn solid" href="#thuc-don">Xem thực đơn</a><a class="btn" href="https://m.me/1485452681324442" target="_blank" rel="noopener">Giữ bàn trước</a></div>
-<div class="hero-meta"><b>10 bàn</b><i>·</i><b>40 chỗ</b><i>·</i><b>150.000–200.000đ</b> / người</div>
+<p class="tagline">Than hồng vừa đủ. Thịt ngon vừa miệng.<br>Một bữa ăn thật vui.</p>
+<p class="intro">Có những hôm chẳng cần dịp gì đặc biệt, chỉ muốn rủ vài người bạn đi ăn một bữa thịt nướng thật ngon. SUMI là một quán Yakiniku nhỏ tại Chiềng Sinh, Sơn La — bếp than hoa, những đĩa thịt được chuẩn bị tại quán, sốt nhà làm và các món ăn kèm kiểu Nhật – Hàn. Ngồi lại bên nhau, tự tay nướng thịt, trò chuyện và tận hưởng một bữa ăn thoải mái.</p>
+<div class="actions"><a class="btn solid" href="#thuc-don">Xem thực đơn</a><a class="btn" href="dat-ban.html">Đặt bàn trước</a></div>
+<div class="hero-meta"><b>10 bàn</b><i>·</i><b>Khoảng 40 chỗ ngồi</b><i>·</i><b>Chiềng Sinh, Sơn La</b></div>
 </div></div>
 
 <!-- CỔNG SUMI DUY NHẤT -->
@@ -343,20 +354,20 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <div class="sec-head reveal">
 <div class="no">01 — Giới thiệu</div>
 <h2>Tên quán là SUMI.<br><em>炭</em> nghĩa là than.</h2>
-<p class="lead">Nghe đơn giản vậy thôi, mà làm cho tới nơi thì không đơn giản. Than phải ủ cho hồng đều, không bùng lửa. Thịt cắt dày thì phải canh từng mặt, lật sớm thì sống, để lâu thì khô. Quán chỉ có mười bàn, nên bếp có thời gian chăm từng đĩa một.</p>
+<p class="lead">Với một quán nướng, than không chỉ dùng để làm chín thịt. Đó còn là thứ tạo nên mùi thơm và hương vị rất riêng của một bữa Yakiniku. Vì vậy, SUMI chọn nướng than hoa thay vì bếp gas. Từ khâu chuẩn bị than, sơ chế thịt đến pha sốt và làm món ăn kèm, tụi mình muốn chăm chút từng phần. Quán không quá lớn, chỉ có 10 bàn — giữ quy mô vừa phải để quan tâm đến từng bàn ăn và phục vụ khách chu đáo hơn.</p>
 </div>
 
 <div class="principles">
-<div class="principle reveal"><div class="n">i.</div><h3>Than hoa, không bếp gas<span>炭火</span></h3><p>Mỡ nhỏ xuống than, khói thơm bốc lên, mép thịt xém nhẹ. Cái mùi đó bếp gas không có. Than được ủ sẵn trước giờ đón khách, vào bàn là nướng được ngay, không phải ngồi chờ nhóm bếp.</p></div>
-<div class="principle reveal"><div class="n">ii.</div><h3>Thịt cắt dày<span>厚切り</span></h3><p>Lưỡi bò, sườn bò, thịt bụng bò đều cắt dày tay. Nướng nhanh, mỗi mặt chỉ một lúc. Bên ngoài se lại, cắn vào trong vẫn mềm, ngọt nước. Cắt mỏng thì thịt dễ khô, ăn không đã.</p></div>
-<div class="principle reveal"><div class="n">iii.</div><h3>Sốt tự pha, kim chi tự muối<span>自家製</span></h3><p>Sốt nướng pha ngay tại quán, để qua đêm cho ngấm rồi mới đem dùng. Kim chi cũng muối tại chỗ, chua cay vừa miệng. Ăn kèm miếng thịt mỡ là hết ngấy ngay.</p></div>
+<div class="principle reveal"><div class="n">i.</div><h3>Bếp than hoa<span>炭火</span></h3><p>Than được chuẩn bị trước giờ đón khách để khi bạn vào bàn, bếp đã sẵn sàng. Thịt đặt lên vỉ, mỡ nóng chảy xuống than, tiếng xèo vang lên cùng mùi thơm đặc trưng — đó chính là trải nghiệm mà SUMI muốn mang đến.</p></div>
+<div class="principle reveal"><div class="n">ii.</div><h3>Thịt được chuẩn bị kỹ<span>厚切り</span></h3><p>Mỗi loại thịt có cách cắt và cách nướng riêng. Có phần phù hợp với lát cắt dày, có phần cần nướng nhanh để giữ độ mềm và vị ngọt. SUMI chú trọng khâu sơ chế và chuẩn bị để mỗi đĩa thịt khi lên bàn đều chỉn chu.</p></div>
+<div class="principle reveal"><div class="n">iii.</div><h3>Sốt pha tại quán, kim chi tự muối<span>自家製</span></h3><p>Sốt nướng và các loại sốt chấm được chuẩn bị theo công thức riêng của SUMI. Kim chi cũng được muối tại quán theo từng mẻ — vị chua, cay và độ giòn được cân chỉnh để ăn cùng thịt nướng mà không bị ngấy.</p></div>
 </div>
 
 <div class="stats reveal">
 <div class="stat"><b>10</b><span>Bàn nướng</span></div>
 <div class="stat"><b>40</b><span>Chỗ ngồi</span></div>
 <div class="stat"><b>150–200k</b><span>Ăn no khoảng / người</span></div>
-<div class="stat"><b>3</b><span>Sốt chấm không tính tiền</span></div>
+<div class="stat"><b>3</b><span>Loại sốt chấm phục vụ tại quán</span></div>
 </div>
 
 <div class="duo">
@@ -370,13 +381,13 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <section id="signature"><div class="wrap">
 <div class="sec-head reveal">
 <div class="no">02 — Món tủ</div>
-<h2>Lần đầu tới,<br>gọi <em>ba đĩa này</em> trước.</h2>
-<p class="lead">Chưa biết gọi gì thì cứ ba món này. Đây là ba đĩa bếp tự tin nhất, cũng là ba đĩa nói rõ nhất SUMI nấu kiểu gì. Giá còn là giá dự kiến trước ngày mở cửa, ảnh là ảnh minh họa.</p>
+<h2>Món tủ — lần đầu đến SUMI<br><em>nên thử gì?</em></h2>
+<p class="lead">Chưa biết gọi món nào? Bắt đầu từ ba món này nhé. Mỗi món có một hương vị riêng, đủ để bạn làm quen với thực đơn của quán. Giá và hình ảnh hiện tại mang tính dự kiến, sẽ được cập nhật khi quán chốt thực đơn chính thức.</p>
 </div>
 <div class="signature-grid">
-<article class="sig reveal"><figure><img src="assets/lo-than.jpg" alt="Nội tạng SUMI, ảnh minh họa thiết kế" loading="lazy"></figure><div class="body"><div class="tag">Món tủ</div><h3>Nội tạng SUMI</h3><p>Lòng, dạ dày, tim bò làm sạch thật kỹ, ướp sốt tương rồi nướng tới khi mép hơi xém. Béo, giòn, thơm khói. Ai vẫn sợ nội tạng tanh thì món này dễ làm bạn nghĩ lại.</p><div class="price">99.000đ<small>Ba loại · Giá dự kiến</small></div></div></article>
-<article class="sig reveal d1"><figure><img src="assets/dia.jpg" alt="Lưỡi bò cắt dày SUMI, ảnh minh họa thiết kế" loading="lazy"></figure><div class="body"><div class="tag">Thịt cắt dày kiểu Nhật</div><h3>Lưỡi bò cắt dày</h3><p>Chỉ lấy phần gốc lưỡi mềm nhất. Nướng nhanh hai mặt, chấm muối chanh, thêm chút hành. Ngoài giòn nhẹ, trong ngọt — món này ăn chậm thôi, kẻo hết lúc nào không biết.</p><div class="price">139.000đ<small>Giá dự kiến</small></div></div></article>
-<article class="sig reveal d2"><figure><img src="assets/ban-nuong.jpg" alt="Sườn bò rút xương sốt nướng SUMI, ảnh minh họa thiết kế" loading="lazy"></figure><div class="body"><div class="tag">Ăn với cơm nóng</div><h3>Sườn bò rút xương sốt nướng</h3><p>Nguyên miếng sườn dày, ướp sốt nướng của quán, nướng xém cạnh rồi quét thêm một lớp sốt lúc gần chín. Gắp một miếng đặt lên cơm nóng. Vậy là đủ.</p><div class="price">119.000đ<small>Nguyên miếng dày · Giá dự kiến</small></div></div></article>
+<article class="sig reveal"><figure><img src="assets/lo-than.jpg" alt="Nội tạng SUMI, ảnh minh họa thiết kế" loading="lazy"></figure><div class="body"><div class="tag">Món tủ</div><h3>Nội tạng SUMI</h3><p>Ba loại nội tạng gồm lòng, dạ dày và tim bò được sơ chế kỹ, sau đó ướp cùng sốt tương của quán. Khi nướng, phần viền hơi xém, bên trong vẫn giữ được độ giòn và vị béo đặc trưng — dành cho những ai thích khám phá thêm hương vị ngoài các phần thịt bò quen thuộc.</p><div class="price">99.000đ<small>Ba loại · Giá dự kiến</small></div></div></article>
+<article class="sig reveal d1"><figure><img src="assets/dia.jpg" alt="Lưỡi bò cắt dày SUMI, ảnh minh họa thiết kế" loading="lazy"></figure><div class="body"><div class="tag">Thịt cắt dày kiểu Nhật</div><h3>Lưỡi bò cắt dày</h3><p>Lưỡi bò được chọn phần gốc, nơi có độ mềm tốt hơn. Thịt cắt dày, nướng nhanh trên than rồi thưởng thức cùng muối chanh và hành. Bên ngoài hơi xém, bên trong mềm và ngọt. Nếu thích vị nguyên bản của thịt bò, bạn có thể thử món này trước.</p><div class="price">139.000đ<small>Giá dự kiến</small></div></div></article>
+<article class="sig reveal d2"><figure><img src="assets/ban-nuong.jpg" alt="Sườn bò rút xương sốt nướng SUMI, ảnh minh họa thiết kế" loading="lazy"></figure><div class="body"><div class="tag">Ăn với cơm nóng</div><h3>Sườn bò rút xương sốt nướng</h3><p>Sườn bò được giữ nguyên miếng dày, ướp với sốt nướng của SUMI rồi nướng trên than. Khi thịt gần chín, bếp quét thêm một lớp sốt để phần ngoài đậm vị hơn. Ăn cùng một bát cơm nóng là một lựa chọn rất hợp.</p><div class="price">119.000đ<small>Nguyên miếng dày · Giá dự kiến</small></div></div></article>
 </div>
 </div></section>
 
@@ -384,8 +395,8 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <section class="menu" id="thuc-don"><div class="wrap">
 <div class="sec-head reveal">
 <div class="no">03 — Thực đơn</div>
-<h2>Thực đơn không dài.<br><em>Món nào cũng có lý do.</em></h2>
-<p class="lead">Quán nhỏ nên không ôm đồm. Mỗi món bạn chọn vị muối, sốt ngọt hoặc cay Hàn, tùy khẩu vị cả bàn. Ba chén sốt chấm — muối hành, sốt ngọt, muối chanh — quán mời, không tính tiền.</p>
+<h2>Muốn ăn nhẹ hay gọi một bàn đầy món,<br><em>SUMI đều có lựa chọn cho bạn.</em></h2>
+<p class="lead">Thực đơn của SUMI tập trung vào các món nướng từ bò, heo, gà và hải sản, cùng những món ăn kèm kiểu Nhật – Hàn. Bạn có thể chọn vị muối để cảm nhận vị thịt, chọn sốt ngọt nếu thích vị đậm đà hoặc chọn sốt cay Hàn nếu muốn bữa ăn thêm một chút cay nồng. Các loại sốt chấm cơ bản được phục vụ tại bàn.</p>
 <span class="menu-note" id="menuSyncNote">Giá dự kiến trước khai trương</span>
 </div>
 
@@ -393,17 +404,17 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <article class="course reveal">
 <div><div class="tag">Lần đầu tới gọi set này</div><h3>SET SUMI — 14 món</h3></div>
 <div class="price">199.000đ<small>mỗi người</small></div>
-<p>Kim chi, rau trộn, salad, rồi lưỡi bò, sườn bò Mỹ, lõi vai Úc, nội tạng, cơm, canh, tráng miệng. Đủ một bữa no nê mà không phải ngồi nghĩ gọi món gì.</p>
+<p>Một lựa chọn để bắt đầu làm quen với SUMI. Set gồm kim chi, rau trộn, salad, các phần thịt bò, nội tạng, cơm, canh và món tráng miệng. Phù hợp cho những buổi đi ăn cùng bạn bè hoặc gia đình.</p>
 </article>
 <article class="course reveal">
 <div><div class="tag">Ăn kỹ hơn một chút</div><h3>SET SUMI CAO CẤP — 16 món</h3></div>
 <div class="price">249.000đ<small>mỗi người</small></div>
-<p>Thêm lưỡi cắt dày, thăn ngoại Úc, lõi vai Mỹ, thịt bụng bò, nội tạng, mì lạnh nhỏ và tráng miệng. Hợp với bàn đi ăn dịp đặc biệt, muốn thử nhiều phần thịt ngon.</p>
+<p>Nếu muốn thử nhiều phần thịt hơn, bạn có thể chọn set này. Ngoài những món cơ bản, set có thêm lưỡi bò cắt dày, thăn ngoại Úc, lõi vai Mỹ, thịt bụng bò và mì lạnh Hàn Quốc.</p>
 </article>
 <article class="course reveal">
 <div><div class="tag">Số lượng ít, nhớ đặt trước</div><h3>SET PHẦN HIẾM</h3></div>
 <div class="price">349.000đ<small>mỗi người</small></div>
-<p>Lưỡi cắt dày, thịt bụng bò và lõi vai phần đặc biệt, bò mát, hải sản, mì lạnh nhỏ, tráng miệng. Phần hiếm mỗi ngày chỉ có ít, hết là bếp không lấy món khác thay bừa.</p>
+<p>Dành cho những ai muốn thử những phần thịt đặc biệt hơn trong thực đơn. Set gồm lưỡi bò cắt dày, thịt bụng bò, lõi vai phần đặc biệt, bò mát, hải sản, mì lạnh và tráng miệng. Số lượng dự kiến có giới hạn mỗi ngày.</p>
 </article>
 </div>
 
@@ -445,7 +456,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 </div>
 </div>
 
-<p class="menu-foot reveal">Buổi trưa quán có suất cơm, học sinh sinh viên có suất riêng — chi tiết quán sẽ thông báo khi mở cửa. Set bán từ hai người trở lên; món nào không ăn được cứ nói nhân viên đổi giúp. <b>Giá trên trang là giá dự kiến</b>, có thể chỉnh lại khi quán chốt được nguồn hàng. Giá cuối cùng in trong thực đơn tại quán.</p>
+<p class="menu-foot reveal"><b>Một vài lưu ý:</b> Set áp dụng từ hai người trở lên. Nếu có món không ăn được, bạn có thể trao đổi với nhân viên để được hỗ trợ. Quán dự kiến có suất cơm buổi trưa và lựa chọn riêng cho học sinh, sinh viên — thông tin cụ thể sẽ được công bố sau. <b>Giá thực đơn là giá dự kiến</b>, sẽ được cập nhật khi quán hoàn tất việc chốt nguồn hàng.</p>
 </div></section>
 
 
@@ -453,13 +464,13 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <section class="sauce" id="sot-nha-lam"><div class="wrap">
 <div class="sec-head reveal">
 <div class="no">04 — Sốt tự pha, kim chi tự muối</div>
-<h2>Thịt ngon thì nhiều nơi có.<br><em>Sốt mới là của riêng quán.</em></h2>
-<p class="lead">Ba hũ sốt này bếp tự làm, không mua chai sẵn. Làm thì mất công hơn, nhưng vị nó khác — và đó là thứ khách ăn xong hay hỏi xin thêm một chén.</p>
+<h2>Sốt nhà làm —<br><em>kim chi tự muối.</em></h2>
+<p class="lead">Một miếng thịt ngon sẽ trọn vị hơn khi có loại sốt phù hợp. Ở SUMI, sốt không chỉ là thứ dùng để chấm thịt — mỗi loại sốt có một hương vị riêng, phù hợp với từng món ăn. Sốt được pha tại quán, không đơn giản chỉ là mở một chai sốt có sẵn rồi mang ra phục vụ.</p>
 </div>
 <div class="sauce-grid">
-<article class="sauce-card reveal"><div class="jp">うちタレ</div><h3>Sốt nướng gốc SUMI</h3><p>Pha từ mấy loại nước tương trộn nhau, thêm đường với rượu ngọt nấu ăn, đun nhẹ rồi tắt bếp mới cho hành xay, tỏi, gừng, táo lê, vừng rang nghiền, dầu mè. Để qua đêm cho ngấm.</p><p class="how">Sáng hôm sau mới chia ra sốt thường, sốt cay, sốt tương, sốt chanh — mỗi vị một việc. Ướp thịt cũng sốt này, chấm cũng sốt này. Ngọt vừa, mặn vừa, ăn với cơm không bị lợ.</p></article>
-<article class="sauce-card reveal d1"><div class="jp">김치</div><h3>Kim chi nhà làm</h3><p>Cải thảo, củ cải, dưa leo — ba loại muối riêng. Cải xóc muối, rửa sạch, vắt ráo, xoa sốt ớt Hàn với nước mắm, tỏi, lê xay. Để ngoài một ngày cho lên men nhẹ rồi mới cho vào tủ lạnh.</p><p class="how">Chua thanh, cay vừa, gắp kèm miếng ba chỉ mỡ là cân bằng ngay. Kim chi chua quá thì át thịt, nhạt quá thì vô duyên, nên bếp canh theo từng mẻ, không để quá ngày.</p></article>
-<article class="sauce-card reveal d2"><div class="jp">쌈장</div><h3>Sốt chấm cuốn rau</h3><p>Kiểu quán thịt Hàn Quốc: tương đậu nành trộn tương ớt, tỏi, hành tây, ớt xanh, vừng, dầu mè. Để một lúc cho hành ra nước, sốt sánh lại.</p><p class="how">Cuốn ba chỉ nướng với xà lách, lá vừng, chấm một miếng — ăn vậy là đúng bài nhất. Không ăn cay được cứ nói, bếp pha riêng chén ít ớt.</p></article>
+<article class="sauce-card reveal"><div class="jp">うちタレ</div><h3>Sốt nướng gốc SUMI</h3><p>Đây là loại sốt được dùng để ướp và chế biến một số món thịt tại quán. Nước tương được phối trộn cùng đường, rượu ngọt nấu ăn, hành, tỏi, gừng, táo, lê, vừng rang và dầu mè. Sau khi nấu và hoàn thiện, sốt được để qua đêm để các nguyên liệu hòa quyện với nhau.</p><p class="how">Vị sốt thiên về ngọt dịu, mặn vừa và thơm mùi gia vị. Khi kết hợp với thịt nướng và cơm nóng, hương vị trở nên đậm đà hơn.</p></article>
+<article class="sauce-card reveal d1"><div class="jp">김치</div><h3>Kim chi nhà làm</h3><p>Kim chi tại SUMI được chuẩn bị theo từng mẻ với cải thảo, củ cải và dưa leo. Rau củ được sơ chế, trộn cùng hỗn hợp gia vị Hàn Quốc rồi để lên men. Quá trình bảo quản và sử dụng được chú ý để kim chi giữ được độ giòn và hương vị phù hợp.</p><p class="how">Một miếng ba chỉ vừa nướng xong, ăn cùng kim chi chua cay là sự kết hợp mà tụi mình rất thích.</p></article>
+<article class="sauce-card reveal d2"><div class="jp">쌈장</div><h3>Sốt chấm cuốn rau</h3><p>Loại sốt này phù hợp khi ăn cùng ba chỉ nướng, xà lách và lá vừng. Tương đậu nành được trộn cùng tương ớt, tỏi, hành tây, ớt xanh, vừng và dầu mè. Vị béo, mặn và cay nhẹ giúp món cuốn thêm đậm đà.</p><p class="how">Nếu không ăn được cay, bạn có thể nhờ nhân viên điều chỉnh phần sốt phù hợp hơn.</p></article>
 </div>
 </div></section>
 
@@ -467,8 +478,8 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <section id="khong-gian"><div class="wrap">
 <div class="sec-head reveal">
 <div class="no">05 — Không gian</div>
-<h2>Mười bàn thôi.<br><em>Ngồi gần bếp than.</em></h2>
-<p class="lead">Quán không rộng, mà nướng than thì ngồi gần mới vui: nghe thịt xèo, ngửi khói thơm, trời lạnh ngoài kia mặc kệ. Ảnh dưới là bản phối cảnh lúc quán còn đang dựng, bấm vào xem lớn được.</p>
+<h2>Không cần quá rộng,<br><em>chỉ cần đủ thoải mái để mọi người ngồi lại với nhau.</em></h2>
+<p class="lead">SUMI dự kiến có 10 bàn và khoảng 40 chỗ ngồi. Tụi mình muốn giữ không gian vừa phải, để mỗi bàn có đủ chỗ thưởng thức món nướng, trò chuyện cùng bạn bè và dành thời gian cho gia đình. Bếp than là điểm nhấn: tiếng thịt xèo trên vỉ, mùi thơm lan ra từ bếp và những đĩa đồ ăn được mang lên liên tục. Hình ảnh tại đây là phối cảnh thiết kế và hình minh họa trong giai đoạn chuẩn bị quán, không phải ảnh chụp hoàn thiện thực tế.</p>
 </div>
 <div class="gallery">
 <figure class="wide reveal"><img src="assets/mat-tien.jpg" alt="Phối cảnh mặt tiền SUMI" loading="lazy"><figcaption><b>Mặt tiền</b> — Phối cảnh thiết kế</figcaption></figure>
@@ -487,19 +498,29 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <section id="thanh-vien"><div class="wrap">
 <div class="sec-head reveal">
 <div class="no">06 — Khai trương &amp; thành viên</div>
-<h2>Khai trương có quà.<br><em>Khách quen có điểm.</em></h2>
-<p class="lead">Ngày mở cửa chưa chốt nên quán chưa dám hứa giảm bao nhiêu phần trăm. Chốt xong sẽ thông báo rõ ràng trên trang Facebook và tại quán, không mập mờ.</p>
+<h2>SUMI sắp mở cửa —<br><em>hẹn bạn trong những bữa nướng đầu tiên.</em></h2>
+<p class="lead">Ngày khai trương chính thức sẽ được thông báo trên website và Facebook của quán. Trong thời gian khai trương, SUMI dự kiến sẽ có một số ưu đãi dành cho khách đặt bàn trước, khách gọi set và học sinh, sinh viên dùng bữa trưa. Thông tin về thời gian và ưu đãi cụ thể sẽ được cập nhật khi chương trình được chốt.</p>
 </div>
 <div class="member-grid">
-<article class="member-card reveal"><div class="tag">Dự kiến</div><h3>Ưu đãi khai trương</h3><p>Mấy ngày đầu mở cửa, bàn đặt trước qua Messenger sẽ có ưu đãi riêng. Học sinh, sinh viên ăn trưa cũng có suất riêng.</p><ul><li>Bàn đặt trước qua Messenger có ưu đãi riêng</li><li>Tuần khai trương, gọi set có quà kèm</li><li>Suất trưa riêng cho học sinh, sinh viên</li></ul><span class="soon">Sắp công bố</span></article>
-<article class="member-card reveal d1"><div class="tag">Đã chốt</div><h3>Tích điểm thành viên</h3><p>Ăn xong để lại số điện thoại là tích điểm. Lần sau quay lại, đổi điểm lấy món ăn kèm, nước uống hoặc tráng miệng. Sinh nhật thì quán mời một phần riêng.</p><ul><li>Ăn lần nào tích điểm lần đó, không cần thẻ giấy</li><li>Đổi điểm lấy món ăn kèm, nước uống, tráng miệng</li><li>Sinh nhật có phần quà riêng của quán</li></ul><div class="loyalty-box">
-<p><b>Tra điểm của bạn</b> — nhập số điện thoại và mã PIN bạn đặt tại quán. Chưa có PIN thì lần tới ăn, bạn bảo nhân viên đặt giúp nhé.</p>
+<article class="member-card reveal"><div class="tag">Dự kiến</div><h3>Ưu đãi khai trương</h3><p>Trong thời gian khai trương, SUMI dự kiến sẽ có một số ưu đãi dành cho khách đặt bàn trước, khách gọi set và học sinh, sinh viên dùng bữa trưa.</p><ul><li>Ưu đãi cho khách đặt bàn trước</li><li>Ưu đãi cho khách gọi set</li><li>Lựa chọn riêng cho học sinh, sinh viên dùng bữa trưa</li></ul><span class="soon">Sắp công bố</span></article>
+<article class="member-card reveal d1"><div class="tag">Đã chốt</div><h3>Khách quen của SUMI luôn có những quyền lợi riêng</h3><p>SUMI xây dựng chương trình thành viên để mỗi lần bạn quay lại đều có thêm quyền lợi. Chỉ cần đăng ký bằng số điện thoại, bạn có thể tích điểm sau mỗi lần dùng bữa và sử dụng điểm để đổi các phần quà theo chương trình.</p><ul><li>Tích điểm sau mỗi lần thanh toán</li><li>Đổi điểm lấy món ăn kèm, đồ uống hoặc tráng miệng</li><li>Có quà sinh nhật dành cho thành viên</li><li>Theo dõi điểm và hạng thành viên bằng số điện thoại</li></ul><div class="loyalty-box">
+<p><b>Đăng ký thành viên mới</b> — quán chưa dùng mã xác minh qua tin nhắn, nên bạn đăng ký bằng số điện thoại và mã PIN tự đặt. Lần đầu tới quán, nhân viên xác nhận lại tại quầy rồi tài khoản mới chính thức hoạt động; có mã giới thiệu của bạn bè thì cả hai cùng được tặng 20 điểm khi quán xác nhận.</p>
+<label for="rgName">Tên của bạn</label><input id="rgName" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A">
+<label for="rgPhone">Số điện thoại</label><input id="rgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Số di động của bạn">
+<label for="rgPin">Mã PIN tự đặt</label><input id="rgPin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="4–6 số, nhớ kỹ nhé">
+<label for="rgPin2">Nhập lại mã PIN</label><input id="rgPin2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Nhập lại đúng mã PIN ở trên">
+<label for="rgRef">Mã giới thiệu (nếu có)</label><input id="rgRef" type="text" autocomplete="off" placeholder="Ví dụ: SUMI-GT-XXXXXX">
+<div class="actions" style="margin-top:18px"><button class="btn solid" type="button" id="rgSubmit">Đăng ký thành viên</button></div>
+<div class="loyalty-msg" id="rgMsg" role="status"></div>
+<div class="loyalty-result" id="rgResult"></div>
+<hr class="loyalty-sep">
+<p><b>Tra cứu điểm thành viên</b> — nhập số điện thoại và mã PIN đã đăng ký để kiểm tra điểm tích lũy. Chưa có mã PIN? Bạn có thể nhờ nhân viên hỗ trợ đăng ký trong lần ghé quán.</p>
 <label for="lyPhone">Số điện thoại</label><input id="lyPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Số di động của bạn">
 <label for="lyPin">Mã PIN</label><input id="lyPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="4–6 số">
 <div class="actions" style="margin-top:18px"><button class="btn solid" type="button" id="lyLookup">Xem điểm</button></div>
 <div class="loyalty-msg" id="lyMsg" role="status"></div>
 <div class="loyalty-result" id="lyResult"></div>
-<p class="loyalty-msg">Tỷ lệ đã chốt: ăn 10.000đ được 1 điểm, 1 điểm đổi được 500đ. 50 điểm đổi một ly nước, 100 điểm đổi món ăn kèm, tráng miệng hoặc giảm 50.000đ. Hạng Than, Than Hồng từ 500 điểm tích lũy, Than Vàng từ 1.500 điểm.</p>
+<p class="loyalty-msg">Tỷ lệ đã chốt: ăn 10.000đ được 1 điểm, 1 điểm đổi được 500đ. 50 điểm đổi voucher một ly nước, 100 điểm đổi voucher món ăn kèm, tráng miệng hoặc giảm 50.000đ — quán duyệt xong bạn nhận mã voucher đưa nhân viên tại quán. Giới thiệu bạn đăng ký thành công, cả hai cùng được 20 điểm. Hạng Than, Than Hồng từ 500 điểm tích lũy, Than Vàng từ 1.500 điểm.</p>
 </div></article>
 </div>
 </div></section>
@@ -508,18 +529,18 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <section class="booking" id="dat-ban"><div class="ghost" aria-hidden="true">炭</div><div class="wrap">
 <div class="sec-head reveal">
 <div class="no">07 — Đặt bàn</div>
-<h2>Sắp mở ở Chiềng Sinh.<br><em>Giữ bàn trước nhé.</em></h2>
-<p class="lead">Giờ mở cửa quán sẽ thông báo khi chốt ngày khai trương. Muốn giữ bàn, bạn điền mấy ô dưới đây rồi gửi qua Messenger — quán đọc được sẽ trả lời xác nhận. Chưa có tin xác nhận thì bàn chưa được giữ, bạn thông cảm chờ quán nhắn lại nhé.</p>
+<h2>Dự định ghé SUMI?<br><em>Đặt bàn trước để quán chuẩn bị nhé.</em></h2>
+<p class="lead">SUMI hiện đang trong giai đoạn chuẩn bị khai trương tại Chiềng Sinh, Sơn La. Khi muốn đến ăn, bạn có thể gửi trước ngày giờ, số lượng khách và thông tin liên hệ. Quán sẽ kiểm tra tình trạng bàn rồi phản hồi xác nhận qua Messenger.</p>
 </div>
 <div class="steps">
-<div class="step reveal"><div class="n">i.</div><h3>Điền thông tin</h3><p>Ngày giờ muốn tới, số người, tên và số điện thoại của bạn.</p></div>
-<div class="step reveal d1"><div class="n">ii.</div><h3>Bấm gửi qua Messenger</h3><p>Nội dung soạn sẵn rồi, bạn chỉ cần bấm gửi. Quán kiểm tra bàn trống rồi xác nhận lại.</p></div>
-<div class="step reveal d2"><div class="n">iii.</div><h3>Tới nơi, than đã hồng</h3><p>Ngồi xuống là nướng được luôn, kim chi với sốt đã để sẵn trên bàn.</p></div>
+<div class="step reveal"><div class="n">i.</div><h3>Bước 1 – Điền thông tin</h3><p>Chọn ngày, giờ dự kiến đến, số lượng người và để lại tên cùng số điện thoại.</p></div>
+<div class="step reveal d1"><div class="n">ii.</div><h3>Bước 2 – Gửi yêu cầu</h3><p>Bấm gửi qua Messenger. Nội dung đặt bàn sẽ được chuẩn bị sẵn để bạn kiểm tra và gửi cho quán.</p></div>
+<div class="step reveal d2"><div class="n">iii.</div><h3>Bước 3 – Chờ quán xác nhận</h3><p>Nhân viên sẽ kiểm tra bàn trống và phản hồi lại bạn. Lưu ý: yêu cầu chỉ được tính là đặt bàn thành công sau khi nhận được xác nhận từ SUMI.</p></div>
 </div>
 
 <form class="book-form reveal" id="bookForm" novalidate>
-<h3>Giữ bàn ở SUMI</h3>
-<p class="note">Điền xong bấm nút gửi, Messenger sẽ mở với nội dung viết sẵn. Quán nhắn lại mới tính là giữ bàn xong.</p>
+<h3>Giữ bàn tại SUMI</h3>
+<p class="note">Bạn vui lòng điền ngày muốn đến, giờ muốn đến, số lượng khách, tên người đặt bàn, số điện thoại liên hệ, set dự kiến và ghi chú nếu có.</p>
 <div class="form-grid">
 <div class="field"><label for="bfDate">Ngày</label><input id="bfDate" name="date" type="date" required></div>
 <div class="field"><label for="bfTime">Giờ</label><input id="bfTime" name="time" type="time" required></div>
@@ -527,12 +548,13 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <div class="field"><label for="bfName">Tên của bạn</label><input id="bfName" name="name" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A" required></div>
 <div class="field"><label for="bfPhone">Số điện thoại</label><input id="bfPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Số di động của bạn" required></div>
 <div class="field"><label for="bfCourse">Set dự kiến</label><select id="bfCourse" name="course"><option value="">Chưa chọn</option><option>SET SUMI — 199.000đ/người</option><option>SET SUMI CAO CẤP — 249.000đ/người</option><option>SET PHẦN HIẾM — 349.000đ/người</option><option>Gọi món lẻ</option></select></div>
+<div class="field full"><label for="bfTablePref">Khu vực / bàn mong muốn</label><select id="bfTablePref" name="tablePreference"><option value="">Không chọn — quán xếp bàn giúp mình</option><option>Gần bếp than</option><option>Trong nhà yên tĩnh</option><option>Gần cửa sổ</option><option>Bàn 1</option><option>Bàn 2</option><option>Bàn 3</option><option>Bàn 4</option><option>Bàn 5</option><option>Bàn 6</option><option>Bàn 7</option><option>Bàn 8</option><option>Bàn 9</option><option>Bàn 10</option></select><span class="hint">Chỉ là mong muốn thôi nhé — quán xác nhận lại mới giữ được khu vực/bàn này.</span></div>
 <div class="field full"><label for="bfNote">Ghi chú</label><textarea id="bfNote" name="note" placeholder="Sinh nhật, ghế trẻ em, ít cay, bàn yên tĩnh…"></textarea></div>
 </div>
 <div class="form-error" id="bfError" role="alert"></div>
 <div class="form-ok" id="bfOk" role="status"></div>
 <div class="actions">
-<button class="btn solid" type="submit">Gửi qua Messenger</button>
+<button class="btn solid" type="submit">Gửi yêu cầu đặt bàn qua Messenger</button>
 <button class="btn" type="button" id="bfCopy">Sao chép nội dung</button>
 </div>
 </form>
@@ -545,8 +567,8 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 
 <footer><div class="wrap foot">
 <div class="fbrand"><span class="mark">炭</span><div><b>SUMI</b><span>Yakiniku · Sơn La</span></div></div>
-<div>Chiềng Sinh, Sơn La · Sắp khai trương<br>Than hồng, thịt cắt dày, sốt tự pha — hẹn bạn ở quán.</div>
-<div>Giá trên trang là giá dự kiến trước khai trương.<br>Ảnh là phối cảnh và minh họa lúc quán đang dựng.</div>
+<div>Một quán nướng than tại Chiềng Sinh, Sơn La.<br>Thịt được chuẩn bị tại quán, sốt được pha riêng và những bữa ăn được dành cho bạn bè, gia đình.<br>Hẹn gặp bạn bên bếp than SUMI.</div>
+<div>Chiềng Sinh – Sơn La<br><a href="#thuc-don">Xem thực đơn</a> · <a href="dat-ban.html">Đặt bàn</a> · <a href="https://www.facebook.com/profile.php?id=61598011952265" target="_blank" rel="noopener">Facebook</a><br>SUMI đang trong giai đoạn chuẩn bị khai trương. Giá bán, hình ảnh và các chương trình ưu đãi sẽ được cập nhật theo thông tin chính thức trước ngày mở cửa.</div>
 </div></footer>
 
 <a class="float-book" href="https://m.me/1485452681324442" target="_blank" rel="noopener">Giữ bàn</a>
@@ -617,7 +639,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   function val(id){return document.getElementById(id).value.trim()}
   function build(){
     var date=val('bfDate'),time=val('bfTime'),people=val('bfPeople'),
-        name=val('bfName'),phone=val('bfPhone'),course=val('bfCourse'),note=val('bfNote');
+        name=val('bfName'),phone=val('bfPhone'),course=val('bfCourse'),note=val('bfNote'),tablePreference=val('bfTablePref');
     var problems=[];
     if(!date)problems.push('chọn ngày');
     else if(date<dateEl.min)problems.push('ngày không được ở quá khứ');
@@ -629,6 +651,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape')close()});
     var d=date.split('-'),dateVi=d[2]+'/'+d[1]+'/'+d[0];
     var lines=['Chào SUMI, mình muốn giữ bàn.','Ngày: '+dateVi,'Giờ: '+time,'Số người: '+people,'Tên: '+name,'Số điện thoại: '+phone];
     if(course)lines.push('Set dự kiến: '+course);
+    if(tablePreference)lines.push('Khu vực/bàn mong muốn: '+tablePreference+' (quán xác nhận giúp mình nhé)');
     if(note)lines.push('Ghi chú: '+note);
     lines.push('Quán nhắn lại giúp mình nhé. Cảm ơn SUMI!');
     return{text:lines.join('\n')};
@@ -688,31 +711,275 @@ addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   }).catch(function(){/* chưa đồng bộ: giữ thực đơn tĩnh dự phòng */});
 })();
 
-/* tra điểm thành viên qua cầu nối SUMI */
+/* QR tự vẽ bằng JS thuần (không thư viện ngoài): chế độ byte, sửa lỗi mức M,
+   phiên bản 1-6 (đủ cho mã thành viên), mặt nạ 0 cố định — máy quét đọc
+   mặt nạ từ thông tin định dạng nên vẫn là QR chuẩn. */
+function sumiQrMatrix(text) {
+  var TABLE = { // version: [tổng codeword, codeword sửa lỗi mỗi khối, số khối, codeword dữ liệu]
+    1: [26, 10, 1, 16], 2: [44, 16, 1, 28], 3: [70, 26, 1, 44],
+    4: [100, 18, 2, 64], 5: [134, 24, 2, 86], 6: [172, 16, 4, 108]
+  };
+  var ALIGN = { 1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34] };
+  var bytes = [];
+  var utf8 = unescape(encodeURIComponent(String(text)));
+  for (var i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+  var version = 0;
+  for (var v = 1; v <= 6; v++) if (bytes.length <= TABLE[v][3] - 2) { version = v; break; }
+  if (!version) return null;
+  var ecPerBlock = TABLE[version][1], numBlocks = TABLE[version][2], dataTotal = TABLE[version][3];
+
+  // Luồng bit dữ liệu: 0100 + độ dài 8 bit + byte + kết thúc + đệm.
+  var bits = [];
+  function pushBits(val, len) { for (var k = len - 1; k >= 0; k--) bits.push((val >>> k) & 1); }
+  pushBits(4, 4); pushBits(bytes.length, 8);
+  bytes.forEach(function (b) { pushBits(b, 8); });
+  var capBits = dataTotal * 8;
+  pushBits(0, Math.min(4, capBits - bits.length));
+  while (bits.length % 8) bits.push(0);
+  var dataCw = [];
+  for (i = 0; i < bits.length; i += 8) {
+    var cw = 0; for (var j = 0; j < 8; j++) cw = (cw << 1) | bits[i + j];
+    dataCw.push(cw);
+  }
+  for (var pad = 0; dataCw.length < dataTotal; pad++) dataCw.push(pad % 2 ? 0x11 : 0xec);
+
+  // Reed-Solomon trên GF(256), đa thức nguyên thủy 0x11d.
+  var EXP = [], LOG = [];
+  for (i = 0, v = 1; i < 255; i++) { EXP[i] = v; LOG[v] = i; v <<= 1; if (v & 0x100) v ^= 0x11d; }
+  function gfMul(a, b) { return a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0; }
+  var divisor = new Array(ecPerBlock).fill(0);
+  divisor[ecPerBlock - 1] = 1;
+  var root = 1;
+  for (i = 0; i < ecPerBlock; i++) {
+    for (j = 0; j < ecPerBlock; j++) {
+      divisor[j] = gfMul(divisor[j], root);
+      if (j + 1 < ecPerBlock) divisor[j] ^= divisor[j + 1];
+    }
+    root = gfMul(root, 2);
+  }
+  function eccOf(block) {
+    var rem = new Array(ecPerBlock).fill(0);
+    block.forEach(function (cw) {
+      var factor = cw ^ rem.shift(); rem.push(0);
+      for (var k = 0; k < ecPerBlock; k++) rem[k] ^= gfMul(divisor[k], factor);
+    });
+    return rem;
+  }
+
+  // Chia khối, đan xen dữ liệu rồi đan xen phần sửa lỗi.
+  var perBlock = dataTotal / numBlocks, blocks = [], eccs = [];
+  for (i = 0; i < numBlocks; i++) {
+    blocks.push(dataCw.slice(i * perBlock, (i + 1) * perBlock));
+    eccs.push(eccOf(blocks[i]));
+  }
+  var finalBits = [];
+  function pushCw(cw) { for (var k = 7; k >= 0; k--) finalBits.push((cw >>> k) & 1); }
+  for (i = 0; i < perBlock; i++) blocks.forEach(function (b) { pushCw(b[i]); });
+  for (i = 0; i < ecPerBlock; i++) eccs.forEach(function (e) { pushCw(e[i]); });
+  var remainder = version === 1 ? 0 : 7;
+  for (i = 0; i < remainder; i++) finalBits.push(0);
+
+  // Dựng ma trận: mắt định vị, vạch thời gian, điểm căn chỉnh, định dạng.
+  var size = version * 4 + 17;
+  var mod = [], reserved = [];
+  for (i = 0; i < size; i++) { mod.push(new Array(size).fill(0)); reserved.push(new Array(size).fill(false)); }
+  function set(x, y, val) { if (x >= 0 && x < size && y >= 0 && y < size) { mod[y][x] = val; reserved[y][x] = true; } }
+  function finder(cx, cy) {
+    for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+      var d = Math.max(Math.abs(dx), Math.abs(dy));
+      set(cx + dx, cy + dy, d !== 2 && d !== 4 ? 1 : 0);
+    }
+  }
+  finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+  for (i = 8; i < size - 8; i++) { set(i, 6, i % 2 === 0 ? 1 : 0); set(6, i, i % 2 === 0 ? 1 : 0); }
+  ALIGN[version].forEach(function (cy) {
+    ALIGN[version].forEach(function (cx) {
+      if ((cx === 6 && cy === 6) || (cx === 6 && cy === size - 7) || (cx === size - 7 && cy === 6)) return;
+      for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++)
+        set(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1 ? 1 : 0);
+    });
+  });
+  // Dành chỗ thông tin định dạng + ô tối cố định.
+  for (i = 0; i < 9; i++) { reserved[8][i] = true; reserved[i][8] = true; }
+  for (i = 0; i < 8; i++) { reserved[8][size - 1 - i] = true; reserved[size - 1 - i][8] = true; }
+  set(8, size - 8, 1);
+
+  // Đặt bit dữ liệu zigzag từ góc dưới phải, bỏ cột thời gian 6, áp mặt nạ 0.
+  var bitIdx = 0;
+  for (var right = size - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (var vert = 0; vert < size; vert++) {
+      for (var k = 0; k < 2; k++) {
+        var x = right - k;
+        var upward = ((right + 1) & 2) === 0;
+        var y = upward ? size - 1 - vert : vert;
+        if (reserved[y][x]) continue;
+        var bit = bitIdx < finalBits.length ? finalBits[bitIdx++] : 0;
+        if ((x + y) % 2 === 0) bit ^= 1; // mặt nạ 0
+        mod[y][x] = bit;
+      }
+    }
+  }
+
+  // Thông tin định dạng: mức M (00) + mặt nạ 0, BCH(15,5), XOR 0x5412.
+  var fmtData = 0; // (ecLevelBits=00 << 3) | mask 0
+  var rem = fmtData;
+  for (i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+  var fmt = ((fmtData << 10) | rem) ^ 0x5412;
+  function fmtBit(k) { return (fmt >>> k) & 1; }
+  for (i = 0; i <= 5; i++) mod[i][8] = fmtBit(i);
+  mod[7][8] = fmtBit(6); mod[8][8] = fmtBit(7); mod[8][7] = fmtBit(8);
+  for (i = 9; i < 15; i++) mod[8][14 - i] = fmtBit(i);
+  for (i = 0; i < 8; i++) mod[8][size - 1 - i] = fmtBit(i);
+  for (i = 8; i < 15; i++) mod[size - 15 + i][8] = fmtBit(i);
+  mod[size - 8][8] = 1; // ô tối
+  return { size: size, modules: mod };
+}
+
+function sumiDrawQr(canvas, text) {
+  var qr = sumiQrMatrix(text);
+  if (!qr || !canvas || !canvas.getContext) return false;
+  var quiet = 4, scale = 8;
+  var dim = (qr.size + quiet * 2) * scale;
+  canvas.width = dim; canvas.height = dim;
+  var ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, dim, dim);
+  ctx.fillStyle = "#171310";
+  for (var y = 0; y < qr.size; y++) for (var x = 0; x < qr.size; x++)
+    if (qr.modules[y][x]) ctx.fillRect((x + quiet) * scale, (y + quiet) * scale, scale, scale);
+  return true;
+}
+
+/* thành viên SUMI: đăng ký, QR thành viên, voucher, giới thiệu, tra điểm */
 (function(){
-  var btn=document.getElementById('lyLookup');if(!btn)return;
+  var BRIDGE=(window.SUMI_BRIDGE||'https://sumi-messenger-bridge.onrender.com').replace(/\/$/,'');
   var msg=document.getElementById('lyMsg'),box=document.getElementById('lyResult');
-  var BRIDGE='https://sumi-messenger-bridge.onrender.com';
+  var rgMsg=document.getElementById('rgMsg'),rgBox=document.getElementById('rgResult');
   var token='';
   function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function copyText(text,btn){
+    function done(){if(btn){var old=btn.textContent;btn.textContent='Đã sao chép';setTimeout(function(){btn.textContent=old},1600)}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){})}
+    else{
+      var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+      ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done();
+    }
+  }
+  function memberCardHtml(memberCode,referralCode){
+    return '<div class="member-qr"><canvas class="qr-canvas" width="296" height="296" role="img" aria-label="Mã QR thành viên '+esc(memberCode)+'"></canvas>'
+      +'<div><div>Mã thành viên của bạn</div><div class="code">'+esc(memberCode)+'</div>'
+      +'<div class="ref">Đưa mã QR này cho nhân viên tại quán nhé.</div>'
+      +(referralCode?'<div class="ref">Mã giới thiệu bạn bè: <b>'+esc(referralCode)+'</b>'
+        +'<button type="button" class="copy-btn" data-copy="'+esc(referralCode)+'">Sao chép mã giới thiệu</button></div>'
+        +'<div class="ref">Bạn bè đăng ký bằng mã này, quán xác nhận xong cả hai cùng được 20 điểm.</div>':'')
+      +'</div></div>';
+  }
+  function wireMemberCard(root,memberCode){
+    if(!root)return;
+    var canvas=root.querySelector('.qr-canvas');
+    if(canvas&&memberCode)sumiDrawQr(canvas,memberCode);
+    root.querySelectorAll('[data-copy]').forEach(function(b){
+      b.addEventListener('click',function(){copyText(b.getAttribute('data-copy'),b)});
+    });
+  }
+
+  /* --- đăng ký thành viên mới --- */
+  var rgBtn=document.getElementById('rgSubmit');
+  try{
+    var refParam=new URLSearchParams(location.search).get('ref');
+    if(refParam&&document.getElementById('rgRef'))document.getElementById('rgRef').value=refParam;
+  }catch(e){}
+  if(rgBtn)rgBtn.addEventListener('click',function(){
+    var name=document.getElementById('rgName').value.trim(),
+        phone=document.getElementById('rgPhone').value.trim(),
+        pin=document.getElementById('rgPin').value.trim(),
+        pin2=document.getElementById('rgPin2').value.trim(),
+        ref=document.getElementById('rgRef').value.trim();
+    var problems=[];
+    if(name.length<2)problems.push('điền tên');
+    if(!/^(?:\+84|84|0)(?:[\s.-]?\d){9}$/.test(phone))problems.push('điền số điện thoại đúng');
+    if(!/^\d{4,6}$/.test(pin))problems.push('mã PIN phải là 4–6 số');
+    else if(pin!==pin2)problems.push('hai lần nhập PIN chưa giống nhau');
+    if(problems.length){rgMsg.textContent='Còn thiếu hoặc chưa đúng: '+problems.join(', ')+'.';return}
+    rgBtn.disabled=true;rgMsg.textContent='Đang đăng ký…';
+    fetch(BRIDGE+'/loyalty/register',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({phone:phone,name:name,pin:pin,referralCode:ref})})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,j:j}})})
+    .then(function(x){
+      rgBtn.disabled=false;
+      if(!x.ok){
+        var errs={
+          phone_already_registered:'Số điện thoại này đã có tài khoản thành viên rồi. Bạn tra điểm bằng số điện thoại và mã PIN ở dưới nhé; quên PIN thì bảo nhân viên tại quán giúp.',
+          invalid_referral_code:'Mã giới thiệu chưa đúng hoặc chưa được quán xác nhận. Bạn kiểm tra lại mã, hoặc bỏ trống ô đó rồi đăng ký tiếp nhé.',
+          invalid_phone:'Số điện thoại chưa đúng, bạn kiểm tra lại nhé.',
+          invalid_pin:'Mã PIN phải là 4–6 số nhé.',
+          invalid_name:'Bạn điền tên giúp quán nhé.',
+          rate_limited:'Bạn thử hơi nhiều lần rồi, chờ ít phút rồi đăng ký lại nhé.'
+        };
+        rgMsg.textContent=errs[x.j.error]||'Chưa đăng ký được, bạn nhắn Messenger để quán giúp nhé.';
+        return;
+      }
+      rgMsg.textContent='';
+      rgBox.innerHTML='<p><b>Đăng ký xong rồi, '+esc(x.j.name)+'!</b></p>'
+        +memberCardHtml(x.j.memberCode,x.j.referralCode)
+        +'<div class="pending-note">Tài khoản đang chờ quán xác nhận tại quầy lần đầu bạn tới ăn. '
+        +(x.j.referralBonusPoints?'Quán xác nhận xong, bạn và người giới thiệu mỗi người được tặng '+x.j.referralBonusPoints+' điểm. ':'')
+        +'Bạn tra điểm ngay được bằng số điện thoại và mã PIN vừa đặt ở phần dưới.</div>';
+      wireMemberCard(rgBox,x.j.memberCode);
+      document.getElementById('lyPhone').value=phone;
+      document.getElementById('lyPin').value='';
+    })
+    .catch(function(){
+      rgBtn.disabled=false;
+      rgMsg.textContent='Chưa nối được tới quán. Bạn thử lại sau ít phút, hoặc nhắn Messenger để quán đăng ký giúp nhé.';
+    });
+  });
+
+  /* --- tra điểm, voucher, lịch sử --- */
+  var btn=document.getElementById('lyLookup');if(!btn)return;
   function render(m){
+    var pending=m.status==='pending';
     var rewards=m.rewards.map(function(r){
-      return '<li>'+esc(r.name)+' — '+r.points+' điểm'+(r.affordable?' <button type="button" data-reward="'+esc(r.id)+'">Đổi</button>':' (chưa đủ điểm)')+'</li>';
+      var action=pending?' (quán xác nhận tài khoản xong mới đổi được)'
+        :r.affordable?' <button type="button" data-reward="'+esc(r.id)+'">Đổi lấy voucher</button>':' (chưa đủ điểm)';
+      return '<li>'+esc(r.name)+' — '+r.points+' điểm'+action+'</li>';
+    }).join('');
+    var vouchers=(m.vouchers||[]).map(function(v){
+      return '<li><span class="voucher-code">'+esc(v.voucherCode)+'</span> — '+esc(v.rewardName)
+        +' ('+v.points+' điểm) <button type="button" class="copy-btn" data-copy="'+esc(v.voucherCode)+'">Sao chép mã</button></li>';
+    }).join('')||'<li>Bạn chưa có voucher nào. Đủ điểm thì đổi ở danh sách dưới nhé.</li>';
+    var statusVi={pending:'đang chờ quán duyệt',approved:'đã duyệt, có mã voucher',rejected:'quán chưa duyệt được'};
+    var requests=(m.redeemRequests||[]).map(function(r){
+      return '<li>'+esc(r.rewardName)+' — '+r.points+' điểm: '+(statusVi[r.status]||esc(r.status))
+        +(r.voucherCode?' · mã <span class="voucher-code">'+esc(r.voucherCode)+'</span>':'')
+        +(r.status==='rejected'&&r.reason?' · '+esc(r.reason):'')+'</li>';
     }).join('');
     var hist=m.history.map(function(h){
       var label={earn:'Cộng điểm',redeem:'Đổi điểm',reverse:'Đảo điểm',adjust:'Điều chỉnh'}[h.type]||h.type;
-      return '<li>'+label+': '+(h.points>0?'+':'')+h.points+' điểm'+(h.reason?' — '+esc(h.reason):'')+'</li>';
+      return '<li>'+label+': '+(h.points>0?'+':'')+h.points+' điểm'
+        +(h.reason?' — '+esc(h.reason):'')
+        +(h.voucherCode?' · mã voucher <span class="voucher-code">'+esc(h.voucherCode)+'</span>':'')+'</li>';
     }).join('')||'<li>Chưa có lượt tích điểm nào.</li>';
-    box.innerHTML='<div class="bal">'+m.available+' điểm</div>'
-      +'<p>Hạng '+esc(m.tier)+' · Tổng điểm đã tích: '+m.lifetime+(m.pendingHold?' · Đang chờ quán duyệt đổi: '+m.pendingHold+' điểm':'')+'</p>'
-      +'<p><b>Đổi được:</b></p><ul>'+rewards+'</ul>'
-      +'<p><b>Lịch sử gần nhất:</b></p><ul>'+hist+'</ul>';
+    box.innerHTML=(pending?'<div class="pending-note">Tài khoản đang chờ quán xác nhận tại quầy lần đầu bạn tới ăn. Xác nhận xong điểm giới thiệu (nếu có) sẽ được cộng và bạn đổi voucher được.</div>':'')
+      +'<div class="bal">'+m.available+' điểm</div>'
+      +'<p>'+esc(m.name||'Bạn')+' · Hạng '+esc(m.tier)+' · Tổng điểm đã tích: '+m.lifetime
+      +(m.pendingHold?' · Đang chờ quán duyệt đổi: '+m.pendingHold+' điểm':'')+'</p>'
+      +memberCardHtml(m.memberCode,m.referralCode)
+      +'<p><b>Voucher của bạn:</b></p><ul>'+vouchers+'</ul>'
+      +'<p><b>Đổi điểm lấy voucher:</b></p><ul>'+rewards+'</ul>'
+      +(requests?'<p><b>Yêu cầu đổi gần nhất:</b></p><ul>'+requests+'</ul>':'')
+      +'<p><b>Lịch sử điểm gần nhất:</b></p><ul>'+hist+'</ul>';
+    wireMemberCard(box,m.memberCode);
     box.querySelectorAll('[data-reward]').forEach(function(b){
       b.addEventListener('click',function(){
         b.disabled=true;msg.textContent='Đang gửi yêu cầu đổi điểm tới quán…';
         fetch(BRIDGE+'/loyalty/redeem-request',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify({rewardId:b.getAttribute('data-reward')})})
         .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
-        .then(function(x){msg.textContent=x.ok?'Quán đã nhận yêu cầu đổi điểm. Nhân viên duyệt xong điểm mới bị trừ, bạn chờ quán xác nhận nhé.':'Chưa đổi được: '+(x.j.error==='insufficient_points'?'bạn chưa đủ điểm.':'quán chưa xử lý được, bạn nhắn Messenger giúp nhé.');if(x.ok)lookup();else b.disabled=false;})
+        .then(function(x){
+          msg.textContent=x.ok?'Quán đã nhận yêu cầu đổi điểm. Nhân viên duyệt xong bạn sẽ có mã voucher ở mục Voucher của bạn, điểm mới bị trừ lúc đó. Bạn chờ quán xác nhận nhé.'
+            :'Chưa đổi được: '+(x.j.error==='insufficient_points'?'bạn chưa đủ điểm.':x.j.error==='member_pending'?'tài khoản đang chờ quán xác nhận tại quầy.':'quán chưa xử lý được, bạn nhắn Messenger giúp nhé.');
+          if(x.ok)lookup();else b.disabled=false;
+        })
         .catch(function(){msg.textContent='Chưa nối được tới quán. Bạn nhắn Messenger để đổi điểm nhé.';b.disabled=false;});
       });
     });
@@ -724,7 +991,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape')close()});
     fetch(BRIDGE+'/loyalty/lookup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:phone,pin:pin})})
     .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
     .then(function(x){
-      if(!x.ok){msg.textContent=x.j.error==='rate_limited'?'Bạn thử nhiều lần quá, chờ ít phút rồi tra lại nhé.':'Số điện thoại hoặc mã PIN chưa đúng. Chưa có PIN thì bạn bảo nhân viên đặt giúp tại quán nhé.';box.innerHTML='';return}
+      if(!x.ok){msg.textContent=x.j.error==='rate_limited'?'Bạn thử nhiều lần quá, chờ ít phút rồi tra lại nhé.':'Số điện thoại hoặc mã PIN chưa đúng. Chưa có tài khoản thì đăng ký ở phần trên, quên PIN thì bảo nhân viên tại quán giúp nhé.';box.innerHTML='';return}
       token=x.j.token;msg.textContent='';render(x.j.member);
     })
     .catch(function(){msg.textContent='Hệ thống tra điểm chưa mở hoặc đang bận. Bạn nhắn Messenger, quán kiểm tra giúp nhé.';});
