@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: sumi-yakiniku-son-la
+    runtime: static
+    plan: free
+    buildCommand: echo "Static site, no build step"
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
