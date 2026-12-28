@@ -83,6 +83,17 @@ footer .mark{font-family:var(--serif);font-size:26px;color:var(--gold-soft)}
   .brand .name{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+
+/* ===== premium layer 28/12 ===== */
+body{background:radial-gradient(1000px 520px at 50% -8%,#1e160d 0,#0d0b09 58%)}
+header{border-bottom:1px solid rgba(200,161,90,.22)}
+.brand .mark{border-radius:50%;box-shadow:0 0 0 4px rgba(200,161,90,.07)}
+main::before{content:"";position:absolute;inset:0 0 auto;height:560px;background:url('assets/noi-that.jpg') center 30%/cover;opacity:.32;filter:saturate(.72) brightness(.75);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.book-form{box-shadow:0 36px 90px rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.field input,.field select,.field textarea{transition:border-color .3s,box-shadow .3s}
+.field input:focus,.field select:focus,.field textarea:focus{box-shadow:0 0 0 3px rgba(200,161,90,.16)}
+.people-row button{transition:all .3s}
+.step{border-top-color:rgba(200,161,90,.35)}
 </style>
 </head>
 <body>

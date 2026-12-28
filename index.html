@@ -247,6 +247,7 @@ button.btn{background:transparent;cursor:pointer;font-family:inherit}
   html{scroll-behavior:auto}
 }
 
+.portal{padding:64px 0;border-bottom:1px solid var(--line)}.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}.portal-card{border:1px solid var(--line);padding:22px;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.02)}.portal-card:hover{border-color:var(--gold)}.portal-card b{display:block;font-family:var(--serif);font-size:22px;color:var(--gold-soft);margin-bottom:8px}.portal-card span{color:var(--muted);line-height:1.55}.portal-note{color:var(--muted);margin-top:18px}
 .loyalty-box{margin-top:26px;border-top:1px solid var(--line);padding-top:24px}
 .loyalty-box label{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
 .loyalty-box input{width:100%;background:#0d0b09;border:1px solid var(--line);color:var(--ink);padding:13px 15px;font:inherit;font-size:16px;border-radius:0}
@@ -254,12 +255,40 @@ button.btn{background:transparent;cursor:pointer;font-family:inherit}
 .loyalty-result .bal{font-family:var(--serif);font-size:40px;color:var(--gold-soft)}
 .loyalty-result li button{margin-left:12px;background:none;border:1px solid var(--gold);color:var(--gold-soft);padding:6px 14px;font:inherit;cursor:pointer}
 .loyalty-msg{margin-top:14px;color:var(--muted)}
+
+/* ===== premium layer 28/12 ===== */
+body{background:radial-gradient(1200px 600px at 50% -10%,#1d150c 0,#0d0b09 55%)}
+header{background:rgba(13,11,9,.78);border-bottom:1px solid rgba(200,161,90,.22)}
+.brand .mark{border-radius:50%;box-shadow:0 0 0 4px rgba(200,161,90,.07)}
+section{padding:110px 0}
+.sec-head h2{letter-spacing:.01em}
+.portal{padding:96px 0 84px;background:linear-gradient(180deg,#0d0b09,#120e09 40%,#0d0b09)}
+.portal-grid{counter-reset:portal;gap:18px;margin-top:44px}
+.portal-card{position:relative;overflow:hidden;padding:34px 28px 30px;min-height:196px;display:flex;flex-direction:column;justify-content:flex-end;background:#14100c;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .5s}
+.portal-card::before{counter-increment:portal;content:"0" counter(portal);position:absolute;top:20px;left:26px;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--gold);letter-spacing:.2em}
+.portal-card::after{content:"";position:absolute;inset:0;background-size:cover;background-position:center;opacity:.34;filter:saturate(.75) brightness(.8);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.portal-card:nth-child(1)::after{background-image:url('assets/sanh-an.jpg')}
+.portal-card:nth-child(2)::after{background-image:url('assets/dia.jpg')}
+.portal-card:nth-child(3)::after{background-image:url('assets/quay-thanh-toan.jpg')}
+.portal-card:nth-child(4)::after{background-image:url('assets/toan-canh.jpg')}
+.portal-card:nth-child(5)::after{background-image:url('assets/lo-than.jpg')}
+.portal-card:nth-child(6)::after{background-image:url('assets/ban-nuong.jpg')}
+.portal-card:hover{transform:translateY(-4px);border-color:rgba(200,161,90,.65)}
+.portal-card:hover::after{opacity:.5;transform:scale(1.05)}
+.portal-card b,.portal-card span{position:relative;z-index:1;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.portal-card b{font-size:27px;font-weight:400}
+.portal-card span{font-size:14.5px;color:#d8cbb2}
+.portal-note{text-align:center;letter-spacing:.24em;text-transform:uppercase;font-size:11px;margin-top:30px;color:var(--faint)}
+.sig,.member-card,.book-form{box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.btn{transition:background .35s,color .35s,transform .35s}
+.btn:hover{transform:translateY(-1px)}
+@media(max-width:760px){section{padding:78px 0}.portal{padding:72px 0 64px}.portal-card{min-height:168px;padding:30px 24px 26px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#top"><span class="mark">炭</span><span class="name">SUMI<small>Yakiniku · Sơn La</small></span></a>
-<nav><a href="#gioi-thieu">Giới thiệu</a><a href="#signature">Món tủ</a><a href="#thuc-don">Thực đơn</a><a href="#sot-nha-lam">Sốt nhà làm</a><a href="#thanh-vien">Thành viên</a><a href="#dat-ban">Đặt bàn</a></nav>
+<nav><a href="#gioi-thieu">Giới thiệu</a><a href="#signature">Món tủ</a><a href="#thuc-don">Thực đơn</a><a href="#sot-nha-lam">Sốt nhà làm</a><a href="#thanh-vien">Thành viên</a><a href="#dat-ban">Đặt bàn</a><a href="#cong-sumi">Cổng SUMI</a></nav>
 <a class="btn small" href="https://m.me/1485452681324442" target="_blank" rel="noopener">Giữ bàn</a>
 </div></header>
 
@@ -278,6 +307,19 @@ button.btn{background:transparent;cursor:pointer;font-family:inherit}
 <div class="actions"><a class="btn solid" href="#thuc-don">Xem thực đơn</a><a class="btn" href="https://m.me/1485452681324442" target="_blank" rel="noopener">Nhắn quán giữ bàn</a></div>
 <div class="hero-meta"><b>10 bàn</b><i>·</i><b>40 chỗ</b><i>·</i><b>150.000–200.000đ</b> / người</div>
 </div></div>
+
+<!-- CỔNG SUMI DUY NHẤT -->
+<section class="portal" id="cong-sumi"><div class="wrap">
+<div class="sec-head reveal"><div class="no">Cổng SUMI</div><h2>Một link, <em>tất cả SUMI.</em></h2><p class="lead">Khách, nhân viên và chủ quán vào đúng chỗ từ đây. Mọi phần dùng chung dữ liệu đồng bộ từ POS tại quán.</p></div>
+<div class="portal-grid">
+<a class="portal-card reveal" href="dat-ban.html"><b>Đặt bàn</b><span>Giữ bàn trước, quán xác nhận rồi mới tính là đã giữ.</span></a>
+<a class="portal-card reveal" href="#thanh-vien"><b>Tích điểm</b><span>Tra điểm, hạng thành viên và đổi ưu đãi bằng số điện thoại với mã PIN.</span></a>
+<a class="portal-card reveal" href="nhan-vien.html"><b>Nhân viên</b><span>Xem ca, lương, chấm công, xin nghỉ và đổi ca bằng tài khoản riêng.</span></a>
+<a class="portal-card reveal" href="quan-ly.html"><b>Quản lý</b><span>Xem trạng thái đồng bộ của toàn bộ hệ SUMI.</span></a>
+<a class="portal-card reveal" href="chu-quan.html"><b>Chủ quán</b><span>Xem báo cáo kết ca ở nhà bằng mã riêng chủ quán.</span></a>
+<a class="portal-card reveal" href="qr-goi-mon.html"><b>QR gọi món</b><span>Chỉ dùng khi nối WiFi quán và quét QR riêng của bàn.</span></a>
+</div><p class="portal-note">Link chính duy nhất: sumi-yakiniku-son-la.onrender.com</p>
+</div></section>
 
 <!-- GIỚI THIỆU -->
 <section id="gioi-thieu"><div class="wrap">
