@@ -246,6 +246,14 @@ button.btn{background:transparent;cursor:pointer;font-family:inherit}
   .reveal,.hero-in>*{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+.loyalty-box{margin-top:26px;border-top:1px solid var(--line);padding-top:24px}
+.loyalty-box label{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.loyalty-box input{width:100%;background:#0d0b09;border:1px solid var(--line);color:var(--ink);padding:13px 15px;font:inherit;font-size:16px;border-radius:0}
+.loyalty-result{margin-top:20px;color:var(--ink)}
+.loyalty-result .bal{font-family:var(--serif);font-size:40px;color:var(--gold-soft)}
+.loyalty-result li button{margin-left:12px;background:none;border:1px solid var(--gold);color:var(--gold-soft);padding:6px 14px;font:inherit;cursor:pointer}
+.loyalty-msg{margin-top:14px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -425,7 +433,15 @@ button.btn{background:transparent;cursor:pointer;font-family:inherit}
 </div>
 <div class="member-grid">
 <article class="member-card reveal"><div class="tag">Dự kiến</div><h3>Ưu đãi khai trương</h3><p>Mấy ngày đầu mở cửa, bàn đặt trước qua Messenger sẽ có ưu đãi riêng. Học sinh, sinh viên ăn trưa cũng có suất riêng.</p><ul><li>Bàn đặt trước qua Messenger có ưu đãi riêng</li><li>Tuần khai trương, gọi set có quà kèm</li><li>Suất trưa riêng cho học sinh, sinh viên</li></ul><span class="soon">Sắp công bố</span></article>
-<article class="member-card reveal d1"><div class="tag">Dự kiến</div><h3>Tích điểm thành viên</h3><p>Ăn xong để lại số điện thoại là tích điểm. Lần sau quay lại, đổi điểm lấy món ăn kèm, nước uống hoặc tráng miệng. Sinh nhật thì quán mời một phần riêng.</p><ul><li>Ăn lần nào tích điểm lần đó, không cần thẻ giấy</li><li>Đổi điểm lấy món ăn kèm, nước uống, tráng miệng</li><li>Sinh nhật có phần quà riêng của quán</li></ul><span class="soon">Sắp ra mắt</span></article>
+<article class="member-card reveal d1"><div class="tag">Dự kiến</div><h3>Tích điểm thành viên</h3><p>Ăn xong để lại số điện thoại là tích điểm. Lần sau quay lại, đổi điểm lấy món ăn kèm, nước uống hoặc tráng miệng. Sinh nhật thì quán mời một phần riêng.</p><ul><li>Ăn lần nào tích điểm lần đó, không cần thẻ giấy</li><li>Đổi điểm lấy món ăn kèm, nước uống, tráng miệng</li><li>Sinh nhật có phần quà riêng của quán</li></ul><div class="loyalty-box">
+<p><b>Tra điểm của bạn</b> — nhập số điện thoại và mã PIN bạn đặt tại quán. Chưa có PIN thì lần tới ăn, bạn bảo nhân viên đặt giúp nhé.</p>
+<label for="lyPhone">Số điện thoại</label><input id="lyPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Số di động của bạn">
+<label for="lyPin">Mã PIN</label><input id="lyPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="4–6 số">
+<div class="actions" style="margin-top:18px"><button class="btn solid" type="button" id="lyLookup">Xem điểm</button></div>
+<div class="loyalty-msg" id="lyMsg" role="status"></div>
+<div class="loyalty-result" id="lyResult"></div>
+<p class="loyalty-msg">Tỷ lệ tích và đổi điểm đang là dự kiến trước khai trương, quán sẽ chốt và thông báo rõ ràng trước khi áp dụng.</p>
+</div></article>
 </div>
 </div></section>
 
@@ -583,6 +599,50 @@ addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   });
 })();
 
+
+/* tra điểm thành viên qua cầu nối SUMI */
+(function(){
+  var btn=document.getElementById('lyLookup');if(!btn)return;
+  var msg=document.getElementById('lyMsg'),box=document.getElementById('lyResult');
+  var BRIDGE='https://sumi-messenger-bridge.onrender.com';
+  var token='';
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function render(m){
+    var rewards=m.rewards.map(function(r){
+      return '<li>'+esc(r.name)+' — '+r.points+' điểm'+(r.affordable?' <button type="button" data-reward="'+esc(r.id)+'">Đổi</button>':' (chưa đủ điểm)')+'</li>';
+    }).join('');
+    var hist=m.history.map(function(h){
+      var label={earn:'Cộng điểm',redeem:'Đổi điểm',reverse:'Đảo điểm',adjust:'Điều chỉnh'}[h.type]||h.type;
+      return '<li>'+label+': '+(h.points>0?'+':'')+h.points+' điểm'+(h.reason?' — '+esc(h.reason):'')+'</li>';
+    }).join('')||'<li>Chưa có lượt tích điểm nào.</li>';
+    box.innerHTML='<div class="bal">'+m.available+' điểm</div>'
+      +'<p>Hạng '+esc(m.tier)+' · Tổng điểm đã tích: '+m.lifetime+(m.pendingHold?' · Đang chờ quán duyệt đổi: '+m.pendingHold+' điểm':'')+'</p>'
+      +'<p><b>Đổi được:</b></p><ul>'+rewards+'</ul>'
+      +'<p><b>Lịch sử gần nhất:</b></p><ul>'+hist+'</ul>';
+    box.querySelectorAll('[data-reward]').forEach(function(b){
+      b.addEventListener('click',function(){
+        b.disabled=true;msg.textContent='Đang gửi yêu cầu đổi điểm tới quán…';
+        fetch(BRIDGE+'/loyalty/redeem-request',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify({rewardId:b.getAttribute('data-reward')})})
+        .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+        .then(function(x){msg.textContent=x.ok?'Quán đã nhận yêu cầu đổi điểm. Nhân viên duyệt xong điểm mới bị trừ, bạn chờ quán xác nhận nhé.':'Chưa đổi được: '+(x.j.error==='insufficient_points'?'bạn chưa đủ điểm.':'quán chưa xử lý được, bạn nhắn Messenger giúp nhé.');if(x.ok)lookup();else b.disabled=false;})
+        .catch(function(){msg.textContent='Chưa nối được tới quán. Bạn nhắn Messenger để đổi điểm nhé.';b.disabled=false;});
+      });
+    });
+  }
+  function lookup(){
+    var phone=document.getElementById('lyPhone').value.trim(),pin=document.getElementById('lyPin').value.trim();
+    if(!phone||!pin){msg.textContent='Bạn nhập số điện thoại và mã PIN nhé.';return}
+    msg.textContent='Đang tra điểm…';
+    fetch(BRIDGE+'/loyalty/lookup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({phone:phone,pin:pin})})
+    .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+    .then(function(x){
+      if(!x.ok){msg.textContent=x.j.error==='rate_limited'?'Bạn thử nhiều lần quá, chờ ít phút rồi tra lại nhé.':'Số điện thoại hoặc mã PIN chưa đúng. Chưa có PIN thì bạn bảo nhân viên đặt giúp tại quán nhé.';box.innerHTML='';return}
+      token=x.j.token;msg.textContent='';render(x.j.member);
+    })
+    .catch(function(){msg.textContent='Hệ thống tra điểm chưa mở hoặc đang bận. Bạn nhắn Messenger, quán kiểm tra giúp nhé.';});
+  }
+  btn.addEventListener('click',lookup);
+})();
 })();
 </script>
 </body></html>
