@@ -10,7 +10,7 @@
 <meta property="og:image" content="assets/mat-tien.jpg">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="sumi-ui-upgrade.css">
-<link rel="stylesheet" href="sumi-font-fix.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"><link rel="stylesheet" href="sumi-font-fix.css">
 <style>
 :root{
   --bg:#0d0b09;--panel:#161310;--panel2:#1b1611;
@@ -97,7 +97,7 @@ h1 em{font-style:italic;color:var(--gold-soft)}
 .day .m.full{color:var(--bad)}
 .day:hover:not([disabled]){border-color:var(--gold)}
 .day.today .d{color:var(--ember-soft)}
-.day.today::after{content:"Hôm nay";position:absolute;top:3px;right:5px;font-size:8.5px;letter-spacing:.06em;color:var(--ember-soft);text-transform:uppercase}
+.day.today{padding-top:20px}.day.today::after{content:"Hôm nay";position:absolute;top:4px;left:0;right:0;text-align:center;font-size:8.5px;font-weight:700;letter-spacing:.08em;color:var(--ember-soft);text-transform:uppercase}
 .day.on{background:linear-gradient(160deg,rgba(226,112,58,.32),rgba(200,161,90,.2));border-color:var(--ember);box-shadow:0 0 0 1px var(--ember),0 8px 24px rgba(226,112,58,.25)}
 .day.on .m{color:var(--ink)}
 .day[disabled]{opacity:.32;cursor:not-allowed;background:transparent}
@@ -217,7 +217,7 @@ footer .mark{font-family:var(--serif);font-size:26px;color:var(--gold-soft)}
   .panel{padding:22px 17px}
   .form-grid{grid-template-columns:minmax(0,1fr)}
   .day{min-height:50px}
-  .day.today::after{display:none}
+  .day.today{padding-top:17px}.day.today::after{font-size:7.5px}
   .slots{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
   .course-card{grid-template-columns:auto minmax(0,1fr)}
   .course-card .price{grid-column:2;text-align:left}
@@ -278,6 +278,10 @@ footer .mark{font-family:var(--serif);font-size:26px;color:var(--gold-soft)}
 <h2 id="hPeople"><span class="no">02</span> Số người &amp; set dự kiến</h2>
 <p class="sub">Set áp dụng từ 2 người trở lên, giá là giá dự kiến trước khai trương. Chưa chắc ăn gì thì cứ để “chưa chọn”, tới quán gọi sau cũng được.</p>
 <div class="people-row" id="peopleRow" role="group" aria-label="Số người"></div>
+<div class="field" id="fPeopleExact" hidden style="margin-top:14px;max-width:320px"><label for="bfPeopleExact">Số người chính xác <span class="req">*</span></label>
+<input id="bfPeopleExact" name="peopleExact" type="number" min="11" max="60" step="1" inputmode="numeric" placeholder="Ví dụ: 14">
+<span class="hint">Nhóm hơn 10 người: điền số người chính xác để quán ghép bàn và chuẩn bị chỗ.</span>
+<span class="err">Điền số người chính xác từ 11 đến 60 giúp quán nhé.</span></div>
 <div class="course-list" id="courseList" role="radiogroup" aria-label="Set dự kiến"></div>
 <h3 style="margin:26px 0 0;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)">Khu vực / bàn mong muốn <span style="color:var(--faint);letter-spacing:.04em;text-transform:none;font-weight:500">(không bắt buộc)</span></h3>
 <div class="chips" id="tableChips" role="group" aria-label="Khu vực hoặc bàn mong muốn"></div>
@@ -402,8 +406,9 @@ var horizonEnd=new Date(today);horizonEnd.setDate(horizonEnd.getDate()+HORIZON_D
 var DOW=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
 function dateVi(iso){if(!iso)return'';var d=parseIso(iso);return DOW[d.getDay()]+', '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()}
 function money(n){return n.toLocaleString('vi-VN')+'đ'}
-function peopleLabel(){return state.people==='10+'?'Hơn 10 người':state.people?state.people+' người':''}
-function peopleNum(){return state.people==='10+'?10:parseInt(state.people,10)||0}
+function peopleExactNum(){var el=$('bfPeopleExact');var n=el?parseInt(el.value,10):0;return n>=11&&n<=60?n:0}
+function peopleLabel(){return state.people==='10+'?(peopleExactNum()?peopleExactNum()+' người':'Hơn 10 người'):state.people?state.people+' người':''}
+function peopleNum(){return state.people==='10+'?(peopleExactNum()||10):parseInt(state.people,10)||0}
 function eveningSlots(){
   var out=[],a=state.avail.evening.start.split(':'),b=state.avail.evening.end.split(':');
   var cur=+a[0]*60+ +a[1],end=+b[0]*60+ +b[1];
@@ -429,8 +434,13 @@ function slotInfo(date,time){
     if(slot.status==='closed')return{kind:'closed',label:'— Không nhận',disabled:true};
     if(state.people==='10+')
       return{kind:'large',label:'○ Nhóm đông · quán liên hệ',disabled:false};
-    if(slot.maxPeople&&peopleNum()>slot.maxPeople)
-      return{kind:'full',label:'× Không đủ chỗ',disabled:true};
+    /* maxPeople = bàn lớn nhất còn trống; nhóm đông hơn một bàn (kể cả
+       đúng 10 người) vẫn đặt được bằng ghép bàn khi còn từ 2 bàn */
+    if(slot.maxPeople&&peopleNum()>slot.maxPeople){
+      if(slot.tablesLeft!=null&&slot.tablesLeft<2)
+        return{kind:'full',label:'× Không đủ chỗ',disabled:true};
+      return{kind:'large',label:'○ Còn bàn · ghép bàn',disabled:false};
+    }
     return{kind:'av',label:'○ Còn bàn'+(slot.tablesLeft!=null?' · còn '+slot.tablesLeft+' bàn':''),disabled:false};
   }
   return{kind:'unk',label:'? Giờ dự kiến',disabled:false};
@@ -587,6 +597,7 @@ function loadAvailability(){
 
 /* ---------- số người / set / bàn / ghi chú nhanh ---------- */
 function renderPeople(){
+  var ex=$('fPeopleExact');if(ex)ex.hidden=state.people!=='10+';
   var row=$('peopleRow');
   row.innerHTML=['1','2','3','4','5','6','7','8','9','10','10+'].map(function(n){
     return '<button type="button" data-people="'+n+'" class="'+(state.people===n?'on':'')+'" aria-pressed="'+(state.people===n)+'">'
@@ -650,7 +661,7 @@ function courseTotal(){
 function slotStateText(){
   if(!state.date||!state.time)return'';
   var info=slotInfo(state.date,state.time);
-  if(info.kind==='large')return 'Nhóm trên 10 người — quán liên hệ xác nhận ghép bàn';
+  if(info.kind==='large')return state.people==='10+'?'Nhóm trên 10 người — quán liên hệ xác nhận ghép bàn':'Còn bàn — quán ghép bàn cho nhóm '+peopleLabel()+' và xác nhận lại';
   if(info.kind==='av')return info.label.replace('○ ','')+' theo lịch trống quán đã đồng bộ';
   if(info.kind==='unk')return 'Giờ dự kiến — quán xác nhận lại';
   return info.label;
@@ -700,13 +711,15 @@ function collect(){
   if(state.date&&state.time&&slotInfo(state.date,state.time).disabled)
     problems.push({msg:'khung giờ vừa chọn không còn đặt được, chọn giờ khác',target:'secDateTime'});
   if(!state.people)problems.push({msg:'chọn số người',target:'secPeople'});
+  if(state.people==='10+'&&!peopleExactNum())problems.push({msg:'điền số người chính xác cho nhóm hơn 10',target:'fPeopleExact',field:'fPeopleExact'});
   if(name.length<2)problems.push({msg:'điền tên',target:'fName',field:'fName'});
   if(!/^[+0-9][0-9 .()-]{7,}$/.test(phone))problems.push({msg:'điền số điện thoại đúng',target:'fPhone',field:'fPhone'});
-  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))problems.push({msg:'điền Gmail đúng định dạng hoặc để trống',target:'fEmail',field:'fEmail'});
+  if(email&&!/^[^\s@]+@gmail\.com$/i.test(email))problems.push({msg:'điền đúng Gmail (@gmail.com) hoặc để trống',target:'fEmail',field:'fEmail'});
   var c=COURSES[state.course];
   var payload={
     date:state.date,time:state.time,people:state.people,name:name,phone:phone,
-    course:c.value,tablePreference:state.tablePref,email:email,note:note
+    course:c.value,tablePreference:state.tablePref,email:email,note:note,
+    peopleExact:state.people==='10+'?peopleExactNum():null
   };
   var lines=['Chào SUMI, mình muốn đặt bàn buổi tối.','Ngày: '+dateVi(state.date),'Giờ: '+state.time+' (buổi tối)',
     'Số người: '+peopleLabel(),'Tên: '+name,'Số điện thoại: '+phone];
@@ -758,7 +771,7 @@ function confirmRows(r){
 }
 function goConfirm(){
   var r=collect();
-  ['fName','fPhone','fEmail'].forEach(function(id){$(id).classList.remove('invalid')});
+  ['fName','fPhone','fEmail','fPeopleExact'].forEach(function(id){$(id).classList.remove('invalid')});
   if(r.problems.length){
     r.problems.forEach(function(p){if(p.field)$(p.field).classList.add('invalid')});
     var err=$('formError');
@@ -779,7 +792,7 @@ function goConfirm(){
     'Muốn đổi giờ, đổi số người hoặc hủy: nhắn quán qua Messenger giúp quán nhé.'
   ];
   if(state.people==='10+')
-    notes.push('Nhóm <b>trên 10 người</b> vẫn gửi được — quán sẽ liên hệ xác nhận số người chính xác và cách ghép bàn, không báo hết bàn chỉ vì nhóm đông.');
+    notes.push('Nhóm đông hơn một bàn, kể cả <b>10 người</b> và <b>trên 10 người</b>, vẫn gửi được — quán sẽ ghép bàn và liên hệ xác nhận, không báo hết bàn chỉ vì nhóm đông.');
   if(state.people==='1'&&COURSES[state.course].price)
     notes.push('Set áp dụng từ <b>2 người trở lên</b> — đi 1 người quán sẽ tư vấn lại phần ăn khi xác nhận.');
   if(state.avail.kind!=='synced')
@@ -794,6 +807,7 @@ $('btnBackEdit').addEventListener('click',function(){showView('viewInput');rende
 $('bfName').addEventListener('input',updateMessengerLink);
 $('bfPhone').addEventListener('input',updateMessengerLink);
 $('bfEmail').addEventListener('input',updateMessengerLink);
+$('bfPeopleExact').addEventListener('input',function(){renderSummary()});
 $('bfNote').addEventListener('input',function(){renderNoteChips();updateMessengerLink()});
 
 /* ---------- gửi thật vào cầu nối /booking ---------- */
@@ -885,7 +899,12 @@ function renderAll(){
   }
   if(t&&/^\d{2}:\d{2}$/.test(t)&&t>='17:00'&&t<='21:00')state.time=t;
   if(p&&/^([1-9]|10|10\+)$/.test(p))state.people=p;
-  if(!state.date)state.date=isoOf(today);
+  if(!state.date){
+    var nowD=new Date(),hhmm=pad(nowD.getHours())+':'+pad(nowD.getMinutes());
+    if(hhmm>='21:00'){var tm=new Date(today);tm.setDate(tm.getDate()+1);state.date=isoOf(tm);
+      state.calCursor=new Date(tm.getFullYear(),tm.getMonth(),1);}
+    else state.date=isoOf(today);
+  }
 })();
 renderAll();
 loadAvailability();
