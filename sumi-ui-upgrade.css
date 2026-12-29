@@ -136,3 +136,32 @@ footer{background:linear-gradient(180deg,transparent,rgba(200,161,90,.045))}
   .hero-bg{animation:none;transform:none}
   *,*::before,*::after{scroll-behavior:auto!important}
 }
+
+/* ===== Sửa rà soát web 29/12/2026 ===== */
+:root{--faint:#9a8b72;--muted:#c2b299}
+.header-book{white-space:nowrap;flex:none}
+.sig-art{aspect-ratio:4/3;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:28px;background:radial-gradient(circle at 50% 38%,rgba(226,112,58,.34),transparent 34%),linear-gradient(155deg,#24170d,#100d0a 68%);border-bottom:1px solid rgba(227,201,143,.28)}
+.sig-art span{width:76px;height:76px;border:1px solid rgba(227,201,143,.8);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:38px;color:#f3ddae;box-shadow:0 0 28px rgba(226,112,58,.35),inset 0 0 18px rgba(226,112,58,.2)}
+.sig-art b{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--ink)}
+.sig-art small{color:var(--muted);font-size:13px;letter-spacing:.04em}
+figcaption,.portal-note,.item .nm small,.course .price small,.sig .price small{color:#b7a88f}
+.chips button,.cal-nav button{min-height:44px}
+.cal-nav button{width:44px}
+@media(max-width:760px){
+  .header-book{display:none!important}
+  .brand{min-width:0}
+  .float-book{min-height:54px}
+  .stepbar{position:sticky;top:72px;z-index:40;background:rgba(13,11,9,.96);border-block:1px solid rgba(227,201,143,.28);padding:8px 6px;backdrop-filter:blur(12px)}
+  .stepbar .st{font-size:11px}
+  .legend,.field .hint,.summary .fine{font-size:13px}
+}
+@media(max-width:420px){
+  .stepbar{gap:2px}
+  .stepbar .sep{display:none}
+  .stepbar .st{gap:5px;padding-inline:2px}
+  .stepbar .st .dot{width:24px;height:24px}
+}
+.brand .mark{flex:none;aspect-ratio:1}
+.hero .tagline,.hero .intro{text-shadow:0 3px 24px rgba(0,0,0,.92),0 1px 4px rgba(0,0,0,.95)}
+.hero .intro{color:#eadfc8}
+@media(max-width:760px){.eyebrow{letter-spacing:.24em;line-height:1.7}.eyebrow::before{width:20px;margin-right:8px}}

@@ -7,7 +7,7 @@
 <meta name="description" content="Đặt bàn buổi tối tại SUMI Yakiniku, Chiềng Sinh, Sơn La: chọn ngày trên lịch, khung giờ còn bàn, số người và set. Buổi trưa quán chỉ nhận đặt qua điện thoại.">
 <meta property="og:title" content="Đặt bàn buổi tối — 炭 SUMI YAKINIKU · Sơn La">
 <meta property="og:description" content="Chọn ngày, giờ còn bàn, số người và set — quán xác nhận lại là bàn của bạn.">
-<meta property="og:image" content="assets/mat-tien.jpg">
+<meta property="og:image" content="assets/anh-bia-noren.png">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="sumi-ui-upgrade.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"><link rel="stylesheet" href="sumi-font-fix.css">
@@ -239,7 +239,7 @@ footer .mark{font-family:var(--serif);font-size:26px;color:var(--gold-soft)}
 <div class="wrap">
 <div class="eyebrow">Đặt bàn · Chiềng Sinh, Sơn La</div>
 <h1>Đặt bàn buổi tối tại SUMI<br><em>chọn ngày, giờ còn bàn, quán xác nhận lại.</em></h1>
-<p class="lead">SUMI đang chuẩn bị khai trương. Bạn chọn ngày trên lịch, khung giờ buổi tối, số người và set dự kiến rồi gửi cho quán. Bàn chỉ được giữ sau khi quán nhắn xác nhận lại với bạn — giữ bàn không cần trả trước.</p>
+<p class="lead">SUMI đang chuẩn bị khai trương và chưa công bố ngày mở chính thức. Đây là <b>đặt bàn trước khai trương</b>: bạn chọn ngày dự kiến, khung giờ buổi tối, số người và set rồi gửi cho quán. Bàn chỉ được giữ sau khi quán nhắn xác nhận lại với bạn — giữ bàn không cần trả trước.</p>
 
 <div class="rule-notice" role="note" aria-label="Quy định đặt bàn theo buổi">
 <div class="evening"><span class="tag">Buổi tối · đặt trên web</span><b id="eveningHoursLabel">17:00 – 21:00</b><p>Giờ nhận khách dự kiến trước khai trương. Khung giờ còn bàn hiện dấu ○, hết bàn hiện × và bị khóa.</p></div>
@@ -299,10 +299,10 @@ footer .mark{font-family:var(--serif);font-size:26px;color:var(--gold-soft)}
 <div class="field" id="fPhone"><label for="bfPhone">Số điện thoại <span class="req">*</span></label>
 <input id="bfPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Số di động của bạn" maxlength="24">
 <span class="err">Số điện thoại chưa đúng, bạn kiểm tra lại nhé.</span></div>
-<div class="field full" id="fEmail"><label for="bfEmail">Gmail <span style="color:var(--faint);letter-spacing:.04em;text-transform:none;font-weight:500">(không bắt buộc)</span></label>
+<div class="field full" id="fEmail"><label for="bfEmail">Gmail @gmail.com <span style="color:var(--faint);letter-spacing:.04em;text-transform:none;font-weight:500">(không bắt buộc)</span></label>
 <input id="bfEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Ví dụ: ten@gmail.com" maxlength="120">
-<span class="hint">Điền Gmail nếu bạn muốn quán gửi xác nhận đặt bàn qua email.</span>
-<span class="err">Gmail chưa đúng định dạng, bạn kiểm tra lại nhé.</span></div>
+<span class="hint">Chỉ nhận địa chỉ kết thúc bằng @gmail.com. Điền Gmail nếu bạn muốn quán gửi xác nhận đặt bàn qua email; không dùng Gmail thì để trống.</span>
+<span class="err">Địa chỉ này chưa phải Gmail @gmail.com. Bạn sửa lại hoặc để trống nhé.</span></div>
 <div class="field full"><label>Dịp đặc biệt / yêu cầu nhanh</label>
 <div class="chips" id="noteChips" role="group" aria-label="Yêu cầu nhanh" style="margin-top:0"></div></div>
 <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Website<input id="bfWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -558,11 +558,11 @@ function renderSyncBanner(){
     t.innerHTML='<b>Đang tải lịch trống từ quán…</b> Trong lúc chờ, khung giờ hiện là giờ dự kiến.';
   }else if(a.kind==='synced'){
     b.classList.add('good');
-    t.innerHTML='<b>Lịch trống đã đồng bộ từ quán</b>'+(a.syncedAt?' lúc '+esc(new Date(a.syncedAt).toLocaleString('vi-VN')):'')
+    t.innerHTML='<b>Lịch trống đã đồng bộ từ quán</b>'+(a.syncedAt?' lúc '+esc(new Date(a.syncedAt).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}))+' (giờ Việt Nam)':'')
       +'. ○ còn bàn, × hết bàn bị khóa. Bàn vẫn chỉ được giữ sau khi quán xác nhận lại.';
   }else if(a.kind==='stale'){
     b.classList.add('warn');
-    t.innerHTML='<b>Lịch trống đồng bộ lần cuối '+(a.syncedAt?esc(new Date(a.syncedAt).toLocaleString('vi-VN')):'đã lâu')+'</b> — có thể đã thay đổi. Bạn cứ chọn giờ, quán sẽ kiểm tra và xác nhận lại.';
+    t.innerHTML='<b>Lịch trống đồng bộ lần cuối '+(a.syncedAt?esc(new Date(a.syncedAt).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}))+' (giờ Việt Nam)':'đã lâu')+'</b> — có thể đã thay đổi. Bạn cứ chọn giờ, quán sẽ kiểm tra và xác nhận lại.';
   }else{
     b.classList.add('warn');
     t.innerHTML='<b>Quán chưa đồng bộ lịch trống thật lên web</b> nên trang không khẳng định khung nào còn bàn. Khung giờ dưới đây là <b>giờ buổi tối dự kiến</b> — bạn gửi yêu cầu, quán kiểm tra bàn rồi xác nhận lại.';
@@ -813,7 +813,8 @@ $('mobileBarBtn').addEventListener('click',function(){submitBooking($('mobileBar
 $('btnBackEdit').addEventListener('click',function(){showView('viewInput');renderSummary()});
 $('bfName').addEventListener('input',updateMessengerLink);
 $('bfPhone').addEventListener('input',updateMessengerLink);
-$('bfEmail').addEventListener('input',updateMessengerLink);
+$('bfEmail').addEventListener('input',function(){var v=$('bfEmail').value.trim();$('fEmail').classList.toggle('invalid',!!v&&!/^[^\s@]+@gmail\.com$/i.test(v));updateMessengerLink()});
+$('bfEmail').addEventListener('blur',function(){var v=$('bfEmail').value.trim();$('fEmail').classList.toggle('invalid',!!v&&!/^[^\s@]+@gmail\.com$/i.test(v))});
 $('bfPeopleExact').addEventListener('input',function(){renderSummary()});
 $('bfNote').addEventListener('input',function(){renderNoteChips();updateMessengerLink()});
 

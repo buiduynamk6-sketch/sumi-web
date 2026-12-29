@@ -7,9 +7,9 @@
 <meta name="description" content="Ở Chiềng Sinh sắp có một quán nướng than nhỏ: mười bàn, thịt cắt dày, sốt tự pha, kim chi muối tại quán. SUMI sắp khai trương.">
 <meta property="og:title" content="炭 SUMI YAKINIKU · Sơn La">
 <meta property="og:description" content="Trời Sơn La lạnh, ngồi quanh bếp than hồng ăn thịt nướng là đúng bài. SUMI sắp khai trương ở Chiềng Sinh.">
-<meta property="og:image" content="assets/mat-tien.jpg">
+<meta property="og:image" content="assets/anh-bia-noren.png">
 <link rel="icon" href="assets/logo.png">
-<link rel="preload" as="image" href="assets/mat-tien.jpg">
+<link rel="preload" as="image" href="assets/lo-than.jpg">
 <style>
 :root{
   --bg:#0d0b09; --bg2:#121009; --panel:#161310;
@@ -45,7 +45,7 @@ nav a:hover{color:var(--gold-soft)}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:140px 0 90px}
-.hero-bg{position:absolute;inset:0;background:radial-gradient(900px 520px at 50% 38%,#3a2413 0,#1c130b 55%,#0d0b09 100%);background-image:linear-gradient(rgba(13,11,9,.25),rgba(13,11,9,.25)),url('assets/mat-tien.jpg');background-position:center;background-size:cover;filter:saturate(.72) brightness(.62)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(900px 520px at 50% 38%,#3a2413 0,#1c130b 55%,#0d0b09 100%);background-image:linear-gradient(rgba(13,11,9,.25),rgba(13,11,9,.25)),url('assets/lo-than.jpg');background-position:center 58%;background-size:cover;filter:saturate(.82) brightness(.52)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,11,9,.72),rgba(13,11,9,.34) 42%,rgba(13,11,9,.94) 96%)}
 .hero .wrap{position:relative;z-index:2}
 .hero .kanji{font-family:var(--serif);font-size:clamp(92px,17vw,190px);line-height:1;color:var(--gold-soft);text-shadow:0 10px 60px rgba(0,0,0,.75)}
@@ -320,7 +320,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <header><div class="wrap nav">
 <a class="brand" href="#top"><span class="mark">炭</span><span class="name">SUMI<small>Yakiniku · Sơn La</small></span></a>
 <nav><a href="#gioi-thieu">Giới thiệu</a><a href="#signature">Món tủ</a><a href="#thuc-don">Thực đơn</a><a href="#sot-nha-lam">Sốt nhà làm</a><a href="#thanh-vien">Thành viên</a><a href="#dat-ban">Đặt bàn</a><a href="#cong-sumi">Dành cho bạn</a></nav>
-<a class="btn small" href="dat-ban.html">Giữ bàn tối</a>
+<a class="btn small header-book" href="dat-ban.html">Giữ bàn tối</a>
 </div></header>
 
 <main id="top">
@@ -344,7 +344,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <div class="sec-head reveal"><div class="no">Dành cho bạn</div><h2>Mọi thứ bạn cần, <em>ở ngay đây.</em></h2><p class="lead">Giữ bàn, xem điểm, gọi món tại bàn — chọn đúng việc bạn cần, còn lại để quán lo.</p></div>
 <div class="portal-grid">
 <a class="portal-card reveal" href="dat-ban.html"><b>Đặt bàn</b><span>Chọn ngày giờ bạn muốn tới, quán xác nhận lại là bàn của bạn.</span></a>
-<a class="portal-card reveal" href="#thanh-vien"><b>Tích điểm</b><span>Xem điểm, hạng thành viên và quà bạn đổi được, chỉ bằng số điện thoại.</span></a>
+<a class="portal-card reveal" href="#thanh-vien"><b>Tích điểm</b><span>Xem điểm, hạng thành viên và quà bạn đổi được bằng số điện thoại và mã PIN.</span></a>
 <a class="portal-card reveal" href="qr-goi-mon.html"><b>QR gọi món</b><span>Ngồi vào bàn, nối WiFi quán, quét mã riêng là gọi được món.</span></a>
 </div><p class="portal-note">SUMI Yakiniku · Chiềng Sinh, Sơn La</p>
 </div></section>
@@ -385,9 +385,9 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <p class="lead">Chưa biết gọi món nào? Bắt đầu từ ba món này nhé. Mỗi món có một hương vị riêng, đủ để bạn làm quen với thực đơn của quán. Giá và hình ảnh hiện tại mang tính dự kiến, sẽ được cập nhật khi quán chốt thực đơn chính thức.</p>
 </div>
 <div class="signature-grid">
-<article class="sig reveal"><figure><img src="assets/lo-than.jpg" alt="Nội tạng SUMI, ảnh minh họa thiết kế" loading="lazy"></figure><div class="body"><div class="tag">Món tủ</div><h3>Nội tạng SUMI</h3><p>Ba loại nội tạng gồm lòng, dạ dày và tim bò được sơ chế kỹ, sau đó ướp cùng sốt tương của quán. Khi nướng, phần viền hơi xém, bên trong vẫn giữ được độ giòn và vị béo đặc trưng — dành cho những ai thích khám phá thêm hương vị ngoài các phần thịt bò quen thuộc.</p><div class="price">99.000đ<small>Ba loại · Giá dự kiến</small></div></div></article>
-<article class="sig reveal d1"><figure><img src="assets/dia.jpg" alt="Lưỡi bò cắt dày SUMI, ảnh minh họa thiết kế" loading="lazy"></figure><div class="body"><div class="tag">Thịt cắt dày kiểu Nhật</div><h3>Lưỡi bò cắt dày</h3><p>Lưỡi bò được chọn phần gốc, nơi có độ mềm tốt hơn. Thịt cắt dày, nướng nhanh trên than rồi thưởng thức cùng muối chanh và hành. Bên ngoài hơi xém, bên trong mềm và ngọt. Nếu thích vị nguyên bản của thịt bò, bạn có thể thử món này trước.</p><div class="price">139.000đ<small>Giá dự kiến</small></div></div></article>
-<article class="sig reveal d2"><figure><img src="assets/ban-nuong.jpg" alt="Sườn bò rút xương sốt nướng SUMI, ảnh minh họa thiết kế" loading="lazy"></figure><div class="body"><div class="tag">Ăn với cơm nóng</div><h3>Sườn bò rút xương sốt nướng</h3><p>Sườn bò được giữ nguyên miếng dày, ướp với sốt nướng của SUMI rồi nướng trên than. Khi thịt gần chín, bếp quét thêm một lớp sốt để phần ngoài đậm vị hơn. Ăn cùng một bát cơm nóng là một lựa chọn rất hợp.</p><div class="price">119.000đ<small>Nguyên miếng dày · Giá dự kiến</small></div></div></article>
+<article class="sig reveal"><figure class="sig-art" aria-hidden="true"><span>炭</span><b>Nội tạng SUMI</b><small>Ảnh món thật sẽ cập nhật khi quán chốt</small></figure><div class="body"><div class="tag">Món tủ</div><h3>Nội tạng SUMI</h3><p>Ba loại nội tạng gồm lòng, dạ dày và tim bò được sơ chế kỹ, sau đó ướp cùng sốt tương của quán. Khi nướng, phần viền hơi xém, bên trong vẫn giữ được độ giòn và vị béo đặc trưng — dành cho những ai thích khám phá thêm hương vị ngoài các phần thịt bò quen thuộc.</p><div class="price">99.000đ<small>Ba loại · Giá dự kiến</small></div></div></article>
+<article class="sig reveal d1"><figure class="sig-art" aria-hidden="true"><span>炭</span><b>Lưỡi bò cắt dày</b><small>Ảnh món thật sẽ cập nhật khi quán chốt</small></figure><div class="body"><div class="tag">Thịt cắt dày kiểu Nhật</div><h3>Lưỡi bò cắt dày</h3><p>Lưỡi bò được chọn phần gốc, nơi có độ mềm tốt hơn. Thịt cắt dày, nướng nhanh trên than rồi thưởng thức cùng muối chanh và hành. Bên ngoài hơi xém, bên trong mềm và ngọt. Nếu thích vị nguyên bản của thịt bò, bạn có thể thử món này trước.</p><div class="price">139.000đ<small>Giá dự kiến</small></div></div></article>
+<article class="sig reveal d2"><figure class="sig-art" aria-hidden="true"><span>炭</span><b>Sườn bò rút xương</b><small>Ảnh món thật sẽ cập nhật khi quán chốt</small></figure><div class="body"><div class="tag">Ăn với cơm nóng</div><h3>Sườn bò rút xương sốt nướng</h3><p>Sườn bò được giữ nguyên miếng dày, ướp với sốt nướng của SUMI rồi nướng trên than. Khi thịt gần chín, bếp quét thêm một lớp sốt để phần ngoài đậm vị hơn. Ăn cùng một bát cơm nóng là một lựa chọn rất hợp.</p><div class="price">119.000đ<small>Nguyên miếng dày · Giá dự kiến</small></div></div></article>
 </div>
 </div></section>
 
@@ -482,7 +482,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <p class="lead">SUMI dự kiến có 10 bàn và khoảng 40 chỗ ngồi. Tụi mình muốn giữ không gian vừa phải, để mỗi bàn có đủ chỗ thưởng thức món nướng, trò chuyện cùng bạn bè và dành thời gian cho gia đình. Bếp than là điểm nhấn: tiếng thịt xèo trên vỉ, mùi thơm lan ra từ bếp và những đĩa đồ ăn được mang lên liên tục. Hình ảnh tại đây là phối cảnh thiết kế và hình minh họa trong giai đoạn chuẩn bị quán, không phải ảnh chụp hoàn thiện thực tế.</p>
 </div>
 <div class="gallery">
-<figure class="wide reveal"><img src="assets/mat-tien.jpg" alt="Phối cảnh mặt tiền SUMI" loading="lazy"><figcaption><b>Mặt tiền</b> — Phối cảnh thiết kế</figcaption></figure>
+<figure class="wide reveal"><img src="assets/anh-bia-noren.png" alt="Rèm noren và biển SUMI Yakiniku Sơn La" loading="lazy"><figcaption><b>Rèm noren SUMI</b> — Nhận diện quán</figcaption></figure>
 <figure class="reveal d1"><img src="assets/sanh-an.jpg" alt="Phối cảnh sảnh ăn SUMI" loading="lazy"><figcaption><b>Sảnh ăn</b> — Phối cảnh thiết kế</figcaption></figure>
 <figure class="reveal"><img src="assets/toan-canh.jpg" alt="Phối cảnh toàn cảnh quán SUMI" loading="lazy"><figcaption><b>Toàn cảnh</b> — Phối cảnh thiết kế</figcaption></figure>
 <figure class="reveal d1"><img src="assets/dia.jpg" alt="Bộ đĩa sứ đen nhám viền vàng SUMI, ảnh minh họa thiết kế" loading="lazy"><figcaption><b>Đĩa đen viền vàng</b> — Minh họa thiết kế</figcaption></figure>
@@ -503,7 +503,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 </div>
 <div class="member-grid">
 <article class="member-card reveal"><div class="tag">Dự kiến</div><h3>Ưu đãi khai trương</h3><p>Trong thời gian khai trương, SUMI dự kiến sẽ có một số ưu đãi dành cho khách đặt bàn trước, khách gọi set và học sinh, sinh viên dùng bữa trưa.</p><ul><li>Ưu đãi cho khách đặt bàn trước</li><li>Ưu đãi cho khách gọi set</li><li>Lựa chọn riêng cho học sinh, sinh viên dùng bữa trưa</li></ul><span class="soon">Sắp công bố</span></article>
-<article class="member-card reveal d1"><div class="tag">Đã chốt</div><h3>Khách quen của SUMI luôn có những quyền lợi riêng</h3><p>SUMI xây dựng chương trình thành viên để mỗi lần bạn quay lại đều có thêm quyền lợi. Chỉ cần đăng ký bằng số điện thoại, bạn có thể tích điểm sau mỗi lần dùng bữa và sử dụng điểm để đổi các phần quà theo chương trình.</p><ul><li>Tích điểm sau mỗi lần thanh toán</li><li>Đổi điểm lấy món ăn kèm, đồ uống hoặc tráng miệng</li><li>Có quà sinh nhật dành cho thành viên</li><li>Theo dõi điểm và hạng thành viên bằng số điện thoại</li></ul><div class="loyalty-box">
+<article class="member-card reveal d1"><div class="tag">Đã chốt</div><h3>Khách quen của SUMI luôn có những quyền lợi riêng</h3><p>SUMI xây dựng chương trình thành viên để mỗi lần bạn quay lại đều có thêm quyền lợi. Đăng ký bằng số điện thoại và mã PIN tự đặt, bạn có thể tích điểm sau mỗi lần dùng bữa và sử dụng điểm để đổi các phần quà theo chương trình.</p><ul><li>Tích điểm sau mỗi lần thanh toán</li><li>Đổi điểm lấy món ăn kèm, đồ uống hoặc tráng miệng</li><li>Có quà sinh nhật dành cho thành viên</li><li>Theo dõi điểm và hạng thành viên bằng số điện thoại và mã PIN</li></ul><div class="loyalty-box">
 <p><b>Đăng ký thành viên mới</b> — quán chưa dùng mã xác minh qua tin nhắn, nên bạn đăng ký bằng số điện thoại và mã PIN tự đặt. Lần đầu tới quán, nhân viên xác nhận lại tại quầy rồi tài khoản mới chính thức hoạt động; có mã giới thiệu của bạn bè thì cả hai cùng được tặng 20 điểm khi quán xác nhận.</p>
 <label for="rgName">Tên của bạn</label><input id="rgName" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A">
 <label for="rgPhone">Số điện thoại</label><input id="rgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Số di động của bạn">
@@ -629,10 +629,12 @@ addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   fetch('https://sumi-messenger-bridge.onrender.com/menu')
   .then(function(r){if(!r.ok)throw new Error('no');return r.json()})
   .then(function(m){
-    if(!m.items||!m.items.length)return;
+    var validItems=(m.items||[]).filter(function(i){return !/emlin|test|thử|mẫu thử/i.test(i.name||'')&&Number(i.price)>0&&Number(i.price)<900000});
+    var validCats=(m.categories||[]).filter(function(cat){return validItems.some(function(i){return i.categoryId===cat.id})});
+    if(validItems.length<12||validCats.length<3)return;
     var html='';
     (m.categories||[]).forEach(function(cat){
-      var items=m.items.filter(function(i){return i.categoryId===cat.id&&!/emlin|test|thử|mẫu thử/i.test(i.name||'')&&Number(i.price)>0&&Number(i.price)<900000});
+      var items=validItems.filter(function(i){return i.categoryId===cat.id});
       if(!items.length)return;
       html+='<div class="menu-group reveal in"><h3>'+esc(cat.name)+'</h3>'+items.map(function(i){
         return '<div class="item"'+(i.soldOut?' style="opacity:.45"':'')+'><span class="nm">'+esc(i.name)
@@ -642,7 +644,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape')close()});
       }).join('')+'</div>';
     });
     if(html){grid.innerHTML=html;
-      if(note&&m.syncedAt)note.textContent='Thực đơn đồng bộ từ quán · cập nhật '+new Date(m.syncedAt).toLocaleString('vi-VN');
+      if(note&&m.syncedAt)note.textContent='Thực đơn đồng bộ từ quán · cập nhật '+new Date(m.syncedAt).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+' (giờ Việt Nam)';
     }
   }).catch(function(){/* chưa đồng bộ: giữ thực đơn tĩnh dự phòng */});
 })();
