@@ -52,17 +52,26 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 @media(max-width:640px){body{font-size:16px}.btn{min-height:50px}.card,.panel{padding-left:22px;padding-right:22px}}
 @media(prefers-reduced-motion:reduce){.btn::after{transition:none}}
 </style><link rel="stylesheet" href="sumi-ui-upgrade.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"><link rel="stylesheet" href="sumi-font-fix.css"></head>
-<body>
+<body class="manager-page">
 <header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">炭</span><span class="name">SUMI<small>YAKINIKU · SƠN LA</small></span></a><a class="back" href="index.html#cong-sumi">Dành cho bạn</a></div></header>
 <main><div class="ghost" aria-hidden="true">炭</div><div class="wrap">
-<div class="eyebrow">Quản lý SUMI</div><h1>Một hệ, <em>mọi thứ khớp nhau.</em></h1><p class="lead">Từ thực đơn, đặt bàn, tích điểm tới ca làm của nhân viên và báo cáo cuối ngày — tất cả khớp nhau trong một hệ SUMI.</p>
+<div class="eyebrow">Quản lý SUMI</div><h1>Việc quản lý, <em>một chỗ vào.</em></h1><p class="lead">Chọn đúng khu theo việc bạn cần làm. Máy ở quán là trung tâm: thực đơn, đặt bàn, tích điểm, ca làm và kết ca đều đồng bộ từ đó lên đây.</p>
+<nav class="quick-nav" aria-label="Vào nhanh khu quản lý"><a href="#cong-quan-ly">Cổng quản lý</a><a href="#ket-ca">Kết ca chủ quán</a><a href="#qr-ban">QR tại bàn</a><a href="#nhan-vien">Nhân viên</a></nav>
 
 <div class="cards">
-<div class="card"><div class="n">01</div><h2>Cổng quản lý</h2><p>Xem toàn bộ hệ SUMI đang chạy ra sao: thực đơn, tích điểm, nhân viên, kết ca.</p><a class="btn solid" href="https://sumi-messenger-bridge.onrender.com/manage">Mở cổng quản lý</a></div>
-<div class="card"><div class="n">02</div><h2>Chủ quán xem kết ca</h2><p>Ở nhà xem báo cáo cuối ngày bằng mã riêng chủ quán.</p><a class="btn" href="chu-quan.html">Vào khu chủ quán</a></div>
-<div class="card"><div class="n">03</div><h2>QR gọi món trong quán</h2><p>Khách nối WiFi quán, quét mã riêng của bàn. Ngoài mạng quán không gọi được.</p><a class="btn" href="qr-goi-mon.html">Cách dùng QR tại bàn</a></div>
-<div class="card"><div class="n">04</div><h2>Nhân viên</h2><p>Ca làm, giờ công, lương và xin nghỉ — mỗi người một tài khoản riêng.</p><a class="btn" href="nhan-vien.html">Web nhân viên</a></div>
+<div class="card" id="cong-quan-ly"><div class="n">01</div><h2>Cổng quản lý</h2><p>Xem toàn bộ hệ SUMI đang chạy ra sao: thực đơn, tích điểm, nhân viên, kết ca.</p><p class="who"><b>Ai dùng:</b> chủ quán / quản lý ca.<br><b>Khi nào:</b> kiểm tra đồng bộ, xem dữ liệu web đã khớp máy quán chưa.</p><div class="btn-wrap"><a class="btn solid" href="https://sumi-messenger-bridge.onrender.com/manage">Mở cổng quản lý</a></div></div>
+<div class="card" id="ket-ca"><div class="n">02</div><h2>Chủ quán xem kết ca</h2><p>Ở nhà xem báo cáo cuối ngày bằng mã riêng chủ quán.</p><p class="who"><b>Ai dùng:</b> chỉ chủ quán.<br><b>Khi nào:</b> sau khi quán kết ca, xem doanh thu và tồn kho sắp hết.</p><div class="btn-wrap"><a class="btn" href="chu-quan.html">Vào khu chủ quán</a></div></div>
+<div class="card" id="qr-ban"><div class="n">03</div><h2>QR gọi món trong quán</h2><p>Khách nối WiFi quán, quét mã riêng của bàn. Ngoài mạng quán không gọi được.</p><p class="who"><b>Ai dùng:</b> khách đã ngồi vào bàn, nhân viên hướng dẫn.<br><b>Lưu ý:</b> mỗi phiên bàn một mã riêng, đóng bàn là mã cũ hết dùng.</p><div class="btn-wrap"><a class="btn" href="qr-goi-mon.html">Cách dùng QR tại bàn</a></div></div>
+<div class="card" id="nhan-vien"><div class="n">04</div><h2>Nhân viên</h2><p>Ca làm, giờ công, lương và xin nghỉ — mỗi người một tài khoản riêng.</p><p class="who"><b>Ai dùng:</b> từng nhân viên, đăng nhập tài khoản của mình.<br><b>Khi nào:</b> xem ca, đăng ký rảnh, xin nghỉ, báo hết nguyên liệu.</p><div class="btn-wrap"><a class="btn" href="nhan-vien.html">Web nhân viên</a></div></div>
 </div>
+
+<section class="flow"><h2>Nhịp việc mỗi ngày</h2><p class="sub">Ba mốc cố định, không phải đoán xem việc nào nằm ở đâu.</p>
+<div class="flow-steps">
+<div class="flow-step"><div class="n">Đầu ca</div><h3>Mở máy quán, kiểm đồng bộ</h3><p>Mở app SUMI ở quán trước. Thực đơn và lịch trống trên web tự khớp theo máy quán.</p></div>
+<div class="flow-step"><div class="n">Trong ca</div><h3>Duyệt yêu cầu, giữ bàn, gọi món</h3><p>Đặt bàn web chờ duyệt ở máy quán. Nhân viên gửi xin nghỉ, đổi ca, báo hết món qua web nhân viên.</p></div>
+<div class="flow-step"><div class="n">Cuối ca</div><h3>Kết ca, chủ quán xem báo cáo</h3><p>Kết ca ở máy quán xong, báo cáo tự lên khu chủ quán để xem ở nhà.</p></div>
+</div></section>
+<p class="note">Lần mở đầu tiên trong ngày, cổng quản lý và báo cáo có thể cần khoảng một phút để sẵn sàng. Chờ một chút rồi tải lại, đừng bấm gửi nhiều lần.</p>
 </div></main>
 <footer><div class="mark2">炭</div><p>Than hồng, thịt cắt dày, sốt tự pha — hẹn bạn ở quán.</p></footer>
 </body></html>

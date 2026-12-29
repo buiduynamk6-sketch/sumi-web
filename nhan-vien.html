@@ -117,7 +117,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 @media(prefers-reduced-motion:reduce){.btn::after{transition:none}}
 </style>
 <link rel="stylesheet" href="sumi-ui-upgrade.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"><link rel="stylesheet" href="sumi-font-fix.css"></head>
-<body>
+<body class="staff-page">
 <header><div class="brand">
   <div class="logo">炭</div>
   <div><h1>SUMI</h1><small>WEB NHÂN VIÊN</small></div>
@@ -137,7 +137,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
     <div class="alert" id="loginError" role="alert"></div>
     <form class="card" id="loginForm" autocomplete="on">
       <label for="loginUser">Tên đăng nhập</label>
-      <input id="loginUser" name="username" autocomplete="username" required placeholder="Tên đăng nhập của bạn">
+      <input id="loginUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="Tên đăng nhập của bạn">
       <label for="loginPass">Mật khẩu</label>
       <input id="loginPass" name="password" type="password" autocomplete="current-password" required placeholder="Mật khẩu của bạn">
       <p></p>
@@ -241,7 +241,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
       <h3 class="sec"><i>01</i> Thực đơn của quán</h3>
       <p class="sub">Thực đơn mới nhất của quán ở đây. Món nào ghi “Hết món” thì đừng nhận gọi món đó, gợi ý món khác cho khách nhé.</p>
       <div id="soldOutBox"></div>
-      <input class="search" id="dishSearch" placeholder="Tìm món… ví dụ: lưỡi bò">
+      <input class="search" id="dishSearch" type="search" inputmode="search" aria-label="Tìm món trong thực đơn" placeholder="Tìm món… ví dụ: lưỡi bò">
       <div class="chips" id="dishCats"></div>
       <div id="dishes"><div class="card muted">Đang tải thực đơn…</div></div>
     </section>
@@ -306,13 +306,13 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
   Ca làm, giờ công và lương của bạn — chỉ mình bạn xem được.
 </footer>
 
-<nav class="tabs" id="tabs">
+<nav class="tabs" id="tabs" aria-label="Mục của nhân viên">
   <button data-tab="ca" class="on"><span class="ic">▦</span>Ca làm</button>
   <button data-tab="chamcong"><span class="ic">◷</span>Chấm công</button>
   <button data-tab="luong"><span class="ic">₫</span>Lương</button>
   <button data-tab="menu"><span class="ic">☰</span>Thực đơn</button>
   <button data-tab="thongbao"><span class="ic">♪</span>Thông báo</button>
-  <button data-tab="sao"><span class="ic">★</span>Sao &amp; sổ tay</button>
+  <button data-tab="sao" aria-label="Sao và sổ tay quán"><span class="ic">★</span>Sổ tay</button>
 </nav>
 <div id="toast"></div>
 <script>

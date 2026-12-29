@@ -52,13 +52,31 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 @media(max-width:640px){body{font-size:16px}.btn{min-height:50px}.card,.panel{padding-left:22px;padding-right:22px}}
 @media(prefers-reduced-motion:reduce){.btn::after{transition:none}}
 </style><link rel="stylesheet" href="sumi-ui-upgrade.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"><link rel="stylesheet" href="sumi-font-fix.css"></head>
-<body>
+<body class="owner-page">
 <header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">炭</span><span class="name">SUMI<small>YAKINIKU · SƠN LA</small></span></a><a class="back" href="index.html#cong-sumi">Dành cho bạn</a></div></header>
 <main><div class="ghost" aria-hidden="true">炭</div><div class="wrap">
 <div class="eyebrow">Khu riêng chủ quán</div><h1>Kết ca xong, <em>ở nhà cũng xem được.</em></h1><p class="lead">Báo cáo mỗi ngày ở quán tự gửi lên đây. Nhập mã riêng của chủ quán là xem được từng ngày.</p>
+<nav class="quick-nav" aria-label="Vào nhanh khu chủ quán"><a href="#bao-cao">Báo cáo kết ca</a><a href="quan-ly.html">Quản lý</a><a href="nhan-vien.html">Nhân viên</a></nav>
 
-<div class="cards"><div class="card center"><div class="n">i.</div><h2>Báo cáo kết ca</h2><p>Doanh thu, hóa đơn, tiền mặt và chuyển khoản, món bán chạy, tồn kho sắp hết — đủ trong một báo cáo cuối ngày.</p><a class="btn solid" href="https://sumi-messenger-bridge.onrender.com/owner">Mở báo cáo kết ca</a></div></div>
-<p class="note">Mã này chỉ mình chủ quán biết, đừng gửi cho ai qua chat nhé.</p>
+<div class="cards"><div class="card center" id="bao-cao"><div class="n">Báo cáo cuối ngày</div><h2>Báo cáo kết ca</h2><p>Đủ trong một báo cáo cuối ngày, xem theo từng ngày đã kết ca ở quán:</p>
+<ul class="report-list">
+<li><b>Doanh thu</b> — tổng tiền bán trong ngày</li>
+<li><b>Hóa đơn</b> — số hóa đơn đã thanh toán</li>
+<li><b>Tiền mặt / chuyển khoản</b> — tách riêng để đối chiếu két</li>
+<li><b>Món bán chạy</b> — món nào kéo khách nhất</li>
+<li><b>Tồn kho sắp hết</b> — biết trước để nhập hàng</li>
+<li><b>Ngày chưa kết ca</b> — chưa có báo cáo thì kiểm tra máy quán</li>
+</ul>
+<div class="btn-wrap"><a class="btn solid" href="https://sumi-messenger-bridge.onrender.com/owner">Mở báo cáo kết ca</a></div></div></div>
+
+<section class="flow"><h2>Xem báo cáo thế nào</h2><p class="sub">Ba bước, không cần ở quán.</p>
+<div class="flow-steps">
+<div class="flow-step"><div class="n">Bước 1</div><h3>Quán kết ca ở máy quán</h3><p>Báo cáo chỉ lên web sau khi kết ca. Chưa kết ca thì ngày đó chưa có số cuối.</p></div>
+<div class="flow-step"><div class="n">Bước 2</div><h3>Mở báo cáo, nhập mã chủ quán</h3><p>Lần mở đầu tiên trong ngày có thể chờ khoảng một phút. Nhập mã riêng của chủ quán để vào.</p></div>
+<div class="flow-step"><div class="n">Bước 3</div><h3>Đối chiếu tiền mặt và chuyển khoản</h3><p>So tiền trong két với dòng tiền mặt, so sao kê với dòng chuyển khoản. Lệch thì kiểm tra hóa đơn trong ngày đó.</p></div>
+</div></section>
+<p class="note">Mã chủ quán chỉ mình chủ quán biết — không gửi qua chat, không dùng chung với nhân viên. Nhân viên xem ca và lương của mình ở web nhân viên, không vào khu này.</p>
+<div class="cross-links"><a href="quan-ly.html">← Về quản lý</a><a href="nhan-vien.html">Web nhân viên</a></div>
 </div></main>
 <footer><div class="mark2">炭</div><p>Than hồng, thịt cắt dày, sốt tự pha — hẹn bạn ở quán.</p></footer>
 </body></html>

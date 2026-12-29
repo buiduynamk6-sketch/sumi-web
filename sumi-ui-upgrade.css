@@ -165,3 +165,83 @@ figcaption,.portal-note,.item .nm small,.course .price small,.sig .price small{c
 .hero .tagline,.hero .intro{text-shadow:0 3px 24px rgba(0,0,0,.92),0 1px 4px rgba(0,0,0,.95)}
 .hero .intro{color:#eadfc8}
 @media(max-width:760px){.eyebrow{letter-spacing:.24em;line-height:1.7}.eyebrow::before{width:20px;margin-right:8px}}
+
+/* ===== Quản lý / Nhân viên / Chủ quán — rõ, dễ dùng 29/12/2026 ===== */
+/* Trang hub quản lý & chủ quán: bỏ kiểu giới thiệu căn giữa, thành bảng điều hướng việc */
+body.manager-page main,body.owner-page main{padding:118px 0 72px}
+body.manager-page .wrap,body.owner-page .wrap{width:min(980px,92%)}
+body.manager-page .ghost,body.owner-page .ghost{opacity:.55}
+body.manager-page .eyebrow,body.owner-page .eyebrow{text-align:left}
+body.manager-page h1,body.owner-page h1{text-align:left;font-size:clamp(32px,5vw,46px);max-width:720px}
+body.manager-page .lead,body.owner-page .lead{text-align:left;margin-inline:0;max-width:700px;color:#c9b995}
+.quick-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.quick-nav a{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:1px solid rgba(227,201,143,.45);border-radius:999px;color:var(--gold-soft);text-decoration:none;font-size:14px;font-weight:600;background:rgba(13,11,9,.72)}
+.quick-nav a:hover,.quick-nav a:focus-visible{background:rgba(200,161,90,.16);color:#fff3da}
+body.manager-page .cards,body.owner-page .cards{margin-top:34px}
+@media(min-width:760px){body.manager-page .cards{grid-template-columns:1fr 1fr}}
+body.manager-page .card,body.owner-page .card{padding:28px;display:flex;flex-direction:column}
+body.manager-page .card h2,body.owner-page .card h2{font-size:25px;line-height:1.3}
+body.manager-page .card p,body.owner-page .card p{color:#c9b995;line-height:1.65}
+.card .who{margin-top:16px;padding-top:14px;border-top:1px solid rgba(242,233,216,.12);font-size:13.5px;color:#b7a88f;line-height:1.65}
+.card .who b{color:var(--gold-soft);font-weight:600}
+body.manager-page .card .btn,body.owner-page .card .btn{margin-top:auto;padding-top:14px;width:100%;text-align:center;min-height:54px;letter-spacing:.14em}
+body.manager-page .card .btn-wrap,body.owner-page .card .btn-wrap{margin-top:auto;padding-top:22px}
+body.manager-page .card .btn-wrap .btn,body.owner-page .card .btn-wrap .btn{margin-top:0}
+.flow{margin-top:44px}
+.flow h2{font-family:var(--serif,Georgia,serif);font-weight:400;font-size:27px;margin:0 0 6px}
+.flow .sub{color:#c9b995;margin:0 0 18px;line-height:1.65}
+.flow-steps{display:grid;gap:14px}
+@media(min-width:760px){.flow-steps{grid-template-columns:repeat(3,1fr)}}
+.flow-step{border:1px solid rgba(242,233,216,.14);background:rgba(18,15,12,.92);padding:22px}
+.flow-step .n{font-family:Georgia,serif;font-style:italic;color:var(--ember-soft);font-size:18px}
+.flow-step h3{margin:8px 0 0;font-size:17px;font-weight:650}
+.flow-step p{margin:8px 0 0;color:#c9b995;font-size:14.5px;line-height:1.65}
+.report-list{display:grid;gap:10px;margin:20px 0 0;padding:0;list-style:none;text-align:left}
+@media(min-width:640px){.report-list{grid-template-columns:1fr 1fr}}
+.report-list li{border:1px solid rgba(242,233,216,.13);background:rgba(255,240,214,.03);padding:13px 16px;color:#e8dcc2;font-size:14.5px;line-height:1.55}
+.report-list li b{color:var(--gold-soft)}
+body.owner-page .card.center{text-align:left}
+body.owner-page .note,body.manager-page .note{margin-top:26px;border:1px solid rgba(226,112,58,.42);background:rgba(226,112,58,.08);padding:16px 20px;text-align:left;color:#f0d9bd;line-height:1.65;font-size:14.5px}
+.cross-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cross-links a{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:1px solid rgba(242,233,216,.25);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.cross-links a:hover{border-color:var(--gold-soft);color:var(--gold-soft)}
+@media(max-width:640px){
+  body.manager-page main,body.owner-page main{padding-top:104px}
+  body.manager-page .ghost,body.owner-page .ghost{display:none}
+  .quick-nav a{flex:1 1 44%;justify-content:center;text-align:center}
+  body.manager-page .card,body.owner-page .card{padding:24px 20px}
+}
+
+/* Web nhân viên: chạm dễ, chữ rõ, tab đáy không chật */
+body.staff-page{--muted:#c9b995}
+body.staff-page .headbtns button{min-height:44px;padding:9px 14px}
+body.staff-page .hero p{color:#d8c9a9}
+body.staff-page label{font-size:14px;color:#e3d3ae;font-weight:600;margin-top:16px}
+body.staff-page input,body.staff-page select,body.staff-page textarea{font-size:16px;min-height:52px;padding:13px 14px}
+body.staff-page form.card button[type="submit"]{width:100%;min-height:54px;font-size:16px;margin-top:18px}
+body.staff-page .chip{min-height:44px;padding:10px 16px;font-size:14px}
+body.staff-page .stat span{font-size:12.5px;line-height:1.45;display:block;margin-top:3px}
+body.staff-page .card{overflow-x:auto}
+body.staff-page table{font-size:15px;min-width:0}
+body.staff-page th,body.staff-page td{padding:11px 8px}
+body.staff-page summary{min-height:52px;display:flex;align-items:center;font-size:16px}
+body.staff-page .tag{font-size:12px;padding:5px 10px}
+body.staff-page #dishSearch{position:sticky;top:78px;z-index:6;background:#14100c;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+body.staff-page nav.tabs{padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+body.staff-page nav.tabs.show{display:grid;grid-template-columns:repeat(6,1fr)}
+body.staff-page nav.tabs button{min-height:58px;padding:7px 2px;font-size:11.5px;white-space:nowrap;justify-content:center}
+body.staff-page nav.tabs button .ic{font-size:20px}
+body.staff-page nav.tabs button.on{background:rgba(200,161,90,.16);color:#f3ddae;box-shadow:inset 0 2px 0 var(--ember)}
+@media(min-width:760px){
+  body.staff-page nav.tabs{left:50%;right:auto;transform:translateX(-50%);width:min(860px,94vw);bottom:16px;border:1px solid rgba(200,161,90,.35);border-radius:14px;padding:6px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  body.staff-page nav.tabs button{font-size:13px;min-height:60px}
+  body.staff-page{padding-bottom:116px}
+}
+@media(max-width:420px){
+  body.staff-page .brand small{letter-spacing:.04em}
+  body.staff-page .headbtns button{padding:8px 10px;font-size:12.5px}
+  body.staff-page .stats{gap:8px}
+  body.staff-page .stat{padding:12px 6px}
+  body.staff-page .stat b{font-size:19px}
+  body.staff-page nav.tabs button{font-size:10.5px}
+}
