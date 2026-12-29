@@ -305,6 +305,7 @@ footer .mark{font-family:var(--serif);font-size:26px;color:var(--gold-soft)}
 <span class="err">Gmail chưa đúng định dạng, bạn kiểm tra lại nhé.</span></div>
 <div class="field full"><label>Dịp đặc biệt / yêu cầu nhanh</label>
 <div class="chips" id="noteChips" role="group" aria-label="Yêu cầu nhanh" style="margin-top:0"></div></div>
+<div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Website<input id="bfWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
 <div class="field full"><label for="bfNote">Ghi chú cho quán</label>
 <textarea id="bfNote" name="note" maxlength="500" placeholder="Sinh nhật, ghế trẻ em, ít cay, bàn yên tĩnh…"></textarea>
 <span class="hint">Tối đa 500 ký tự. Quán đọc ghi chú này khi xác nhận bàn.</span></div>
@@ -394,7 +395,7 @@ var NOTE_CHIPS=['Sinh nhật','Ghế trẻ em','Ít cay','Bàn yên tĩnh','Đi 
 var state={
   date:'',time:'',people:'',course:0,tablePref:'',
   avail:{kind:'loading',days:{},syncedAt:null,evening:{start:'17:00',end:'21:00'}},
-  calCursor:null,sentKey:'',submitting:false
+  calCursor:null,sentKey:'',submitting:false,formStartedAt:Date.now()
 };
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -719,7 +720,8 @@ function collect(){
   var payload={
     date:state.date,time:state.time,people:state.people,name:name,phone:phone,
     course:c.value,tablePreference:state.tablePref,email:email,note:note,
-    peopleExact:state.people==='10+'?peopleExactNum():null
+    peopleExact:state.people==='10+'?peopleExactNum():null,
+    website:$('bfWebsite')?$('bfWebsite').value:'',formAgeMs:Date.now()-state.formStartedAt
   };
   var lines=['Chào SUMI, mình muốn đặt bàn buổi tối.','Ngày: '+dateVi(state.date),'Giờ: '+state.time+' (buổi tối)',
     'Số người: '+peopleLabel(),'Tên: '+name,'Số điện thoại: '+phone];
@@ -867,8 +869,10 @@ function submitBooking(btn){
         state.sentKey='';
         showView('viewDone');
         loadAvailability();
+      }else if(x.res.status===409){
+        fail('Số điện thoại này đã có một yêu cầu đặt bàn đang chờ quán xác nhận trong ngày đó rồi. Bạn chờ quán nhắn lại, hoặc nhắn quán qua Messenger nếu muốn đổi giờ nhé.');
       }else if(x.res.status===429){
-        fail('Bạn gửi hơi nhiều lần rồi. Chờ vài phút rồi thử lại, hoặc nhắn quán qua Messenger nhé.');
+        fail('Khung giờ này đang có nhiều yêu cầu chờ xác nhận, hoặc bạn gửi hơi nhiều lần rồi. Bạn nhắn quán qua Messenger để quán kiểm tra bàn trực tiếp nhé.');
       }else if(x.res.status===422&&x.data.fields&&x.data.fields.indexOf('time_evening_only')>=0){
         fail('Web chỉ nhận đặt bàn buổi tối ('+state.avail.evening.start+'–'+state.avail.evening.end+'). Buổi trưa quán chỉ nhận đặt qua điện thoại. Bạn chọn khung giờ buổi tối nhé.');
       }else if(x.res.status===422&&x.data.fields&&x.data.fields.indexOf('email')>=0){
