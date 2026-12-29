@@ -115,6 +115,7 @@ footer::before{content:"炭";position:absolute;top:-15px;left:50%;transform:tran
 input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16)!important}
 @media(max-width:640px){body{font-size:16px}.btn{min-height:50px}.card,.panel{padding-left:22px;padding-right:22px}}
 @media(prefers-reduced-motion:reduce){.btn::after{transition:none}}
+.dish-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.dish-photos figure{margin:0;background:var(--card);border:1px solid var(--line);overflow:hidden}.dish-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.dish-photos figcaption{padding:9px 10px;font-size:13px;font-weight:700}.dish-photos small{display:block;color:var(--muted);font-weight:400;margin-top:2px}@media(max-width:640px){.dish-photos{grid-template-columns:1fr}.dish-photos img{aspect-ratio:16/9}}
 </style>
 <link rel="stylesheet" href="sumi-ui-upgrade.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"><link rel="stylesheet" href="sumi-font-fix.css"></head>
 <body class="staff-page">
@@ -132,7 +133,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
   <div id="loginView">
     <div class="hero">
       <h2>Đăng nhập nhân viên</h2>
-      <p>Đăng nhập bằng tài khoản của riêng bạn. Ca làm, giờ công, lương và yêu cầu của bạn đều ở đây.</p>
+      <p>Đăng nhập bằng tài khoản của riêng bạn. Ca làm, giờ công, lương và yêu cầu của bạn đều ở đây.<br><b>Giờ mở cửa: 10:00–15:00 · 17:00–23:00 · Nghỉ trưa 15:00–17:00.</b></p>
     </div>
     <div class="alert" id="loginError" role="alert"></div>
     <form class="card" id="loginForm" autocomplete="on">
@@ -240,7 +241,12 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
     <section class="panel" id="tab-menu">
       <h3 class="sec"><i>01</i> Thực đơn của quán</h3>
       <p class="sub">Thực đơn mới nhất của quán ở đây. Món nào ghi “Hết món” thì đừng nhận gọi món đó, gợi ý món khác cho khách nhé.</p>
-      <div id="soldOutBox"></div>
+      <div class="dish-photos" aria-label="Ảnh nhận diện món tủ">
+<figure><img src="assets/mon-noi-tang.jpg" alt="Nội tạng bò nướng sốt" loading="lazy"><figcaption>Nội tạng SUMI<small>Ảnh minh họa tạm thời</small></figcaption></figure>
+<figure><img src="assets/mon-luoi-bo.jpg" alt="Lưỡi bò cắt dày nướng than" loading="lazy"><figcaption>Lưỡi bò cắt dày<small>Ảnh minh họa tạm thời</small></figcaption></figure>
+<figure><img src="assets/mon-suon-bo.jpg" alt="Sườn bò rút xương vân mỡ" loading="lazy"><figcaption>Sườn bò rút xương<small>Ảnh minh họa tạm thời</small></figcaption></figure>
+</div>
+<div id="soldOutBox"></div>
       <input class="search" id="dishSearch" type="search" inputmode="search" aria-label="Tìm món trong thực đơn" placeholder="Tìm món… ví dụ: lưỡi bò">
       <div class="chips" id="dishCats"></div>
       <div id="dishes"><div class="card muted">Đang tải thực đơn…</div></div>

@@ -170,7 +170,7 @@ footer{padding:64px 0 120px;border-top:1px solid var(--line);color:var(--muted);
 .signature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:64px}
 .sig{border:1px solid var(--line);background:var(--panel)}
 .sig figure{margin:0;overflow:hidden}
-.sig img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:saturate(.88);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sig figure{position:relative;margin:0}.sig img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:saturate(.92);transition:transform .8s cubic-bezier(.2,.7,.2,1)}.sig figcaption{position:absolute;left:12px;bottom:12px;padding:5px 9px;background:rgba(13,11,9,.78);color:#f2e9d8;font-size:12px;letter-spacing:.04em;border:1px solid rgba(227,201,143,.35)}
 .sig:hover img{transform:scale(1.045)}
 .sig .body{padding:28px}
 .sig .tag{font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
@@ -336,7 +336,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <p class="tagline">Than hồng vừa đủ. Thịt ngon vừa miệng.<br>Một bữa ăn thật vui.</p>
 <p class="intro">Có những hôm chẳng cần dịp gì đặc biệt, chỉ muốn rủ vài người bạn đi ăn một bữa thịt nướng thật ngon. SUMI là một quán Yakiniku nhỏ tại Chiềng Sinh, Sơn La — bếp than hoa, những đĩa thịt được chuẩn bị tại quán, sốt nhà làm và các món ăn kèm kiểu Nhật – Hàn. Ngồi lại bên nhau, tự tay nướng thịt, trò chuyện và tận hưởng một bữa ăn thoải mái.</p>
 <div class="actions"><a class="btn solid" href="#thuc-don">Xem thực đơn</a><a class="btn" href="dat-ban.html">Đặt bàn trước</a></div>
-<div class="hero-meta"><b>10 bàn</b><i>·</i><b>Khoảng 40 chỗ ngồi</b><i>·</i><b>Chiềng Sinh, Sơn La</b></div>
+<div class="hero-meta"><b>Mở cửa 10:00–15:00</b><i>·</i><b>17:00–23:00</b><i>·</i><b>Nghỉ trưa 15:00–17:00</b><i>·</i><b>Chiềng Sinh, Sơn La</b></div>
 </div></div>
 
 <!-- CỔNG SUMI DUY NHẤT -->
@@ -385,9 +385,9 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <p class="lead">Chưa biết gọi món nào? Bắt đầu từ ba món này nhé. Mỗi món có một hương vị riêng, đủ để bạn làm quen với thực đơn của quán. Giá và hình ảnh hiện tại mang tính dự kiến, sẽ được cập nhật khi quán chốt thực đơn chính thức.</p>
 </div>
 <div class="signature-grid">
-<article class="sig reveal"><figure class="sig-art" aria-hidden="true"><span>炭</span><b>Nội tạng SUMI</b><small>Ảnh món thật sẽ cập nhật khi quán chốt</small></figure><div class="body"><div class="tag">Món tủ</div><h3>Nội tạng SUMI</h3><p>Ba loại nội tạng gồm lòng, dạ dày và tim bò được sơ chế kỹ, sau đó ướp cùng sốt tương của quán. Khi nướng, phần viền hơi xém, bên trong vẫn giữ được độ giòn và vị béo đặc trưng — dành cho những ai thích khám phá thêm hương vị ngoài các phần thịt bò quen thuộc.</p><div class="price">99.000đ<small>Ba loại · Giá dự kiến</small></div></div></article>
-<article class="sig reveal d1"><figure class="sig-art" aria-hidden="true"><span>炭</span><b>Lưỡi bò cắt dày</b><small>Ảnh món thật sẽ cập nhật khi quán chốt</small></figure><div class="body"><div class="tag">Thịt cắt dày kiểu Nhật</div><h3>Lưỡi bò cắt dày</h3><p>Lưỡi bò được chọn phần gốc, nơi có độ mềm tốt hơn. Thịt cắt dày, nướng nhanh trên than rồi thưởng thức cùng muối chanh và hành. Bên ngoài hơi xém, bên trong mềm và ngọt. Nếu thích vị nguyên bản của thịt bò, bạn có thể thử món này trước.</p><div class="price">139.000đ<small>Giá dự kiến</small></div></div></article>
-<article class="sig reveal d2"><figure class="sig-art" aria-hidden="true"><span>炭</span><b>Sườn bò rút xương</b><small>Ảnh món thật sẽ cập nhật khi quán chốt</small></figure><div class="body"><div class="tag">Ăn với cơm nóng</div><h3>Sườn bò rút xương sốt nướng</h3><p>Sườn bò được giữ nguyên miếng dày, ướp với sốt nướng của SUMI rồi nướng trên than. Khi thịt gần chín, bếp quét thêm một lớp sốt để phần ngoài đậm vị hơn. Ăn cùng một bát cơm nóng là một lựa chọn rất hợp.</p><div class="price">119.000đ<small>Nguyên miếng dày · Giá dự kiến</small></div></div></article>
+<article class="sig reveal"><figure><img src="assets/mon-noi-tang.jpg" alt="Nội tạng bò nướng sốt, ảnh minh họa món Nội tạng SUMI" loading="lazy"><figcaption>Ảnh minh họa tạm thời</figcaption></figure><div class="body"><div class="tag">Món tủ</div><h3>Nội tạng SUMI</h3><p>Ba loại nội tạng gồm lòng, dạ dày và tim bò được sơ chế kỹ, sau đó ướp cùng sốt tương của quán. Khi nướng, phần viền hơi xém, bên trong vẫn giữ được độ giòn và vị béo đặc trưng — dành cho những ai thích khám phá thêm hương vị ngoài các phần thịt bò quen thuộc.</p><div class="price">99.000đ<small>Ba loại · Giá dự kiến</small></div></div></article>
+<article class="sig reveal d1"><figure><img src="assets/mon-luoi-bo.jpg" alt="Lưỡi bò cắt dày nướng than, ảnh minh họa" loading="lazy"><figcaption>Ảnh minh họa tạm thời</figcaption></figure><div class="body"><div class="tag">Thịt cắt dày kiểu Nhật</div><h3>Lưỡi bò cắt dày</h3><p>Lưỡi bò được chọn phần gốc, nơi có độ mềm tốt hơn. Thịt cắt dày, nướng nhanh trên than rồi thưởng thức cùng muối chanh và hành. Bên ngoài hơi xém, bên trong mềm và ngọt. Nếu thích vị nguyên bản của thịt bò, bạn có thể thử món này trước.</p><div class="price">139.000đ<small>Giá dự kiến</small></div></div></article>
+<article class="sig reveal d2"><figure><img src="assets/mon-suon-bo.jpg" alt="Sườn bò rút xương vân mỡ chuẩn bị nướng, ảnh minh họa" loading="lazy"><figcaption>Ảnh minh họa tạm thời</figcaption></figure><div class="body"><div class="tag">Ăn với cơm nóng</div><h3>Sườn bò rút xương sốt nướng</h3><p>Sườn bò được giữ nguyên miếng dày, ướp với sốt nướng của SUMI rồi nướng trên than. Khi thịt gần chín, bếp quét thêm một lớp sốt để phần ngoài đậm vị hơn. Ăn cùng một bát cơm nóng là một lựa chọn rất hợp.</p><div class="price">119.000đ<small>Nguyên miếng dày · Giá dự kiến</small></div></div></article>
 </div>
 </div></section>
 
@@ -530,7 +530,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <div class="sec-head reveal">
 <div class="no">07 — Đặt bàn</div>
 <h2>Dự định ghé SUMI?<br><em>Đặt bàn trước để quán chuẩn bị nhé.</em></h2>
-<p class="lead">SUMI hiện đang trong giai đoạn chuẩn bị khai trương tại Chiềng Sinh, Sơn La. Đặt bàn trên web chỉ áp dụng cho buổi tối (giờ nhận khách dự kiến 17:00–21:00): chọn ngày trên lịch, khung giờ còn bàn, số người và set. Buổi trưa quán chỉ nhận đặt bàn qua điện thoại — số điện thoại sẽ được công bố khi khai trương. Quán kiểm tra bàn rồi phản hồi xác nhận lại với bạn.</p>
+<p class="lead">SUMI hiện đang trong giai đoạn chuẩn bị khai trương tại Chiềng Sinh, Sơn La. Quán mở cửa 10:00–15:00 và 17:00–23:00, nghỉ trưa 15:00–17:00. Đặt bàn trên web chỉ áp dụng cho buổi tối (giờ nhận khách 17:00–21:00): chọn ngày trên lịch, khung giờ còn bàn, số người và set. Buổi trưa quán chỉ nhận đặt bàn qua điện thoại — số điện thoại sẽ được công bố khi khai trương. Quán kiểm tra bàn rồi phản hồi xác nhận lại với bạn.</p>
 </div>
 <div class="steps">
 <div class="step reveal"><div class="n">i.</div><h3>Bước 1 – Chọn ngày &amp; giờ tối</h3><p>Xem lịch, chọn khung giờ buổi tối còn bàn (○), giờ hết bàn (×) bị khóa. Buổi trưa quán chỉ nhận đặt qua điện thoại.</p></div>
@@ -556,7 +556,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <footer><div class="wrap foot">
 <div class="fbrand"><span class="mark">炭</span><div><b>SUMI</b><span>Yakiniku · Sơn La</span></div></div>
 <div>Một quán nướng than tại Chiềng Sinh, Sơn La.<br>Thịt được chuẩn bị tại quán, sốt được pha riêng và những bữa ăn được dành cho bạn bè, gia đình.<br>Hẹn gặp bạn bên bếp than SUMI.</div>
-<div>Chiềng Sinh – Sơn La<br><a href="#thuc-don">Xem thực đơn</a> · <a href="dat-ban.html">Đặt bàn</a> · <a href="https://www.facebook.com/profile.php?id=61598011952265" target="_blank" rel="noopener">Facebook</a><br>SUMI đang trong giai đoạn chuẩn bị khai trương. Giá bán, hình ảnh và các chương trình ưu đãi sẽ được cập nhật theo thông tin chính thức trước ngày mở cửa.</div>
+<div>Chiềng Sinh – Sơn La<br><b>Giờ mở cửa: 10:00–15:00 · 17:00–23:00</b><br>Nghỉ trưa 15:00–17:00<br><a href="#thuc-don">Xem thực đơn</a> · <a href="dat-ban.html">Đặt bàn</a> · <a href="https://www.facebook.com/profile.php?id=61598011952265" target="_blank" rel="noopener">Facebook</a><br>SUMI đang trong giai đoạn chuẩn bị khai trương. Giá bán, hình ảnh và các chương trình ưu đãi sẽ được cập nhật theo thông tin chính thức trước ngày mở cửa.</div>
 </div></footer>
 
 <a class="float-book" href="dat-ban.html">Giữ bàn tối</a>
