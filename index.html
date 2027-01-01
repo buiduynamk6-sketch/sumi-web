@@ -315,10 +315,10 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 @media(max-width:640px){body{font-size:16px}.btn{min-height:50px}.card,.panel{padding-left:22px;padding-right:22px}}
 @media(prefers-reduced-motion:reduce){.btn::after{transition:none}}
 </style>
-<link rel="stylesheet" href="sumi-ui-upgrade.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"><link rel="stylesheet" href="sumi-font-fix.css"></head>
-<body>
+<link rel="stylesheet" href="sumi-ui-upgrade.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"><link rel="stylesheet" href="sumi-font-fix.css"><link rel="stylesheet" href="sumi-home-2027.css"></head>
+<body class="home-2027">
 <header><div class="wrap nav">
-<a class="brand" href="#top"><span class="mark">炭</span><span class="name">SUMI<small>Yakiniku · Sơn La</small></span></a>
+<a class="brand" href="#top" aria-label="SUMI Yakiniku Sơn La"><img class="brand-logo" src="assets/logo.png" alt="Logo SUMI"><span class="name">SUMI<small>Yakiniku · Sơn La</small></span></a>
 <nav><a href="#gioi-thieu">Giới thiệu</a><a href="#signature">Món tủ</a><a href="#thuc-don">Thực đơn</a><a href="#sot-nha-lam">Sốt nhà làm</a><a href="#thanh-vien">Thành viên</a><a href="#dat-ban">Đặt bàn</a><a href="#cong-sumi">Dành cho bạn</a></nav>
 <a class="btn small header-book" href="dat-ban.html">Giữ bàn tối</a>
 </div></header>
@@ -328,24 +328,29 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <!-- HERO -->
 <div class="hero"><div class="hero-bg"></div><canvas id="embers" aria-hidden="true"></canvas><div class="smoke" aria-hidden="true"></div><div class="vertical">炭火焼肉</div>
 <div class="wrap hero-in">
+<div class="hero-copy">
 <div class="eyebrow">Chiềng Sinh — Sơn La · Sắp khai trương</div>
-<div class="kanji">炭</div>
-<h1>SUMI</h1>
-<div class="sub">Yakiniku</div>
+<h1 class="hero-title"><span class="kanji">炭</span><span class="sumi">SUMI</span></h1>
+<div class="sub">Yakiniku · Sơn La</div>
 <div class="rule"></div>
 <p class="tagline">Than hồng vừa đủ. Thịt ngon vừa miệng.<br>Một bữa ăn thật vui.</p>
 <p class="intro">Có những hôm chẳng cần dịp gì đặc biệt, chỉ muốn rủ vài người bạn đi ăn một bữa thịt nướng thật ngon. SUMI là một quán Yakiniku nhỏ tại Chiềng Sinh, Sơn La — bếp than hoa, những đĩa thịt được chuẩn bị tại quán, sốt nhà làm và các món ăn kèm kiểu Nhật – Hàn. Ngồi lại bên nhau, tự tay nướng thịt, trò chuyện và tận hưởng một bữa ăn thoải mái.</p>
 <div class="actions"><a class="btn solid" href="#thuc-don">Xem thực đơn</a><a class="btn" href="dat-ban.html">Đặt bàn trước</a></div>
-<div class="hero-meta"><b>Mở cửa 10:00–15:00</b><i>·</i><b>17:00–23:00</b><i>·</i><b>Nghỉ trưa 15:00–17:00</b><i>·</i><b>Chiềng Sinh, Sơn La</b></div>
+<div class="hero-meta" aria-label="Giờ mở cửa"><span><b>10:00–15:00</b></span><span><b>17:00–23:00</b></span><span>Nghỉ trưa <b>15:00–17:00</b></span><span><b>Chiềng Sinh, Sơn La</b></span></div>
+</div>
+<aside class="hero-card" aria-label="Ảnh bìa và giờ mở cửa SUMI">
+<img src="assets/anh-bia-noren.png" alt="Ảnh bìa noren SUMI Yakiniku">
+<div class="hours"><b>Mở cửa 10:00–15:00<br>17:00–23:00</b><span>Nghỉ trưa 15:00–17:00. Đặt bàn trên web áp dụng cho buổi tối, giờ nhận khách 17:00–21:00.</span></div>
+</aside>
 </div></div>
 
 <!-- CỔNG SUMI DUY NHẤT -->
 <section class="portal" id="cong-sumi"><div class="wrap">
 <div class="sec-head reveal"><div class="no">Dành cho bạn</div><h2>Mọi thứ bạn cần, <em>ở ngay đây.</em></h2><p class="lead">Giữ bàn, xem điểm, gọi món tại bàn — chọn đúng việc bạn cần, còn lại để quán lo.</p></div>
 <div class="portal-grid">
-<a class="portal-card reveal" href="dat-ban.html"><b>Đặt bàn</b><span>Chọn ngày giờ bạn muốn tới, quán xác nhận lại là bàn của bạn.</span></a>
-<a class="portal-card reveal" href="#thanh-vien"><b>Tích điểm</b><span>Xem điểm, hạng thành viên và quà bạn đổi được bằng số điện thoại và mã PIN.</span></a>
-<a class="portal-card reveal" href="qr-goi-mon.html"><b>QR gọi món</b><span>Ngồi vào bàn, nối WiFi quán, quét mã riêng là gọi được món.</span></a>
+<a class="portal-card reveal" href="dat-ban.html"><span class="ic" aria-hidden="true">炭</span><b>Đặt bàn</b><span>Chọn ngày giờ bạn muốn tới, quán xác nhận lại là bàn của bạn.</span><span class="go">Giữ bàn tối →</span></a>
+<a class="portal-card reveal" href="#thanh-vien"><span class="ic" aria-hidden="true">点</span><b>Tích điểm</b><span>Xem điểm, hạng thành viên và quà bạn đổi được bằng số điện thoại và mã PIN.</span><span class="go">Xem quyền lợi →</span></a>
+<a class="portal-card reveal" href="qr-goi-mon.html"><span class="ic" aria-hidden="true">席</span><b>QR gọi món</b><span>Ngồi vào bàn, nối WiFi quán, quét mã riêng là gọi được món.</span><span class="go">Mở QR gọi món →</span></a>
 </div><p class="portal-note">SUMI Yakiniku · Chiềng Sinh, Sơn La</p>
 </div></section>
 
@@ -559,7 +564,11 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(226,112,58,.16
 <div>Chiềng Sinh – Sơn La<br><b>Giờ mở cửa: 10:00–15:00 · 17:00–23:00</b><br>Nghỉ trưa 15:00–17:00<br><a href="#thuc-don">Xem thực đơn</a> · <a href="dat-ban.html">Đặt bàn</a> · <a href="https://www.facebook.com/profile.php?id=61598011952265" target="_blank" rel="noopener">Facebook</a><br>SUMI đang trong giai đoạn chuẩn bị khai trương. Giá bán, hình ảnh và các chương trình ưu đãi sẽ được cập nhật theo thông tin chính thức trước ngày mở cửa.</div>
 </div></footer>
 
-<a class="float-book" href="dat-ban.html">Giữ bàn tối</a>
+<nav class="mobile-actions" aria-label="Thao tác nhanh">
+<a href="dat-ban.html">Đặt bàn</a>
+<a href="#thanh-vien">Tích điểm</a>
+<a href="qr-goi-mon.html">QR gọi món</a>
+</nav>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Xem ảnh lớn">
 <button id="lbClose" aria-label="Đóng">×</button>
